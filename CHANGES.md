@@ -1,5 +1,104 @@
 # Changes Document
 
+## Session Summary: Spec-first product cards + add animation
+
+- **Count-up slower:** stats now count over 3 s (was 1.6 s).
+- **No pause/play button** anywhere (it was only on the Home slideshow). The slideshow still rests while the mouse is over it.
+- **Product cards (`/products`):** no "Details" button and no description text — instead up to 3 key specs in short form (new `src/utils/specSummary.js`: "Sheath: SS304 · SS321 · SS316 +4", "Max temp: 450°C", "Size: Custom"; full text on hover). The **whole card is clickable** (stretched link); "Add to enquiry" sits above it.
+- **Add animation (minimal):** the button switches to "✓ Added" (tick pops in) for ~1.4 s, then "In your list · View"; the navbar Enquiry count gives a small bump whenever it goes up (`src/components/EnquiryBadge.jsx`). The product page button does the same tick, and its confirmation box eases in. All respect "reduce motion".
+
+## Session Summary: Motion reset + simpler product sizes
+
+**Motion (as requested: numbers, slides, hovers — nothing else)**
+- Removed the hero heater-coil animation (W1). Component kept in `_image-backup/removed-code/HeatCoil.jsx`, CSS removed.
+- **Count-up numbers:** stats band counts 0 → 20+ / 500+ / 100% (1.6 s, ease-out) when it scrolls into view; screen readers hear the final number once.
+- **Slide-in on scroll:** new `src/components/Reveal.jsx`. Used on Home (section headings, Product range tiles staggered, About block, Industries tiles, CTA), Products cards, About (headings, values, locations), stats.
+- **Hover effects:** Product range tiles, product cards and About value cards lift 4 px with a soft blue shadow; photos zoom 5%; titles turn blue. Industries tiles keep their blue fill on hover.
+- With "reduce motion" on: count-up shows the final number, slides become a plain fade (MotionConfig), hovers stay.
+
+**Product page sizes**
+- "Your requirements" now has only **Quantity** + **Custom size (optional): Diameter (mm), Length (mm), Voltage (V)**. Removed the per-spec boxes (sheath material, element…) and the notes box.
+- Sizes reach the enquiry list, the email copy and the admin inbox as "Diameter (mm): 12", "Length (mm): 150", "Voltage (V): 230".
+- **Quote request list:** the per-product Notes box is gone; each product now has the same three editable size boxes (Diameter, Length, Voltage), saved as you type. Anything else goes in the single "Anything else?" box. Older list items keep any earlier details/notes, shown read-only and still sent. Size fields are defined once in `src/data/sizeFields.js`.
+
+## Session Summary: W1 Hero heat-up moment
+
+- New `src/components/HeatCoil.jsx`: an SVG coiled heating element under the hero tagline (pure SVG + CSS, ~3 KB, no library, no image).
+- On page load it draws in (0.3–1.3 s), heats up steel → orange → flame yellow with a white-hot core (peak ≈ 2 s), then cools to warm steel with a soft flame glow. The word "HEAT." warms to orange in sync and settles back to grey.
+- Plays once each time Home opens. With "reduce motion" on: no animation, the finished warm state shows straight away.
+- Keyframes and colours in `src/index.css` ("HERO HEAT-UP"). Orange `#f28c28` comes from the base of the logo flame.
+
+## Session Summary: P7 De-template the look
+
+- **Headings:** removed the small capital "eyebrow" labels and one-blue-word titles from every section; titles are plain sentence case in one colour. The hero keeps its capitals and blue/grey treatment as the one brand moment.
+- **Real page titles:** `SectionHeading` gained `as="h1"`; Products, Contact, Request a quote, Privacy and About now each have exactly one `<h1>` (before, only Home and product pages had one).
+- **New wording:** "Our heater range", "Made for production lines that can't stop", "Industries we serve", "Can't find what you need? We build to your specification.", "Heaters made in Chennai since 2002", "We are now Indus Heaters Private Limited", "Milestones", "What we stand for", "Where we are", "Contact us", "Request a quote", "Quote request sent", "Privacy policy", "Page not found". Footer sections: "Quick links", "Products", "Locations".
+- **Sentence case everywhere:** removed 46 `uppercase`/wide-letter-spacing classes from menus, buttons, labels and banners; headings no longer default to capitals. Menu text slightly larger.
+- **No fake numbering:** dropped 01–18 on Industries and 01–03 on Values (the About timeline keeps its years).
+- Brand rules updated with the wording/structure rules.
+
+## Session Summary: P6 Motion & accessibility
+
+- **Reduced motion:** all framer-motion animation follows the visitor's "reduce motion" setting (`MotionConfig reducedMotion="user"` in `App.jsx`); smooth scrolling and the loading dots also switch off.
+- **Hero slideshow:** Pause/Play button (bottom-left of the photo), pauses while the mouse is over it, and starts paused for reduced-motion visitors. Hidden slides are hidden from screen readers; first photo loads with high priority.
+- **Fewer animations:** removed the fade-in on every Product Range tile, the count-up on the stats (now plain numbers in a description list), the lift-and-shadow on tiles, slide-right on footer links and padding jump in the phone menu. The hero's single load-in stays.
+- **Keyboard:** "Skip to main content" link as the first Tab stop; main area receives focus.
+- **Images:** every public `<img>` has width/height (no layout jump while loading); decorative icons hidden from screen readers.
+- **Transitions:** no `transition-all` left — each lists what animates. Touch: no double-tap zoom delay on controls; soft blue tap highlight.
+
+## Session Summary: P5 Catalogue + captions removed from category photos
+
+**P5 Catalogue (`/products`)**
+- Product cards: name, one-line description (2 lines max), "Add to enquiry" straight from the grid (becomes "In your list · View" once added, announced to screen readers) and "Details".
+- Category list shows full names (no more "TEMPERATURE CONTR…"), sentence case, counts; phones get one scrollable row of full-name chips.
+- Choosing a category shows its name and description above the results; result count says what's shown ("4 products matching …").
+- Search box: readable size, clear (×) button, kept in the address with the category (`?category=…&q=…`) so filtered views can be shared.
+- Empty results: "Show all products" + "Ask us on WhatsApp" instead of a bare "No products found".
+- Photos framed the same way (same box, padding, white blending, fixed size so the page doesn't jump). Per-card entrance animation removed.
+
+**Category photos**
+- Removed the small baked-in captions ("Tubular Heaters", "Sleeve Type Coil Heaters", …) from `public/images/products/main-image1–10.jpg`. Originals kept in `_image-backup/captioned-originals/`.
+- ⚠ The live site loads category photos from Supabase storage, which still has the captioned copies — replace them in the admin panel (Categories → tile photo) with the cleaned files, or re-upload to the `media` bucket.
+
+## Session Summary: Audit plan — P1 readability, P2 product page, P4 quote request
+
+**P1 Readability**
+- Gilroy registered as one family with real Light/Regular/Medium faces (before, everything rendered Light). Small "light" text on the public site now renders Regular; Light kept for big headings.
+- Body text Graphite `#3f4044` (10.3:1), paragraphs line-height 1.5, faded text replaced with Dark Grey `#6d6e71`.
+- Blue split in two: `accent` Deep Blue `#136fa8` for text/buttons (passes AA, incl. white on blue), `brand` Logo Blue `#1682c4` for large type and brand lines.
+- Input borders at full Light Grey (3:1+). Heading defaults moved to `@layer base` so per-element classes work. Smooth scrolling off for reduced-motion users.
+
+**P2 Product page (rebuilt)**
+- Name, summary and the enquiry box above the fold (photo left, details right on desktop; name → photo → box on phones). Photo max 60vh.
+- "Your requirements": quantity, one labelled box per spec (with an example from the spec), notes — all *before* the Add button.
+- After adding: a confirmation with "View enquiry list / Keep browsing", and the boxes clear so another size can be added.
+- Removed: fake Unit ID, "Datasheet v0.8", checkbox-looking feature ticks, fake file attach (files were never sent — attach on the quote page instead). Plain sections: About this product, Specifications, Features, Used in, Related products. Short breadcrumb on phones.
+
+**P4 Quote request (enquiry page)**
+- Renamed to "Request a quote". Only name + phone required; company, email (new), delivery address, message (new) and files optional, with help text and autocomplete.
+- List shows each product's requirements; quantity +/- and notes editable in place. "Remove all products" with Undo (no more instant "Clear cart").
+- Shop wording removed (cart, order summary, buyer). Email copy and inbox both receive the requirements and the new fields.
+
+## Session Summary: fix.md completed + UX audit
+
+- Contact form really sends (enquiries inbox + Basin email); fake enquiry reference removed; Privacy page added; dead Terms link removed; 404 page with in-app links + noindex.
+- Company details in one file (`src/data/company.js`); placeholder phones/addresses and the wrong map removed; WhatsApp shown instead until real numbers are added.
+- Consistent figures (years computed as "20+", 2 locations), unprovable claims reworded, typos and jargon fixed, real alt text (hero photos renamed by product).
+- Products menu works by click/keyboard/Escape; visible enquiry badge; Enquiry link in phone menu; labelled form fields; full category names on phone.
+- Images: About/Home photos 5.7 MB PNG → ~80 KB JPG; ~124 MB unused files moved to `_image-backup/` (not deployed). Build output 7.8 MB.
+- Per-page titles/descriptions, Open Graph/Twitter tags, `public/og-image.jpg`, PNG favicon. README rewritten.
+- `audit-report.md`: user + designer audit (web-design-guidelines and frontend-design skills) and an 8-package improvement plan.
+
+## Session Summary: Blue Rebrand (public website)
+
+- **Colours:** red `#d81b21` replaced by logo blue `#1682c4`; text grey is now `#6d6e71`, light grey `#818285`; new `accent-dark` `#136fa8` and `highlight` (flame yellow) `#ecbc45` tokens. Set once in `src/index.css`, plus the About timeline graph.
+- **Logo:** new blue logo made transparent (`src/assets/logo-blue.png`) and used in the navbar, footer, About, Contact and the Home category placeholder. New favicon from the IH mark (`public/favicon.png`) — the old one was Vite's default purple icon. Replace with an SVG later.
+- **Tagline:** "Built for Heat. Built to Last." → "Engineered to Heat. Built to Perform." (Home hero, footer, About, Contact).
+- **About page:** the Private Limited milestone now shows the new "A proud milestone" image (resized to 1600 px, 166 KB). Footer © reads "Indus Heaters Private Limited".
+- **Type size:** public site text is 20% larger (`.site-type` in `src/index.css`), still Gilroy Light. Admin panel unchanged.
+- Hero product photos unchanged. Admin panel not reworked: it picks up the blue tokens, but its own focus outline/checkbox colour and logo are still red.
+- `.agent/rules/brand.md` rewritten for the new palette.
+
 ## Session Summary: Photo Library (Phase 6) + Enquiries Inbox (Phase 7)
 
 **Photo library** (`/admin/photos`, owner/editor):

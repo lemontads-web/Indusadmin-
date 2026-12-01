@@ -31,13 +31,14 @@ async function uploadAttachments(files) {
 }
 
 // Returns { id } on success. Throws on failure (the caller still has the email copy).
-export async function saveEnquiryToInbox({ customerName, companyName, phone, deliveryAddress, message, items, files = [], source = 'website_form' }) {
+export async function saveEnquiryToInbox({ customerName, companyName, phone, email, deliveryAddress, message, items, files = [], source = 'website_form' }) {
   if (!isSupabaseConfigured) throw new Error('Inbox not configured');
   const { uploaded, skipped } = files.length ? await uploadAttachments(files) : { uploaded: [], skipped: [] };
   const payload = {
     customer_name: customerName,
     company_name: companyName || null,
     phone,
+    email: email || null,
     delivery_address: deliveryAddress || null,
     message: [message, skipped.length ? `(Files not uploaded: ${skipped.join(', ')})` : ''].filter(Boolean).join('\n') || null,
     source,

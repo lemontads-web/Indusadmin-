@@ -8,7 +8,7 @@ export default function HeroButton({
   className = '',
 }) {
   const baseStyles =
-    'w-full md:w-auto md:min-w-[220px] h-[52px] px-8 inline-flex items-center justify-center gap-3 font-heading font-light text-sm uppercase tracking-[0.18em] transition-all duration-300 select-none';
+    'w-full md:w-auto md:min-w-[220px] h-[52px] px-8 inline-flex items-center justify-center gap-3 font-heading font-light text-sm   transition-[background-color,color,border-color,transform,box-shadow] duration-300 select-none';
 
   let variantStyles = '';
   if (variant === 'solid') {
@@ -24,7 +24,7 @@ export default function HeroButton({
   return (
     <Link to={to} className={`${baseStyles} ${variantStyles} ${className}`}>
       <span>{children}</span>
-      {Icon && <Icon className="w-4 h-4 shrink-0" />}
+      {Icon && <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />}
     </Link>
   );
 }

@@ -1,18 +1,55 @@
-# React + Vite
+# Indus Heaters — website and admin panel
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Public website for Indus Heaters Private Limited (industrial heater manufacturer, Chennai) plus a staff admin panel at `/admin` for products, categories, photos and enquiries.
 
-Currently, two official plugins are available:
+Live: https://indus-heaters.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+- React 19 + Vite, Tailwind CSS 4, React Router 7, Framer Motion, Zustand
+- Supabase (catalogue, enquiries inbox, private file storage, staff sign-in)
+- Basin (email copy of every enquiry / contact message)
+- Hosted on Vercel (`vercel.json`); `public/.htaccess` is kept for Apache/Hostinger hosting
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run it locally
 
-## Expanding the ESLint configuration
+```bash
+npm install
+cp .env.example .env.local   # then fill in the Supabase URL and public (anon) key
+npm run dev                  # http://localhost:5173
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-"# indus-WH" 
-"# Indus-WH-" 
+Without Supabase settings the public site falls back to `src/data/products.json`; the admin panel needs Supabase.
+
+## Scripts
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` | Production build into `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | ESLint |
+| `npm run test:db` | Database security tests (`supabase/tests`) |
+| `npm run check:supabase` / `import:supabase` / `verify:supabase` | Check, import and verify the catalogue in Supabase |
+
+## Where things live
+
+| What | Where |
+|---|---|
+| Brand colours, fonts, +20% public type scale | `src/index.css` (rules in `.agent/rules/brand.md`) |
+| Company contact details (phones, addresses, email) | `src/data/company.js` — empty fields are hidden on the site |
+| Public pages | `src/pages/` |
+| Admin panel | `src/admin/` |
+| Home hero photos | `src/image-animation/` (file names drive the alt text in `Home.jsx`) |
+| Database schema and security rules | `supabase/migrations/` |
+| Setup guides and plans | `docs/` |
+| Change history | `CHANGES.md` |
+| Original / unused photos (not deployed) | `_image-backup/` |
+
+## Deploy
+
+```bash
+npx vercel deploy --prod
+```
+
+See `CHANGES.md` ("Hosted on Vercel") for the project and team names.

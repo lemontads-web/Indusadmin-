@@ -1,68 +1,64 @@
-import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-
-function AnimatedCounter({ value, duration = 2 }) {
-  const [count, setCount] = useState(0);
-  const suffix = typeof value === 'string' && value.includes('+') ? '+' : (typeof value === 'string' && value.includes('%') ? '%' : '');
-  const numericVal = parseInt(String(value).replace(/\D/g, ''), 10);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (mediaQuery.matches || isNaN(numericVal)) {
-      setCount(isNaN(numericVal) ? value : numericVal);
-      return;
-    }
-
-    let frame = 0;
-    const totalFrames = Math.round(duration * 60);
-
-    const counter = setInterval(() => {
-      frame++;
-      const progress = frame / totalFrames;
-      const currentCount = Math.round(numericVal * (1 - Math.pow(1 - progress, 3)));
-      setCount(currentCount);
-
-      if (frame === totalFrames) {
-        clearInterval(counter);
-      }
-    }, 1000 / 60);
-
-    return () => clearInterval(counter);
-  }, [value, duration, numericVal]);
-
-  if (isNaN(numericVal)) return <span>{value}</span>;
-  return <span>{count}{suffix}</span>;
-}
+import { useEffect, useRef, useState } from 'react';
+import { useInView, useReducedMotion } from 'framer-motion';
+import { COMPANY, yearsLabel } from '../data/company';
 
 const statsData = [
-  { value: '25+', label: 'YEARS OF INDUSTRY EXCELLENCE' },
-  { value: '500+', label: 'PRODUCTS OF HEATING RANGE' },
-  { value: '100%', label: 'CUSTOM BUILT CAPABILITY' },
+  { value: yearsLabel(), label: `Years making industrial heaters, since ${COMPANY.foundedYear}` },
+  { value: '500+', label: 'Custom heater configurations built' },
+  { value: String(COMPANY.locations.length), label: 'Locations in Tamil Nadu: factories in Chennai and Mutlur, sales offices in Chennai and Coimbatore' },
 ];
+
+// Slowly counts up from 0 the first time the numbers scroll into view
+// ("20+" and "500+" keep their + sign). Visitors with "reduce motion" on
+// see the final number straight away.
+function CountUp({ value, duration = 4.5 }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, amount: 0.6 });
+  const reduce = useReducedMotion();
+  const target = parseInt(String(value).replace(/\D/g, ''), 10);
+  const suffix = String(value).replace(/[\d\s]/g, '');
+  const [n, setN] = useState(0);
+
+  useEffect(() => {
+    if (!inView || reduce || Number.isNaN(target)) return undefined;
+    let raf;
+    const start = performance.now();
+    const tick = (now) => {
+      const p = Math.min(1, (now - start) / (duration * 1000));
+      const eased = 1 - Math.pow(1 - p, 4); // fast start, long gentle finish
+      setN(Math.round(target * eased));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [inView, reduce, target, duration]);
+
+  const shown = reduce || Number.isNaN(target) ? value : `${n}${suffix}`;
+  return (
+    <span ref={ref}>
+      {/* Screen readers get the real number once, not every step */}
+      <span aria-hidden="true">{shown}</span>
+      <span className="sr-only">{value}</span>
+    </span>
+  );
+}
 
 export default function StatsBar() {
   return (
-    <section className="bg-accent text-white py-10 sm:py-12 lg:py-14 w-full">
+    <section className="bg-accent text-white py-10 sm:py-12 lg:py-14 w-full" aria-label="Indus Heaters in numbers">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 lg:gap-12">
-          {statsData.map((stat, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1, duration: 0.5 }}
-              className="flex flex-col items-start text-left"
-            >
-              <div className="font-heading font-light text-5xl sm:text-6xl lg:text-7xl text-white leading-[1.25] tracking-tight">
-                <AnimatedCounter value={stat.value} />
-              </div>
-              <div className="font-heading font-light text-xs sm:text-sm text-white uppercase tracking-[0.15em] leading-[1.25] mt-2 sm:mt-3">
+        <dl className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 lg:gap-12">
+          {statsData.map((stat) => (
+            <div key={stat.label} className="flex flex-col-reverse items-start text-left">
+              <dt className="text-base sm:text-lg text-white leading-snug mt-2 sm:mt-3 max-w-xs">
                 {stat.label}
-              </div>
-            </motion.div>
+              </dt>
+              <dd className="font-display font-heading font-light text-5xl sm:text-6xl lg:text-7xl text-white leading-[1.25] tracking-tight [font-variant-numeric:tabular-nums]">
+                <CountUp value={stat.value} />
+              </dd>
+            </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );

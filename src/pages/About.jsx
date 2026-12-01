@@ -1,17 +1,18 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { MapPin, Phone, Mail, Award } from 'lucide-react';
-import pvtCert from '../assets/products/pvt.jpg';
-import aboutHeroImg from '../assets/products/1.png';
-import finalLogo from '../assets/Final logo.png';
+import pvtCert from '../assets/pvt-limited.jpg';
+import aboutHeroImg from '../assets/products/about-hero.jpg';
 import SectionHeading from '../components/SectionHeading';
 import StatsBar from '../components/StatsBar';
+import { yearsLabel } from '../data/company';
+import usePageTitle from '../hooks/usePageTitle';
+import LocationsMap from '../components/LocationsMap';
 
 const timeline = [
   { year: '2002', label: 'Established', desc: 'Founded in Chennai with a focus on industrial heating elements.', x: 100, y: 180 },
   { year: '2008', label: 'Expanded', desc: 'Grew production capacity and entered new industrial verticals.', x: 280, y: 135 },
   { year: '2015', label: 'Mutlur Plant', desc: 'Opened dedicated manufacturing facility in Mutlur.', x: 480, y: 85 },
-  { year: 'Now', label: 'Indus Heaters Pvt Ltd', desc: 'Supplying 500+ custom products annually across 4 locations.', x: 680, y: 30 },
+  { year: 'Now', label: 'Indus Heaters Pvt Ltd', desc: 'Supplying custom heaters across India from two factories (Chennai and Mutlur) and sales offices in Chennai and Coimbatore.', x: 680, y: 30 },
 ];
 
 const values = [
@@ -61,12 +62,8 @@ const values = [
   },
 ];
 
-const locations = [
-  { city: 'Chennai HQ', address: 'Tamil Nadu, India', phone: '+91 44 0000 0000', email: 'info@indusheaters.com' },
-  { city: 'Mutlur Plant', address: 'Tamil Nadu, India', phone: '+91 44 0000 0001', email: 'plant@indusheaters.com' },
-];
-
 export default function About() {
+  usePageTitle('About Us', 'Indus Heaters Private Limited — industrial heater manufacturer in Chennai since 2002, with factories in Chennai and Mutlur and a sales office in Coimbatore.');
   const [isGraphInView, setIsGraphInView] = useState(() => {
     if (typeof window !== 'undefined' && window.matchMedia) {
       return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -103,20 +100,22 @@ export default function About() {
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
           <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }}>
             <SectionHeading
-              label="Our Story"
-              title={<>PRECISION.<br /><span className="text-accent">EXPERIENCE.</span><br />TRUST.</>}
+              as="h1"
+              title="Heaters made in Chennai since 2002"
               theme="on-white"
             />
             {/* Color Mix: Grey Paragraph on White */}
-            <p className="text-primary leading-[1.25] text-base font-normal">
-              Since 2002, Indus Heaters has built its reputation delivering heating elements with zero tolerance for failure. Based in Chennai, we serve plastic, polymer, rubber and chemical industries across India and beyond.
+            <p className="text-primary leading-normal text-base font-normal">
+              Indus Heaters has built its reputation on heating elements that keep production lines running. We serve plastic, packaging, rubber and chemical industries across India.
             </p>
           </motion.div>
 
-          <div className="border border-muted/15 overflow-hidden h-72 sm:h-80 lg:h-[420px] w-full relative bg-white">
+          <div className="border border-muted/40 overflow-hidden h-72 sm:h-80 lg:h-[420px] w-full relative bg-white">
             <img
               src={aboutHeroImg}
               alt="Indus Heaters coil heater close-up"
+              width="1600"
+              height="900"
               style={{ objectPosition: '80% center' }}
               className="w-full h-full object-cover"
             />
@@ -130,27 +129,25 @@ export default function About() {
       {/* Corporate Milestone */}
       <section className="w-full bg-white border-b border-muted/15 py-12 sm:py-16 overflow-hidden">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 w-full h-[40vh] lg:h-[60vh] bg-white flex items-center justify-center p-4 border border-muted/15">
+          <div className="lg:col-span-7 w-full h-[40vh] lg:h-[60vh] bg-white flex items-center justify-center p-4 border border-muted/40">
             <img
               src={pvtCert}
-              alt="Indus Heaters Private Limited Corporate Certificate"
+              alt="A proud milestone: Indus Heaters is now Indus Heaters Private Limited"
+              width="1600"
+              height="900"
+              loading="lazy"
               className="w-full h-full object-contain"
             />
           </div>
           <div className="lg:col-span-5 flex flex-col justify-center">
-            <div className="inline-flex items-center gap-2 text-accent text-xs font-heading font-light uppercase tracking-[0.25em] mb-3">
-              <Award className="w-4 h-4 text-accent" /> Corporate Milestone
-            </div>
-            {/* Color Mix: Grey Heading with Accent Highlight */}
-            <h2 className="font-heading font-light text-3xl sm:text-4xl lg:text-5xl text-primary mb-4 leading-[1.25] uppercase">
-              Indus Heaters<br />
-              <span className="text-accent">Private Limited</span>
+            <h2 className="font-heading font-light text-3xl sm:text-4xl lg:text-5xl text-primary mb-4 leading-[1.15] normal-case text-balance">
+              We are now Indus Heaters Private Limited
             </h2>
             {/* Color Mix: Grey Paragraph */}
-            <p className="text-base text-primary leading-[1.25] font-normal mb-4">
-              Formally incorporated as a Private Limited entity, solidifying 22+ years of industrial engineering excellence.
+            <p className="text-base text-primary leading-normal font-normal mb-4">
+              Now formally incorporated as a Private Limited company, building on {yearsLabel()} years of making industrial heaters.
             </p>
-            <p className="text-sm text-primary/80 leading-[1.25] font-normal">
+            <p className="text-sm text-grey leading-normal font-normal">
               Our official Private Limited incorporation reflects our unwavering commitment to quality standards, compliance, and expanded manufacturing infrastructure serving top-tier engineering clients nationwide.
             </p>
           </div>
@@ -159,10 +156,10 @@ export default function About() {
 
       {/* Milestone Growth Graph */}
       <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-20 border-b border-muted/15">
-        <SectionHeading label="History" title={<>COMPANY <span className="text-accent">MILESTONES</span></>} theme="on-white" />
+        <SectionHeading title="Milestones" theme="on-white" />
 
         {/* SVG Growth Graph */}
-        <div ref={graphContainerRef} className="border border-muted/15 p-4 sm:p-8 bg-white relative overflow-hidden">
+        <div ref={graphContainerRef} className="border border-muted/40 p-4 sm:p-8 bg-white relative overflow-hidden">
           <div className="w-full overflow-x-auto">
             <svg
               viewBox="0 0 800 240"
@@ -171,8 +168,8 @@ export default function About() {
             >
               <defs>
                 <linearGradient id="growthAreaGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#d81b21" stopOpacity="0.14" />
-                  <stop offset="100%" stopColor="#d81b21" stopOpacity="0.0" />
+                  <stop offset="0%" stopColor="#1682c4" stopOpacity="0.14" />
+                  <stop offset="100%" stopColor="#1682c4" stopOpacity="0.0" />
                 </linearGradient>
               </defs>
 
@@ -210,7 +207,7 @@ export default function About() {
               <path
                 d="M 100 180 C 180 165, 200 140, 280 135 C 360 130, 400 90, 480 85 C 560 80, 600 35, 680 30"
                 fill="none"
-                stroke="#d81b21"
+                stroke="#1682c4"
                 strokeWidth="2.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -231,10 +228,10 @@ export default function About() {
                       cy={pt.y}
                       r="9"
                       fill="none"
-                      stroke="#d81b21"
+                      stroke="#1682c4"
                       strokeWidth="1"
                       strokeOpacity="0.6"
-                      className="animate-ping"
+                      className="motion-safe:animate-ping"
                       style={{ transformOrigin: `${pt.x}px ${pt.y}px` }}
                     />
                   )}
@@ -245,12 +242,12 @@ export default function About() {
                     cy={pt.y}
                     r="5"
                     fill="#ffffff"
-                    stroke="#d81b21"
+                    stroke="#1682c4"
                     strokeWidth="2.5"
                     style={{
                       opacity: isGraphInView ? 1 : 0,
                       transform: isGraphInView ? 'scale(1)' : 'scale(0.3)',
-                      transition: `all 0.4s cubic-bezier(0.16, 1, 0.3, 1) ${0.5 + i * 0.15}s`,
+                      transition: `opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1) ${0.5 + i * 0.15}s, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) ${0.5 + i * 0.15}s`,
                       transformOrigin: `${pt.x}px ${pt.y}px`,
                     }}
                   />
@@ -260,8 +257,8 @@ export default function About() {
                     x={pt.x}
                     y={pt.y - 12}
                     textAnchor="middle"
-                    fill="#d81b21"
-                    fontSize="12"
+                    fill="#1682c4"
+                    fontSize="14"
                     fontWeight="500"
                     fontFamily="inherit"
                     letterSpacing="0.05em"
@@ -278,20 +275,17 @@ export default function About() {
           </div>
 
           {/* Details Below Graph */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-muted/15 mt-4 pt-6 gap-6 sm:gap-4">
-            {timeline.map((item, i) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-muted/40 mt-4 pt-6 gap-6 sm:gap-4">
+            {timeline.map((item) => (
               <div
-                key={i}
-                className="group relative pr-4 border-b sm:border-b-0 lg:border-r border-muted/15 last:border-0 pb-6 sm:pb-0"
+                key={item.year}
+                className="pr-4 border-b sm:border-b-0 lg:border-r border-muted/40 last:border-0 pb-6 sm:pb-0"
               >
-                <div className="flex items-baseline justify-between mb-2">
-                  <span className="font-heading text-3xl sm:text-4xl font-light text-accent">{item.year}</span>
-                  <span className="text-xs font-mono text-primary/40">0{i + 1}</span>
-                </div>
-                <div className="font-heading text-base font-light text-primary uppercase tracking-wide mb-2">
+                <div className="mb-2 font-heading text-3xl sm:text-4xl font-light text-accent">{item.year}</div>
+                <div className="font-heading text-base font-light text-primary tracking-wide mb-2">
                   {item.label}
                 </div>
-                <p className="text-sm text-primary leading-[1.25] font-normal">{item.desc}</p>
+                <p className="text-sm text-primary leading-normal font-normal">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -300,22 +294,16 @@ export default function About() {
 
       {/* Values */}
       <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-20 border-b border-muted/15">
-        <SectionHeading label="Values" title={<>OUR CORE <span className="text-accent">PRINCIPLES</span></>} theme="on-white" />
-        <div className="grid grid-cols-1 md:grid-cols-3 border border-muted/15">
+        <SectionHeading title="What we stand for" theme="on-white" />
+        <div className="grid grid-cols-1 md:grid-cols-3 border border-muted/40">
           {values.map((v, i) => (
-            <div
-              key={i}
-              className="group relative p-8 border-b md:border-b-0 md:border-r border-muted/15 last:border-0 hover:bg-muted/[0.03] transition-colors"
-            >
-              <div className="flex items-center justify-between mb-6">
-                <div>{v.icon}</div>
-                <span className="font-heading font-light text-xs tracking-widest text-primary/40">{v.num}</span>
-              </div>
+            <div key={i} className="group relative p-8 border-b md:border-b-0 md:border-r border-muted/40 last:border-0 bg-white hover:z-10 hover:bg-accent/[0.04] hover:-translate-y-1 hover:shadow-xl hover:shadow-accent/10 transition-[translate,box-shadow,background-color] duration-300">
+              <div className="mb-6">{v.icon}</div>
               <div className="relative inline-block mb-3">
-                <h3 className="font-heading text-2xl font-light text-accent uppercase">{v.title}</h3>
-                <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-accent transition-all duration-300 group-hover:w-full" />
+                <h3 className="font-heading text-2xl font-light text-primary normal-case">{v.title}</h3>
+                <span className="absolute -bottom-0.5 left-0 w-0 h-[1.5px] bg-accent transition-[width] duration-300 group-hover:w-full" aria-hidden="true" />
               </div>
-              <p className="text-sm text-primary leading-[1.25] font-normal">{v.desc}</p>
+              <p className="text-sm text-primary leading-normal font-normal">{v.desc}</p>
             </div>
           ))}
         </div>
@@ -323,24 +311,8 @@ export default function About() {
 
       {/* Locations */}
       <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-20">
-        <SectionHeading label="Locations" title={<>OUR <span className="text-accent">FACILITIES</span></>} theme="on-white" />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-0 border border-muted/15">
-          {locations.map((loc, i) => (
-            <div key={i} className="p-8 border-b md:border-b-0 md:border-r border-muted/15 last:border-0">
-              <MapPin className="w-5 h-5 text-accent mb-3" />
-              <h3 className="font-heading text-xl font-light mb-1 text-accent uppercase">{loc.city}</h3>
-              <p className="text-sm text-primary mb-4 font-normal leading-[1.25]">{loc.address}</p>
-              <div className="flex items-center gap-2 text-sm text-primary mb-2 font-normal leading-[1.25]"><Phone className="w-3.5 h-3.5 text-accent" /> {loc.phone}</div>
-              <div className="flex items-center gap-2 text-sm text-primary font-normal leading-[1.25]"><Mail className="w-3.5 h-3.5 text-accent" /> {loc.email}</div>
-            </div>
-          ))}
-        </div>
-
-        {/* Brand closing logo */}
-        <div className="mt-16 flex flex-col items-center gap-4 py-10 border-t border-muted/15">
-          <img src={finalLogo} alt="Indus Heaters" className="h-14 w-auto object-contain opacity-90" />
-          <p className="text-xs font-heading font-light uppercase tracking-[0.3em] text-primary/60">Built For Heat. Built To Last.</p>
-        </div>
+        <SectionHeading title="Where we are" theme="on-white" />
+        <LocationsMap />
       </section>
     </div>
   );

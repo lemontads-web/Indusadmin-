@@ -1,21 +1,74 @@
 import { useState } from 'react';
 import { MapPin, Phone, Mail, Clock } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
-import finalLogo from '../assets/Final logo.png';
+import WhatsAppIcon from '../components/WhatsAppIcon';
+import { COMPANY, telHref } from '../data/company';
+import LocationsMap from '../components/LocationsMap';
+import { whatsappLink } from '../utils/whatsapp';
+import { saveEnquiryToInbox } from '../utils/enquirySubmit';
+import usePageTitle from '../hooks/usePageTitle';
 
-const locations = [
-  { city: 'Chennai — Headquarters', address: '123 Industrial Estate, Ambattur, Chennai 600058, Tamil Nadu', phone: '+91 44 0000 0000', email: 'info@indusheaters.com' },
-  { city: 'Mutlur — Manufacturing Plant', address: 'Mutlur Industrial Zone, Chidambaram, Tamil Nadu 608301', phone: '+91 44 0000 0001', email: 'plant@indusheaters.com' },
+// Same email service as the Enquiry page, so the team also gets a copy by email.
+const BASIN_ENDPOINT = 'https://usebasin.com/f/7ada9d583ec3';
+
+const FIELDS = [
+  [
+    { name: 'name', label: 'Full name', type: 'text', autoComplete: 'name', required: true },
+    { name: 'company', label: 'Company', type: 'text', autoComplete: 'organization', required: false },
+  ],
+  [
+    { name: 'email', label: 'Email', type: 'email', autoComplete: 'email', required: true, spellCheck: false },
+    { name: 'phone', label: 'Phone', type: 'tel', autoComplete: 'tel', required: true, inputMode: 'tel' },
+  ],
 ];
 
+const labelClass = 'block text-sm font-medium text-primary mb-1.5';
+const optional = <span className="font-normal text-grey"> (optional)</span>;
+const inputClass = 'w-full border border-muted bg-white px-3 py-2.5 text-base text-primary placeholder:text-grey focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/30';
+
 export default function Contact() {
+  usePageTitle('Contact Us', 'Contact Indus Heaters — factories in Chennai and Mutlur, sales offices in Chennai and Coimbatore. Call, email, WhatsApp or get directions.');
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    setError('');
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const get = (key) => String(data.get(key) || '').trim();
     setLoading(true);
-    setTimeout(() => { setLoading(false); setSubmitted(true); }, 1200);
+
+    // 1) Save into the admin enquiries inbox  2) send an email copy.
+    // The message counts as sent if EITHER works.
+    const toInbox = saveEnquiryToInbox({
+      customerName: get('name'),
+      companyName: get('company'),
+      phone: get('phone'),
+      email: get('email'),
+      message: `Contact form message:\n${get('message')}`,
+      items: [],
+    });
+
+    data.set('form_name', 'Indus Heaters Contact Form');
+    data.set('subject', `Website message - ${get('company') || get('name')}`);
+    const toEmail = fetch(BASIN_ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+      .then((response) => { if (!response.ok) throw new Error('Email copy failed'); });
+
+    Promise.allSettled([toInbox, toEmail])
+      .then(([inbox, email]) => {
+        if (inbox.status === 'fulfilled' || email.status === 'fulfilled') {
+          form.reset();
+          setSubmitted(true);
+        } else {
+          const reason = inbox.reason?.message || '';
+          setError(/Too many enquiries|valid phone|enter your name/i.test(reason)
+            ? reason
+            : 'Your message could not be sent. Check your internet connection and try again, or message us on WhatsApp.');
+        }
+      })
+      .finally(() => setLoading(false));
   };
 
   return (
@@ -25,9 +78,9 @@ export default function Contact() {
       <div className="bg-white border-b border-muted/15">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12">
           <SectionHeading
-            label="Get In Touch"
-            title={<>CONTACT <span className="text-accent">US</span></>}
-            subtitle="Reach out with product questions, custom requirements, or general enquiries. Our team responds within 24 business hours."
+            as="h1"
+            title="Contact us"
+            subtitle="Ask about a product, a custom heater or anything else. Our team replies within one working day."
             theme="on-white"
             className="mb-0"
           />
@@ -35,113 +88,114 @@ export default function Contact() {
       </div>
 
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-10">
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-0 border border-muted/15">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-0 border border-muted/40">
 
           {/* ── CONTACT FORM (3/5) ── */}
-          <div className="lg:col-span-3 border-b lg:border-b-0 lg:border-r border-muted/15">
-            <div className="px-8 py-5 border-b border-muted/15 bg-muted/5">
-              <h2 className="font-heading text-xl font-light uppercase tracking-wide text-accent">Send a Message</h2>
+          <div className="lg:col-span-3 border-b lg:border-b-0 lg:border-r border-muted/40">
+            <div className="px-8 py-5 border-b border-muted/40 bg-muted/5">
+              <h2 className="text-xl font-medium normal-case text-primary">Send a message</h2>
             </div>
 
             {submitted ? (
-              <div className="px-8 py-16 text-center">
+              <div className="px-8 py-16 text-center" role="status" aria-live="polite">
                 <div className="w-12 h-12 bg-accent text-white flex items-center justify-center mx-auto mb-5 font-light">
-                  <svg className="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="square" strokeLinejoin="miter" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
+                  <svg className="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path strokeLinecap="square" strokeLinejoin="miter" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
                 </div>
-                <h3 className="font-heading text-2xl font-light mb-2 text-accent uppercase">Message Sent</h3>
-                <p className="text-primary text-sm font-normal leading-[1.25]">We'll get back to you within 24 hours.</p>
+                <h3 className="font-heading text-2xl font-light mb-2 text-primary normal-case">Message sent</h3>
+                <p className="text-primary text-sm font-normal leading-normal">Thank you. We'll reply within one working day.</p>
+                <button type="button" onClick={() => setSubmitted(false)} className="mt-6 text-sm text-accent underline underline-offset-2 hover:no-underline">
+                  Send another message
+                </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="px-8 py-8 space-y-5">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {[{ label: 'Full Name', type: 'text' }, { label: 'Company', type: 'text' }].map(f => (
-                    <div key={f.label}>
-                      <label className="block text-[10px] font-heading font-light uppercase tracking-[0.15em] text-primary mb-1">{f.label} *</label>
-                      <input required type={f.type} className="w-full border border-muted/15 px-3 py-2.5 text-sm font-heading font-light focus:border-accent focus:outline-none transition-colors text-primary" />
-                    </div>
-                  ))}
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {[{ label: 'Email', type: 'email' }, { label: 'Phone', type: 'tel' }].map(f => (
-                    <div key={f.label}>
-                      <label className="block text-[10px] font-heading font-light uppercase tracking-[0.15em] text-primary mb-1">{f.label} *</label>
-                      <input required type={f.type} className="w-full border border-muted/15 px-3 py-2.5 text-sm font-heading font-light focus:border-accent focus:outline-none transition-colors text-primary" />
-                    </div>
-                  ))}
-                </div>
+              <form onSubmit={handleSubmit} className="px-8 py-8 space-y-5" noValidate={false}>
+                {FIELDS.map((row, r) => (
+                  <div key={r} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {row.map((f) => (
+                      <div key={f.name}>
+                        <label htmlFor={`contact-${f.name}`} className={labelClass}>
+                          {f.label}{!f.required && optional}
+                        </label>
+                        <input
+                          id={`contact-${f.name}`}
+                          name={f.name}
+                          type={f.type}
+                          autoComplete={f.autoComplete}
+                          inputMode={f.inputMode}
+                          spellCheck={f.spellCheck}
+                          required={f.required}
+                          className={inputClass}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                ))}
 
                 <div>
-                  <label className="block text-[10px] font-heading font-light uppercase tracking-[0.15em] text-primary mb-1">Message *</label>
-                  <textarea required rows={5} className="w-full border border-muted/15 px-3 py-2.5 text-sm font-heading font-light focus:border-accent focus:outline-none transition-colors resize-y text-primary" placeholder="Describe your requirement or question..." />
+                  <label htmlFor="contact-message" className={labelClass}>Message</label>
+                  <textarea id="contact-message" name="message" required rows={5} className={`${inputClass} resize-y`} placeholder="Describe your requirement or question…" />
                 </div>
 
-                <button type="submit" disabled={loading} className="w-full bg-accent text-white py-4 font-heading font-light text-sm uppercase tracking-widest hover:bg-accent/90 transition-colors disabled:opacity-60">
-                  {loading ? 'Sending...' : 'Send Message →'}
+                {error && (
+                  <p role="alert" className="text-sm font-normal text-primary border-l-4 border-accent bg-accent/5 px-4 py-3">{error}</p>
+                )}
+
+                <button type="submit" disabled={loading} className="w-full min-h-12 bg-accent text-white text-base font-medium hover:bg-accent-dark transition-colors disabled:opacity-60">
+                  {loading ? 'Sending…' : 'Send message'}
                 </button>
               </form>
             )}
           </div>
 
-          {/* ── LOCATIONS (2/5) ── */}
+          {/* ── QUICK CONTACTS (2/5) ── */}
           <div className="lg:col-span-2 flex flex-col">
-            <div className="px-8 py-5 border-b border-muted/15 bg-muted/5">
-              <h2 className="font-heading text-xl font-light uppercase tracking-wide text-accent">Our Locations</h2>
+            <div className="px-8 py-5 border-b border-muted/40 bg-muted/5">
+              <h2 className="text-xl font-medium normal-case text-primary">Talk to us</h2>
             </div>
 
-            <div className="divide-y divide-muted/15 flex-1">
-              {locations.map((loc, i) => (
-                <div key={i} className="p-8 hover:bg-muted/5 transition-colors">
-                  <div className="flex items-start gap-3 mb-5">
-                    <MapPin className="w-4 h-4 text-accent mt-0.5 shrink-0" />
-                    <div>
-                      <div className="font-heading text-base font-light uppercase tracking-wide mb-1 text-accent">{loc.city}</div>
-                      <p className="text-sm text-primary font-normal leading-[1.25]">{loc.address}</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-3 text-sm text-primary mb-2 font-normal leading-[1.25]">
-                    <Phone className="w-3.5 h-3.5 text-accent shrink-0" />
-                    <a href={`tel:${loc.phone}`} className="hover:text-accent transition-colors">{loc.phone}</a>
-                  </div>
-                  <div className="flex items-center gap-3 text-sm text-primary font-normal leading-[1.25]">
-                    <Mail className="w-3.5 h-3.5 text-accent shrink-0" />
-                    <a href={`mailto:${loc.email}`} className="hover:text-accent transition-colors">{loc.email}</a>
-                  </div>
-                </div>
-              ))}
+            <div className="p-8 flex-1 space-y-5 text-base text-primary">
+              <a href={telHref(COMPANY.phone)} className="flex items-center gap-3 hover:text-accent transition-colors">
+                <Phone className="w-5 h-5 text-accent shrink-0" aria-hidden="true" />
+                <span><span className="block text-sm text-grey">Sales</span>{COMPANY.phone}</span>
+              </a>
+              <a href={whatsappLink('Hi Indus Heaters, I have an enquiry.')} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-accent transition-colors">
+                <WhatsAppIcon className="w-5 h-5 text-accent shrink-0" />
+                <span><span className="block text-sm text-grey">WhatsApp</span>{COMPANY.whatsappDisplay}</span>
+              </a>
+              <a href={`mailto:${COMPANY.email}`} className="flex items-center gap-3 hover:text-accent transition-colors">
+                <Mail className="w-5 h-5 text-accent shrink-0" aria-hidden="true" />
+                <span><span className="block text-sm text-grey">Email</span>{COMPANY.email}</span>
+              </a>
+              <a href="#find-us" className="flex items-center gap-3 hover:text-accent transition-colors">
+                <MapPin className="w-5 h-5 text-accent shrink-0" aria-hidden="true" />
+                <span><span className="block text-sm text-grey">Visit</span>{COMPANY.locations.length} locations in Tamil Nadu — see the map</span>
+              </a>
             </div>
 
             {/* Hours */}
-            <div className="p-8 bg-muted/10 border-t border-muted/15">
+            <div className="p-8 bg-muted/10 border-t border-muted/40">
               <div className="flex items-center gap-2 mb-3">
-                <Clock className="w-4 h-4 text-accent" />
-                <span className="font-heading text-xs font-light uppercase tracking-widest text-accent">Business Hours</span>
+                <Clock className="w-4 h-4 text-accent" aria-hidden="true" />
+                <span className="text-base font-medium text-primary">Business hours</span>
               </div>
               <div className="text-sm text-primary space-y-1 font-normal leading-[1.25]">
-                <div className="flex justify-between"><span>Monday – Friday</span><span className="font-light text-primary">9:00 – 18:00</span></div>
-                <div className="flex justify-between"><span>Saturday</span><span className="font-light text-primary">9:00 – 14:00</span></div>
-                <div className="flex justify-between text-primary/60"><span>Sunday</span><span>Closed</span></div>
+                {COMPANY.hours.map((h) => (
+                  <div key={h.label} className="flex justify-between">
+                    <span>{h.label}</span>
+                    <span className="[font-variant-numeric:tabular-nums]">{h.opens ? `${h.opens} – ${h.closes}` : 'Closed'}</span>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
         </div>
 
-        {/* Google Maps Embed */}
-        <div className="mt-6 border border-muted/15 overflow-hidden h-72 bg-white flex items-center justify-center">
-          <iframe
-            title="Indus Heaters Chennai Location"
-            src="https://maps.google.com/maps?q=Ambattur+Industrial+Estate,+Chennai&t=&z=13&ie=UTF8&iwloc=&output=embed"
-            className="w-full h-full border-0"
-            allowFullScreen=""
-            loading="lazy"
-          />
-        </div>
-
-        {/* Brand closing logo */}
-        <div className="mt-12 flex flex-col items-center gap-4 py-10 border-t border-muted/15">
-          <img src={finalLogo} alt="Indus Heaters" className="h-14 w-auto object-contain opacity-90" />
-          <p className="text-xs font-heading font-light uppercase tracking-[0.3em] text-primary/60">Built For Heat. Built To Last.</p>
-        </div>
+        {/* ── FIND US ── */}
+        <section id="find-us" aria-labelledby="find-us-heading" className="mt-12 scroll-mt-28">
+          <h2 id="find-us-heading" className="font-heading text-3xl sm:text-4xl font-light normal-case text-primary tracking-tight mb-2">Find us</h2>
+          <p className="text-base text-primary mb-6 max-w-2xl">Two factories and two sales offices. Choose a location to see it on the map, or tap Directions to open Google Maps.</p>
+          <LocationsMap />
+        </section>
       </div>
     </div>
   );

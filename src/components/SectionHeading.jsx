@@ -1,42 +1,35 @@
+// Section / page heading. Plain sentence-case title in one colour, optional
+// subtitle and action link. Use as="h1" for the main title at the top of a page.
+// (The small capital "eyebrow" label and one-blue-word titles were removed on purpose:
+// the hero is the only place that uses the two-colour brand treatment.)
 export default function SectionHeading({
-  label,
+  as = 'h2',
   title,
   subtitle,
   align = 'left',
-  theme = 'on-white', // 'on-white' | 'on-red' | 'on-grey'
+  theme = 'on-white', // 'on-white' | 'on-red' | 'on-grey' (coloured backgrounds use white text)
   action = null,
   className = '',
 }) {
+  const Tag = as;
   const alignClasses = align === 'center' ? 'text-center items-center' : 'text-left items-start';
-
-  const labelColor = theme === 'on-white' ? 'text-accent' : 'text-white';
-  const labelBarColor = theme === 'on-white' ? 'bg-accent' : 'bg-white';
-  const titleColor = theme === 'on-white' ? 'text-primary' : 'text-white';
-  const subtitleColor = theme === 'on-white' ? 'text-primary' : 'text-white/90';
+  const onColour = theme !== 'on-white';
 
   return (
-    <div className={`flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 lg:mb-12 ${className}`}>
+    <div className={`flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10 lg:mb-12 ${className}`}>
       <div className={`flex flex-col ${alignClasses}`}>
-        {label && (
-          <div className="flex items-center gap-2 mb-2">
-            <span className={`w-5 h-[2px] ${labelBarColor} shrink-0`} />
-            <span className={`${labelColor} font-heading text-[11px] uppercase tracking-[0.25em] font-light`}>
-              {label}
-            </span>
-          </div>
-        )}
         {title && (
-          <h2 className={`font-heading text-3xl sm:text-4xl lg:text-5xl font-light ${titleColor} uppercase tracking-tight leading-[1.25]`}>
+          <Tag className={`font-heading text-3xl sm:text-4xl lg:text-5xl font-light normal-case tracking-tight leading-[1.15] text-balance ${onColour ? 'text-white' : 'text-primary'}`}>
             {title}
-          </h2>
+          </Tag>
         )}
         {subtitle && (
-          <p className={`mt-3 ${subtitleColor} text-sm sm:text-base max-w-2xl leading-[1.25] font-normal`}>
+          <p className={`mt-3 text-base sm:text-lg max-w-2xl leading-normal ${onColour ? 'text-white/90' : 'text-primary'}`}>
             {subtitle}
           </p>
         )}
       </div>
-      {action && <div className="mt-4 md:mt-0 shrink-0">{action}</div>}
+      {action && <div className="shrink-0">{action}</div>}
     </div>
   );
 }

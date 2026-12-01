@@ -1,23 +1,40 @@
-# Indus-WH Brand Rules
+# Indus-WH Brand Rules (blue rebrand, Dec 2026)
 
-- **Strict Palette**:
-  - `#d81b21` = Brand Red (accent, highlights, primary CTAs, active/hover states, headings on white backgrounds)
-  - `#515151` = Brand Grey (paragraphs, body text, borders, secondary UI, navbar/footer text, outline buttons)
-  - `#ffffff` = Pure White (backgrounds, text on red/grey backgrounds)
-  - `#000000` = Black (used VERY sparingly, only for small body text highlights/key numbers, never for headings)
-  - **Forbidden**: Navy (`#152f54`), Gold (`#c7942b`), old grey (`#818286`), and any off-palette colors are completely removed.
+- **Strict Palette** (P1 readability update, Dec 2026). Tokens are in `src/index.css`:
+  - `accent` `#136fa8` = Deep Blue — default blue for text, links, button fills (5.4:1 on white; white text on it 5.4:1).
+  - `brand` `#1682c4` = Logo Blue — large type only (hero lead-ins, big titles), the thin top bar and footer rule (4.2:1, large text only).
+  - `accent-dark` `#0f5a88` = hover/pressed blue.
+  - `primary` `#3f4044` = Graphite — body text (10.3:1).
+  - `grey` `#6d6e71` = Dark Grey — secondary text, help text, placeholders, big grey display words like HEAT. / PERFORM. (5.1:1).
+  - `muted` `#818285` = Light Grey — input borders at full strength (3.8:1); dividers at `/40`.
+  - `highlight` `#ecbc45` = Flame Yellow — tiny accents only, never text on white.
+  - No faded text (`text-primary/60–80`, `placeholder:text-primary/50`) — use `text-grey`.
+  - **Retired**: Brand Red `#d81b21`, old grey `#515151` (the admin panel still has a few red focus/checkbox colours until it is rebranded).
+- **Logo**: `src/assets/logo-blue.png` (transparent PNG made from `new asserts/1 Blue Logo PNG.jpg`; replace with an SVG when available). Favicon: `public/favicon.png` (the IH mark).
+- **Tagline**: "Engineered to Heat. Built to Perform." — lead-in words in Logo Blue, keyword in Dark Grey (as on the brand slides).
 - **Typography & Font Rules**:
-  - `Gilroy-Light` (`font-weight: 300`, `font-synthesis: none`) is registered via `@font-face` from `src/assets/Fonts/Fonts/Gilroy-Light.ttf`.
-  - Applied to ALL headings (`h1`-`h6`, section titles, card titles, stat labels) and all heavy/bold elements (`font-bold`, `font-semibold`, `font-extrabold`, `font-black`, `font-weight: 300-900`, `<strong>`, `<b>`). Headings must NEVER look faux-bold.
+  - One family `Gilroy` with real faces: Light 300, Regular 400, Medium 500 (`src/index.css`). `font-synthesis: none`.
+  - Light 300 only for large display: h1–h3 and `.font-display` (big numbers). On the public site, `font-light` on smaller text renders Regular.
+  - Body text Regular 400, line-height 1.5 (`leading-normal` on paragraphs). Buttons, form labels, prices/spec values: Medium 500 (`font-medium`).
+  - Heading defaults (weight) live in `@layer base`, so weight utilities on an element win.
+- **Wording & structure (P7)**:
+  - Sentence case everywhere: headings, buttons, menus, labels ("Our heater range", "View products"). No `uppercase` + wide `tracking-*` labels.
+  - Capitals only in the hero line ("ENGINEERED TO / HEAT. / BUILT TO / PERFORM.") and the logo. The hero is the only two-colour heading (blue lead-in, grey keyword); everywhere else titles are one colour.
+  - No small "eyebrow" labels above headings. `SectionHeading` takes `title`, `subtitle`, `action` and `as="h1"` for the page title — every page has exactly one `<h1>`.
+  - Numbers only for real sequences (timeline years). No 01/02/03 markers on lists.
+  - Public site text is 20% larger (`.site-type` on MainLayout). Admin panel unchanged.
 - **Heading + Paragraph + Button Color Mix**:
-  - On White Background: Heading Red `#d81b21`, Paragraph Grey `#515151`, Primary Button Solid Red with White text (or outline with grey border/text).
-  - On Red `#d81b21` Background: Heading White, Paragraph White, Button White with Red text.
-  - On Grey `#515151` Background: Heading White, Paragraph White, Button Solid Red with White text.
-- **Industries We Serve Box Hover**:
-  - On hover / focus-visible / active, the WHOLE box background switches to solid `#d81b21` with white text, 200ms smooth transition, subtle lift (`hover:-translate-y-[2px]`), and soft red shadow (`hover:shadow-md hover:shadow-accent/25`). No container height/width layout shift.
-- **Softer Borders & Lines**:
-  - All borders, divider lines, framing rectangles, and list separators use a 1px border at ~12-15% opacity (`rgba(81, 81, 81, 0.15)` / `border-muted/15`). Defined centrally as `--border-subtle`.
-  - Card shadows reduced to 6-8% opacity. Card hover borders transition to soft red (`hover:border-accent/30`).
-  - Vertical accent lines height set to 20% of original.
-- **Verification**:
-  - Test at 360px, 390px, 768px, 1280px. Run `npm run lint` and `npm run build`. Update `CHANGES.md`.
+  - On White: Heading Graphite or Dark Grey with Blue lead-in, Paragraph Graphite, Primary Button Deep Blue with White text (or outline with Light Grey border).
+  - On Blue: Heading White, Paragraph White, Button White with Blue text (or white outline).
+  - On Grey: Heading White, Paragraph White, Button Deep Blue with White text.
+- **Motion (owner's choice, Dec 2026)**: only three kinds —
+  - count-up numbers (stats band, `CountUp` in `StatsBar.jsx`),
+  - slide-in on scroll (`<Reveal>` from `src/components/Reveal.jsx`, `delay` to stagger grids),
+  - hover effects on cards/tiles (`hover:-translate-y-1 hover:shadow-xl hover:shadow-accent/10`, photo `group-hover:scale-105`).
+  - add-to-enquiry feedback: "✓ Added" tick on the button + navbar count bump (`EnquiryBadge.jsx`).
+  No other decorative animation (no hero effects, no slideshow controls).
+- **Product cards**: whole card clickable; show up to 3 key specs via `specSummary()` — no description text, no Details button. Everything follows "reduce motion" via `MotionConfig reducedMotion="user"`.
+- **Product page sizes**: buyers can give Quantity + optional Diameter (mm), Length (mm), Voltage (V) — nothing else on the product page.
+- **Industries We Serve Box Hover**: whole box switches to solid Blue with white text, 200ms, subtle lift, soft blue shadow (`hover:shadow-accent/25`). No layout shift.
+- **Borders & Lines**: decorative dividers at `border-muted/40` (older sections still `/15`); form inputs always full `border-muted`. Vertical accent lines 20% height.
+- **Verification**: Test at 360px, 390px, 768px, 1280px. Run `npm run lint` and `npm run build`. Update `CHANGES.md`.

@@ -1,9 +1,11 @@
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useCartStore } from '../../store/useCartStore';
-import { ClipboardList, Menu, X, ChevronDown } from 'lucide-react';
+import { ClipboardList, Menu, X, ChevronDown, Heart } from 'lucide-react';
+import { useSavedStore } from '../../store/useSavedStore';
 import { useCatalogue } from '../../data/catalogueContext';
-import finalLogo from '../../assets/Final logo.png';
+import finalLogo from '../../assets/logo-blue.png';
+import EnquiryBadge from '../EnquiryBadge';
 
 
 const Navbar = ({ strip = null }) => {
@@ -11,14 +13,26 @@ const Navbar = ({ strip = null }) => {
   const [productsOpen, setProductsOpen] = useState(false);
   const location = useLocation();
   const totalCount = useCartStore((state) => state.getTotalCount());
+  const savedCount = useSavedStore((state) => state.items.length);
   const { products, categories: allCategories } = useCatalogue();
   const categories = allCategories.filter((c) => products.some((p) => p.category === c.slug));
+  const productsMenuRef = useRef(null);
+
+  // Products menu: close on Escape or when focus / clicks leave it
+  useEffect(() => {
+    if (!productsOpen) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') { setProductsOpen(false); productsMenuRef.current?.querySelector('button')?.focus(); } };
+    const onPointer = (e) => { if (!productsMenuRef.current?.contains(e.target)) setProductsOpen(false); };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onPointer);
+    return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onPointer); };
+  }, [productsOpen]);
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-muted/15">
       {strip}
       {/* Top accent line */}
-      <div className="h-[3px] bg-accent w-full" />
+      <div className="h-[3px] bg-brand w-full" />
 
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-[72px] md:h-20 flex items-center justify-between gap-4">
 
@@ -26,7 +40,9 @@ const Navbar = ({ strip = null }) => {
         <Link to="/" className="flex items-center min-w-0 group py-1" onClick={() => setMobileOpen(false)}>
           <img
             src={finalLogo}
-            alt="Indus Heaters – Built For Heat, Built To Last"
+            alt="Indus Heaters – home"
+            width="1460"
+            height="202"
             className="h-9 sm:h-11 md:h-14 w-auto object-contain max-w-[180px] sm:max-w-[240px]"
           />
         </Link>
@@ -37,7 +53,7 @@ const Navbar = ({ strip = null }) => {
             to="/"
             end
             className={({ isActive }) =>
-              `px-5 h-16 flex items-center font-heading text-sm font-light tracking-widest uppercase border-b-[3px] transition-colors ${
+              `px-5 h-16 flex items-center font-heading text-base font-normal border-b-[3px] transition-colors ${
                 isActive
                   ? 'border-accent text-accent'
                   : 'border-transparent text-primary hover:text-accent'
@@ -49,18 +65,25 @@ const Navbar = ({ strip = null }) => {
 
           {/* Products Dropdown */}
           <div
+            ref={productsMenuRef}
             className="relative"
             onMouseEnter={() => setProductsOpen(true)}
             onMouseLeave={() => setProductsOpen(false)}
+            onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setProductsOpen(false); }}
           >
-            <button className={`px-5 h-16 flex items-center gap-1 font-heading text-sm font-light tracking-widest uppercase border-b-[3px] transition-colors ${
+            <button
+              type="button"
+              aria-expanded={productsOpen}
+              aria-controls="products-menu"
+              onClick={() => setProductsOpen((open) => !open)}
+              className={`px-5 h-16 flex items-center gap-1 font-heading text-base font-normal border-b-[3px] transition-colors ${
               productsOpen || location.pathname.startsWith('/products') ? 'border-accent text-accent' : 'border-transparent text-primary hover:text-accent'
             }`}>
-              Products <ChevronDown className={`w-3 h-3 transition-transform ${productsOpen ? 'rotate-180' : ''}`} />
+              Products <ChevronDown aria-hidden="true" className={`w-3 h-3 transition-transform ${productsOpen ? 'rotate-180' : ''}`} />
             </button>
 
             {productsOpen && (
-              <div className="absolute top-full left-0 w-64 bg-white border border-muted/15 border-t-2 border-t-accent shadow-md z-50">
+              <div id="products-menu" className="absolute top-full left-0 w-64 bg-white border border-muted/40 border-t-2 border-t-accent shadow-md z-50">
                 {categories.map((cat) => (
                   <Link
                     key={cat.slug}
@@ -71,8 +94,8 @@ const Navbar = ({ strip = null }) => {
                     {cat.label}
                   </Link>
                 ))}
-                <Link to="/products" className="block px-5 py-3 text-sm font-light text-accent bg-accent/5 hover:bg-accent hover:text-white transition-colors uppercase tracking-wider font-heading">
-                  View All Products →
+                <Link to="/products" onClick={() => setProductsOpen(false)} className="block px-5 py-3 text-sm font-light text-accent bg-accent/5 hover:bg-accent hover:text-white transition-colors font-heading">
+                  View All Products
                 </Link>
               </div>
             )}
@@ -83,7 +106,7 @@ const Navbar = ({ strip = null }) => {
               key={path}
               to={path}
               className={({ isActive }) =>
-                `px-5 h-16 flex items-center font-heading text-sm font-light tracking-widest uppercase border-b-[3px] transition-colors ${
+                `px-5 h-16 flex items-center font-heading text-base font-normal border-b-[3px] transition-colors ${
                   isActive
                     ? 'border-accent text-accent'
                     : 'border-transparent text-primary hover:text-accent'
@@ -97,25 +120,37 @@ const Navbar = ({ strip = null }) => {
 
         {/* Right Side */}
         <div className="flex items-center gap-2">
+          {/* Saved products (wishlist) */}
           <Link
-            to="/enquiry"
-            className="relative flex items-center gap-2 bg-accent text-white px-4 h-9 font-heading text-sm font-light tracking-widest uppercase hover:bg-accent/90 transition-colors"
+            to="/saved"
+            aria-label={savedCount > 0 ? `Saved products, ${savedCount}` : 'Saved products'}
+            title="Saved products"
+            className="relative flex items-center justify-center w-9 h-9 border border-muted/40 text-primary hover:border-accent hover:text-accent transition-colors"
           >
-            <ClipboardList className="w-4 h-4" />
-            <span className="hidden sm:inline">Enquiry</span>
-            {totalCount > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 bg-accent text-white text-[10px] font-light w-5 h-5 flex items-center justify-center">
-                {totalCount}
+            <Heart className={`w-4 h-4 ${savedCount > 0 ? 'fill-accent text-accent' : ''}`} aria-hidden="true" />
+            {savedCount > 0 && (
+              <span className="absolute -top-2 -right-2 min-w-5 h-5 px-1 bg-accent text-white text-[11px] leading-5 text-center [font-variant-numeric:tabular-nums]" aria-hidden="true">
+                {savedCount}
               </span>
             )}
+          </Link>
+          <Link
+            to="/enquiry"
+            aria-label={totalCount > 0 ? `Enquiry list, ${totalCount} ${totalCount === 1 ? 'product' : 'products'}` : 'Enquiry list'}
+            className="relative flex items-center gap-2 bg-accent text-white px-4 h-9 font-heading text-sm font-light hover:bg-accent-dark transition-colors"
+          >
+            <ClipboardList className="w-4 h-4" aria-hidden="true" />
+            <span className="hidden sm:inline">Enquiry</span>
+            <EnquiryBadge count={totalCount} />
           </Link>
 
           <button
             className="md:hidden p-2 text-primary"
             onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileOpen}
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
           </button>
         </div>
       </div>
@@ -123,12 +158,12 @@ const Navbar = ({ strip = null }) => {
       {/* Mobile Menu */}
       {mobileOpen && (
         <div className="md:hidden border-t border-muted/15 bg-white">
-          {[['/', 'Home'], ['/products', 'Products'], ['/about', 'About'], ['/contact', 'Contact']].map(([path, label]) => (
+          {[['/', 'Home'], ['/products', 'Products'], ['/about', 'About'], ['/contact', 'Contact'], ['/saved', `Saved products${savedCount ? ` (${savedCount})` : ''}`], ['/enquiry', 'Send Enquiry']].map(([path, label]) => (
             <Link
               key={path}
               to={path}
               onClick={() => setMobileOpen(false)}
-              className="block px-6 py-4 font-heading text-sm font-light uppercase tracking-widest text-primary border-b border-muted/15 hover:text-accent hover:pl-8 transition-all"
+              className="block px-6 py-4 text-base text-primary border-b border-muted/15 hover:text-accent hover:bg-muted/5 transition-colors"
             >
               {label}
             </Link>
