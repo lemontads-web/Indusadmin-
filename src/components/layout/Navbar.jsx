@@ -1,5 +1,6 @@
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useEffect, useRef, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useCartStore } from '../../store/useCartStore';
 import { ClipboardList, Menu, X, ChevronDown, Heart } from 'lucide-react';
 import { useSavedStore } from '../../store/useSavedStore';
@@ -19,6 +20,16 @@ const Navbar = ({ strip = null }) => {
   const productsMenuRef = useRef(null);
 
   // Products menu: close on Escape or when focus / clicks leave it
+  // Phone menu: freeze the page behind it and close on Escape (links close it on tap)
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e) => { if (e.key === 'Escape') setMobileOpen(false); };
+    document.addEventListener('keydown', onKey);
+    return () => { document.body.style.overflow = previous; document.removeEventListener('keydown', onKey); };
+  }, [mobileOpen]);
+
   useEffect(() => {
     if (!productsOpen) return undefined;
     const onKey = (e) => { if (e.key === 'Escape') { setProductsOpen(false); productsMenuRef.current?.querySelector('button')?.focus(); } };
@@ -29,6 +40,7 @@ const Navbar = ({ strip = null }) => {
   }, [productsOpen]);
 
   return (
+    <>
     <nav className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-muted/15">
       {strip}
       {/* Top accent line */}
@@ -156,8 +168,15 @@ const Navbar = ({ strip = null }) => {
       </div>
 
       {/* Mobile Menu */}
+      <AnimatePresence>
       {mobileOpen && (
-        <div className="md:hidden border-t border-muted/15 bg-white">
+        <motion.div
+          className="md:hidden border-t border-muted/15 bg-white/90 backdrop-blur-xl shadow-lg shadow-black/5"
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.2, ease: 'easeOut' }}
+        >
           {[['/', 'Home'], ['/products', 'Products'], ['/about', 'About'], ['/contact', 'Contact'], ['/saved', `Saved products${savedCount ? ` (${savedCount})` : ''}`], ['/enquiry', 'Send Enquiry']].map(([path, label]) => (
             <Link
               key={path}
@@ -168,9 +187,26 @@ const Navbar = ({ strip = null }) => {
               {label}
             </Link>
           ))}
-        </div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </nav>
+
+    {/* Frosted glass over the page while the phone menu is open; tap it to close */}
+    <AnimatePresence>
+      {mobileOpen && (
+        <motion.div
+          className="md:hidden fixed inset-0 z-40 bg-white/30 backdrop-blur-md"
+          onClick={() => setMobileOpen(false)}
+          aria-hidden="true"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.25 }}
+        />
+      )}
+    </AnimatePresence>
+    </>
   );
 };
 
