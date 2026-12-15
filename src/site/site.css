@@ -1,0 +1,23 @@
+/* Workshop site effects that Astryx has no prop for. Loaded only by the public layout. */
+
+/* Photos lift slightly when their card is hovered (never with reduced motion). */
+.ih-photo { overflow: hidden; }
+.ih-photo img { transition: transform var(--duration-medium, 280ms) var(--ease-move, ease); }
+@media (prefers-reduced-motion: no-preference) {
+  a:hover .ih-photo img,
+  .astryx-clickable-card:hover .ih-photo img { transform: scale(1.045); }
+}
+
+/* Blueprint paper behind the "made to your drawing" diagram. */
+.ih-blueprint {
+  background-color: var(--ih-mist);
+  background-image:
+    linear-gradient(rgb(19 111 168 / 0.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(19 111 168 / 0.10) 1px, transparent 1px),
+    linear-gradient(rgb(19 111 168 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(19 111 168 / 0.05) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+  border-radius: var(--radius-container);
+}
+/* White studio backgrounds drop out so the part sits on the paper. */
+.ih-blueprint img { mix-blend-mode: multiply; }

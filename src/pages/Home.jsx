@@ -10,6 +10,8 @@ import { Link } from '@astryxdesign/core/Link';
 import Band from '../site/Band';
 import Photo from '../site/Photo';
 import HomeBanners from '../site/HomeBanners';
+import Drawing from '../site/Drawing';
+import { CALLOUTS } from '../site/drawingCallouts';
 import { useCatalogue } from '../data/catalogueContext';
 import { COMPANY, yearsLabel } from '../data/company';
 import { whatsappLink } from '../utils/whatsapp';
@@ -40,9 +42,9 @@ const INDUSTRIES = [
 ];
 
 // Brass step number: a small detail accent, never an action colour (brand guide).
-const StepNumber = ({ n }) => (
+const StepNumber = ({ n, pad = true }) => (
   <Text weight="bold" size="2xl" hasTabularNumbers style={{ color: 'var(--ih-brass)' }} aria-hidden="true">
-    {String(n).padStart(2, '0')}
+    {pad ? String(n).padStart(2, '0') : n}
   </Text>
 );
 
@@ -59,54 +61,78 @@ export default function Home() {
 
   return (
     <>
-      {/* Hero: the parts themselves, named */}
+      {/* Hero: a big statement beside a "bench" of real parts, each named */}
       <Band padding={10} gap={8} label="Introduction">
-        <VStack gap={5} hAlign="center">
-          <VStack gap={3} hAlign="center" maxWidth={760}>
-            <Heading level={1} type="display-1" justify="center" textWrap="balance">
-              Heating elements made to your drawing
-            </Heading>
-            <Text type="large" color="secondary" justify="center" textWrap="balance">
-              Industrial heaters from our own factories in Chennai and Mutlur since {COMPANY.foundedYear}, for plastics, packaging, rubber and engineering lines.
-            </Text>
-          </VStack>
-          <HStack gap={3} wrap="wrap" justify="center">
-            <Button label="Request a quote" variant="primary" size="lg" href="/enquiry" endContent={<Icon icon={ArrowRight} color="inherit" size="sm" />} />
-            <Button label="See all products" variant="secondary" size="lg" href="/products" />
-          </HStack>
-        </VStack>
-        <Grid columns={{ minWidth: 150, repeat: 'fit' }} gap={4}>
-          {hero.map((p, i) => (
-            <ClickableCard key={p.slug} label={p.name} href={`/products/${p.category}/${p.slug}`} padding={0} variant="transparent">
-              <VStack gap={2}>
-                <Photo src={p.images[0]} alt={p.imageAlts?.[0] || p.name} width={1400} height={933} ratio={4 / 3} fit="cover" priority={i < 2} />
-                <VStack gap={0.5} paddingInline={1}>
-                  <Text weight="semibold">{p.name}</Text>
-                  <Text type="supporting" color="secondary">{p.categoryLabel}</Text>
+        <Grid columns={{ minWidth: 340, repeat: 'fit' }} gap={10} align="center">
+          <VStack gap={6}>
+            <VStack gap={4}>
+              <Text weight="semibold" style={{ color: 'var(--ih-brass)' }}>Chennai and Mutlur, since {COMPANY.foundedYear}</Text>
+              <Heading level={1} type="display-1" textWrap="balance">
+                Heating elements made to your drawing
+              </Heading>
+              <Text type="large" color="secondary" textWrap="pretty">
+                Tubular, cartridge, band, coil and hot runner heaters from our own two factories, for plastics, packaging, rubber and engineering lines. A price within one working day.
+              </Text>
+            </VStack>
+            <HStack gap={3} wrap="wrap">
+              <Button label="Request a quote" variant="primary" size="lg" href="/enquiry" endContent={<Icon icon={ArrowRight} color="inherit" size="sm" />} />
+              <Button label="See all products" variant="secondary" size="lg" href="/products" />
+            </HStack>
+            <HStack gap={8} wrap="wrap" paddingBlockStart={2}>
+              {[[`${yearsLabel()}`, 'years making heaters'], ['500+', 'custom configurations'], [String(COMPANY.locations.length), 'locations in Tamil Nadu']].map(([n, l]) => (
+                <VStack key={l} gap={0.5}>
+                  <Text size="3xl" weight="bold" hasTabularNumbers>{n}</Text>
+                  <Text type="supporting" color="secondary">{l}</Text>
                 </VStack>
-              </VStack>
-            </ClickableCard>
-          ))}
+              ))}
+            </HStack>
+          </VStack>
+
+          {hero.length > 0 && (
+            <Grid columns={2} gap={3}>
+              {hero.map((p, i) => (
+                <ClickableCard key={p.slug} label={p.name} href={`/products/${p.category}/${p.slug}`} padding={0} variant="transparent">
+                  <VStack gap={2}>
+                    <Photo src={p.images[0]} alt={p.imageAlts?.[0] || p.name} width={1400} height={933} ratio={1} fit="cover" priority={i < 2} />
+                    <VStack gap={0} paddingInline={1}>
+                      <Text weight="semibold" maxLines={1}>{p.name}</Text>
+                      <Text type="supporting" color="secondary">{p.categoryLabel}</Text>
+                    </VStack>
+                  </VStack>
+                </ClickableCard>
+              ))}
+            </Grid>
+          )}
         </Grid>
         <HomeBanners banners={homeBanners} />
       </Band>
 
-      {/* Proof */}
-      <Band tone="mist" padding={8} label="Indus Heaters in numbers">
-        <MetadataList columns={4} orientation="horizontal" label={{ position: 'top' }}>
-          <MetadataListItem label="Making heaters">
-            <Text size="3xl" weight="bold" hasTabularNumbers>{yearsLabel()} years</Text>
-          </MetadataListItem>
-          <MetadataListItem label="Custom configurations built">
-            <Text size="3xl" weight="bold" hasTabularNumbers>500+</Text>
-          </MetadataListItem>
-          <MetadataListItem label="Product families">
-            <Text size="3xl" weight="bold" hasTabularNumbers>{shown.length}</Text>
-          </MetadataListItem>
-          <MetadataListItem label="Factories and offices in Tamil Nadu">
-            <Text size="3xl" weight="bold" hasTabularNumbers>{COMPANY.locations.length}</Text>
-          </MetadataListItem>
-        </MetadataList>
+      {/* Signature: the part, marked up like a technical drawing */}
+      <Band tone="mist" padding={10} label="Made to your drawing">
+        <Grid columns={{ minWidth: 340, repeat: 'fit' }} gap={10} align="center">
+          <Drawing />
+          <VStack gap={5}>
+            <VStack gap={2}>
+              <Heading level={2} type="display-3">Tell us four things. We build the rest.</Heading>
+              <Text color="secondary">No catalogue number needed. Send a drawing, a photo of the old heater, or just these details.</Text>
+            </VStack>
+            <VStack gap={4} as="ol">
+              {CALLOUTS.map((c) => (
+                <HStack key={c.n} gap={3} vAlign="start" as="li">
+                  <StepNumber n={c.n} pad={false} />
+                  <VStack gap={0.5}>
+                    <Text weight="semibold">{c.title}</Text>
+                    <Text color="secondary">{c.text}</Text>
+                  </VStack>
+                </HStack>
+              ))}
+            </VStack>
+            <HStack gap={3} wrap="wrap">
+              <Button label="Send your drawing" variant="primary" href="/enquiry" />
+              <Button label="Ask on WhatsApp" variant="secondary" href={whatsappLink('Hi Indus Heaters, I have a drawing for a heater.')} target="_blank" rel="noopener noreferrer" />
+            </HStack>
+          </VStack>
+        </Grid>
       </Band>
 
       {/* Full range */}

@@ -44,7 +44,9 @@ Blue is the only action colour. Brass is never a button or link. No gradients, n
 
 **Icons.** lucide-react, one stroke weight (2), sized by Astryx `Icon` sizes. Icons sit beside text and are never the only label.
 
-**Motion.** Quiet. Only state changes (menus, toasts, hover) animate, through Astryx's own motion tokens. No scroll-triggered reveals, counters or parallax. Respect reduced motion.
+**Motion.** Quiet. Only state changes animate (menus, drawer, hover), through Astryx's motion tokens; product photos lift 4.5% when their card is hovered. No scroll-triggered reveals, counters or parallax. Everything is off under reduced motion.
+
+**Signature moment.** On Home, a real heater sits on blueprint paper (Mist with a fine Blue grid) with brass dimension lines and numbered callouts 1-4 for what the buyer specifies: size and shape, sheath, rating, terminals. Use this device only once per page; don't turn it into decoration.
 
 ## Tokens
 The theme lives in `src/themes/workshop/workshopTheme.ts` and extends Astryx `neutral`. Rebuild it after any edit with `npx astryx theme build src/themes/workshop/workshopTheme.ts`. Colours, type, radius and spacing changes go into the theme, never into page code or `:root`. Brass and Mist are exposed as `var(--ih-brass)` and `var(--ih-mist)`.

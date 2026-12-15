@@ -1,4 +1,5 @@
 import '@fontsource-variable/archivo/wdth.css';
+import '../../site/site.css';
 import { Theme } from '@astryxdesign/core/theme';
 import { LinkProvider } from '@astryxdesign/core/Link';
 import { VStack } from '@astryxdesign/core/Layout';

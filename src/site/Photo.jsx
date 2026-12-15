@@ -9,7 +9,7 @@ const coverImg = { width: '100%', height: '100%', objectFit: 'cover' };
 
 export default function Photo({ src, alt, ratio = 4 / 3, fit = 'contain', priority = false, width = 800, height = 600 }) {
   return (
-    <AspectRatio ratio={ratio} style={tile}>
+    <AspectRatio ratio={ratio} style={tile} className="ih-photo">
       <img
         src={src}
         alt={alt}
