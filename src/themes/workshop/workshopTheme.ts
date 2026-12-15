@@ -1,0 +1,48 @@
+// Indus Heaters "Workshop" theme: photo-led, tactile, light only.
+// Brand guide: docs/brand-guidelines.md. Rebuild after every edit:
+//   npx astryx theme build src/themes/workshop/workshopTheme.ts
+import {defineTheme} from '@astryxdesign/core/theme';
+import {themePalette} from '@astryxdesign/core/palette';
+import {neutralTheme} from '@astryxdesign/theme-neutral';
+
+// Named colours (contrast measured on White unless noted)
+//   White #FFFFFF page | Mist #EDF0F3 bands | Ink #121519 text 18.3:1
+//   Blue  #136FA8 actions 5.4:1 (logo blue) | Brass #8A6122 detail accent 5.5:1
+//   Slate #4A5560 secondary text 6.7:1 on Mist
+export const workshopTheme = defineTheme({
+  name: 'workshop',
+  extends: neutralTheme,
+  palette: themePalette({
+    accent: '#136FA8',
+    neutral: '#5A6672',
+    recipe: 'astryx-oklch-v2',
+  }),
+  typography: {
+    scale: {base: 16, ratio: 1.25},
+    body: {family: 'Archivo Variable', fallbacks: 'Arial, sans-serif'},
+    heading: {family: 'Archivo Variable', fallbacks: 'Arial Black, Arial, sans-serif', weight: '700'},
+  },
+  radius: {base: 6, multiplier: 1},
+  motion: {tempo: 1, character: 'crisp'},
+  tokens: {
+    '--color-accent': ['#136FA8', '#136FA8'],
+    '--color-on-accent': ['#FFFFFF', '#FFFFFF'],
+    '--color-background-page': ['#FFFFFF', '#FFFFFF'],
+    '--color-text-primary': ['#121519', '#121519'],
+    '--color-text-secondary': ['#4A5560', '#4A5560'],
+  },
+  localTokens: {
+    '--ih-mist': '#EDF0F3',
+    '--ih-brass': '#8A6122',
+  },
+  components: {
+    // Expanded Archivo for every heading: the one typographic signature.
+    heading: {base: {fontStretch: '118%', letterSpacing: '-0.01em'}},
+    // Mist bands (footer, "how ordering works") use Section's muted variant.
+    section: {'variant:muted': {backgroundColor: 'var(--ih-mist)'}},
+    // The site header is sticky: give it a solid surface and a hairline.
+    'top-nav': {base: {backgroundColor: 'var(--color-background-page)', borderBlockEnd: '1px solid var(--color-border)'}},
+  },
+});
+
+export const colorModes = ['light'];

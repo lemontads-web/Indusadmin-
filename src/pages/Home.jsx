@@ -1,283 +1,200 @@
-import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { ArrowRight, Layers, UtensilsCrossed, Thermometer, Factory } from 'lucide-react';
-
-import ourApproachImg from '../assets/products/our-approach.jpg';
-
-
-import SectionHeading from '../components/SectionHeading';
+import { ArrowRight, FileText, MessageCircle, Truck } from 'lucide-react';
+import { Grid } from '@astryxdesign/core/Grid';
+import { HStack, VStack } from '@astryxdesign/core/Layout';
+import { Heading, Text } from '@astryxdesign/core/Text';
+import { Button } from '@astryxdesign/core/Button';
+import { Icon } from '@astryxdesign/core/Icon';
+import { ClickableCard } from '@astryxdesign/core/ClickableCard';
+import { MetadataList, MetadataListItem } from '@astryxdesign/core/MetadataList';
+import { Link } from '@astryxdesign/core/Link';
+import Band from '../site/Band';
+import Photo from '../site/Photo';
 import { useCatalogue } from '../data/catalogueContext';
-import categoryPlaceholder from '../assets/logo-blue.png';
-import StatsBar from '../components/StatsBar';
-import WhyChooseUs from '../components/WhyChooseUs';
-import HeroButton from '../components/HeroButton';
-import HeroBannerSlide from '../components/HeroBannerSlide';
-import ParticleHero from '../components/ParticleHero';
-import BigProducts from '../components/BigProducts';
-import { ScrollWords, ScrollMarquee } from '../components/ScrollFx';
+import { COMPANY, yearsLabel } from '../data/company';
+import { whatsappLink } from '../utils/whatsapp';
 import usePageTitle from '../hooks/usePageTitle';
 
-// Hero photos: every image in src/image-animation, in file-name order. When the same
-// photo exists in several formats (e.g. 01-x.jpeg and 01-x.webp), the smallest format wins.
-const heroImageModules = import.meta.glob('/src/image-animation/*.{jpg,jpeg,png,webp,avif}', { eager: true, import: 'default', query: '?url' });
-const FORMAT_RANK = { avif: 0, webp: 1, jpg: 2, jpeg: 2, png: 3 };
-const heroByName = {};
-Object.entries(heroImageModules).forEach(([path, url]) => {
-  const [, name, ext] = path.match(/([^/]+)\.(\w+)$/);
-  const rank = FORMAT_RANK[ext.toLowerCase()] ?? 9;
-  if (!heroByName[name] || rank < heroByName[name].rank) heroByName[name] = { rank, url };
-});
-const heroImages = Object.keys(heroByName).sort().map((name) => heroByName[name].url);
+// Category photos are 898 x 500; product photos 1400 x 933.
+const PHOTO = { width: 898, height: 500, ratio: 898 / 500 };
+// Hero gallery: four real parts, each tile names the product (the Workshop signature).
+const HERO_PRODUCTS = ['ceramic-band-heaters', 'high-density-cartridge-heaters', 'spring-coil-heaters', 'u-shaped-tubular-heaters'];
 
-// Alt text for each hero photo, matched by file name (src/image-animation)
-const HERO_ALT = {
-  'tubular-grid-heater': 'Bent tubular heating element with brass terminals',
-  'ceramic-band-heaters': 'Ceramic band heaters in stainless steel cases',
-  'immersion-heaters': 'Immersion heaters with red terminal covers',
-  'finned-tubular-heaters': 'Finned tubular air heaters',
-  'thermocouples': 'Thermocouples with connection heads',
-  'nozzle-heaters': 'Cylindrical nozzle heaters in three sizes',
-  'hot-runner-coil-heater': 'Hot runner coil heater with braided lead',
-  'spiral-tubular-heaters': 'Spiral tubular heating elements',
-};
-const heroAlt = (src) => {
-  const key = Object.keys(HERO_ALT).find((k) => String(src).includes(k));
-  return key ? HERO_ALT[key] : 'Indus Heaters product';
-};
-
-// colours taken from the products themselves: red terminals, copper and brass, steel sheaths, electric-blue leads
-
-const industryGroups = [
-  { name: 'Plastics, rubber & packaging', icon: Layers, items: ['Plastic industry', 'Packaging industry', 'Corrugated industry', 'PET preform blow moulding', 'Moulds and dies heating', 'Rubber industry'] },
-  { name: 'Food, kitchen & medical', icon: UtensilsCrossed, items: ['Food processing industry', 'Kitchen equipment manufacturing', 'Medical industry'] },
-  { name: 'Heating & cooling', icon: Thermometer, items: ['Liquid heating (water, oil, chemical)', 'Powder coating industry', 'Air conditioning systems', 'Cold room industry', 'Domestic applications'] },
-  { name: 'Heavy industry', icon: Factory, items: ['Foundry', 'Power plants', 'Automotive industry', 'Engineering sectors'] },
+const STEPS = [
+  { icon: FileText, title: 'Send your drawing or pick a product', text: 'Add products to your enquiry list, or send a drawing, photo or the old heater’s details.' },
+  { icon: MessageCircle, title: 'We confirm the spec and price', text: 'An engineer checks wattage, voltage, size and sheath with you, and you get a price within one working day.' },
+  { icon: Truck, title: 'Made in our factory and dispatched', text: 'Your heaters are built in Chennai or Mutlur and sent to you, anywhere in India.' },
 ];
 
+const REASONS = [
+  { title: 'The right watt density', text: 'We help you choose the watt density that suits your machine, so the heater uses less power and lasts longer.' },
+  { title: 'Less machine downtime', text: 'A heater matched to the job runs cooler and fails less often, so your line keeps running.' },
+  { title: 'Built to your specification', text: 'Wattage, voltage, size, sheath material and terminals made to your drawing.' },
+];
 
-function Rise({ d = 0, children }) {
-  return (
-    <span className="block overflow-hidden">
-      <motion.span
-        className="block"
-        initial={{ y: '110%' }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: d }}
-      >
-        {children}
-      </motion.span>
-    </span>
-  );
-}
+const INDUSTRIES = [
+  ['Plastics, packaging and rubber', 'Injection and blow moulding, extrusion, PET preforms, sealing and corrugation lines, moulds and dies.'],
+  ['Process and fluids', 'Water, oil and chemical heating, food processing, powder coating, foundries and power plants.'],
+  ['Engineering and automotive', 'Dies, platens and tooling, automotive plants and kitchen equipment makers.'],
+  ['HVAC and domestic', 'Air heating, defrost for cold rooms and air conditioning, and appliance elements.'],
+];
+
+// Brass step number: a small detail accent, never an action colour (brand guide).
+const StepNumber = ({ n }) => (
+  <Text weight="bold" size="2xl" hasTabularNumbers style={{ color: 'var(--ih-brass)' }} aria-hidden="true">
+    {String(n).padStart(2, '0')}
+  </Text>
+);
 
 export default function Home() {
-  usePageTitle(null, 'Indus Heaters, Chennai — manufacturer of tubular, immersion, cartridge, band, coil, hot runner and manifold heaters, thermocouples and temperature controllers since 2002.');
-  const { categories: allCategories, products, banners } = useCatalogue();
-  // Only categories that have products (an empty one would lead to an empty list)
-  const categories = allCategories.filter((c) => products.some((p) => p.category === c.slug));
-  const [currentHeroIndex, setCurrentHeroIndex] = useState(0);
-  // Owner's choice: the slideshow always loops, with no pause button and no pause on hover.
-
-  // Live offer/festival banners lead the slideshow, then the product photos
-  const heroBanners = banners.filter((b) => b.placement === 'home_hero');
-  const slides = [
-    ...heroBanners.map((banner) => ({ key: `banner-${banner.id}`, banner })),
-    ...heroImages.map((src) => ({ key: src, src })),
-  ];
-  const slideCount = slides.length;
-  const activeIndex = currentHeroIndex % Math.max(slideCount, 1);
-  const activeIsBanner = Boolean(slides[activeIndex]?.banner);
-
-  useEffect(() => {
-    if (slideCount <= 1) return undefined;
-
-    // Banner slides stay a little longer so the text can be read
-    // (browsers pause timers in hidden tabs, so this also rests when nobody is looking)
-    const timer = setTimeout(() => {
-      setCurrentHeroIndex((prev) => (prev + 1) % slideCount);
-    }, activeIsBanner ? 6000 : 4800);
-
-    return () => clearTimeout(timer);
-  }, [currentHeroIndex, slideCount, activeIsBanner]);
+  usePageTitle(
+    null,
+    'Indus Heaters, Chennai: tubular, cartridge, band, coil and hot runner heaters made to your drawing since 2002. Get a price within one working day.'
+  );
+  const { categories, products } = useCatalogue();
+  const shown = categories.filter((c) => products.some((p) => p.category === c.slug));
+  const hero = HERO_PRODUCTS.map((slug) => products.find((p) => p.slug === slug)).filter((p) => p?.images?.[0]);
+  const countIn = (slug) => products.filter((p) => p.category === slug).length;
 
   return (
-    <div className="text-primary font-heading font-light">
+    <>
+      {/* Hero: the parts themselves, named */}
+      <Band padding={10} gap={8} label="Introduction">
+        <VStack gap={5} hAlign="center">
+          <VStack gap={3} hAlign="center" maxWidth={760}>
+            <Heading level={1} type="display-1" justify="center" textWrap="balance">
+              Heating elements made to your drawing
+            </Heading>
+            <Text type="large" color="secondary" justify="center" textWrap="balance">
+              Industrial heaters from our own factories in Chennai and Mutlur since {COMPANY.foundedYear}, for plastics, packaging, rubber and engineering lines.
+            </Text>
+          </VStack>
+          <HStack gap={3} wrap="wrap" justify="center">
+            <Button label="Request a quote" variant="primary" size="lg" href="/enquiry" endContent={<Icon icon={ArrowRight} color="inherit" size="sm" />} />
+            <Button label="See all products" variant="secondary" size="lg" href="/products" />
+          </HStack>
+        </VStack>
+        <Grid columns={{ minWidth: 150, repeat: 'fit' }} gap={4}>
+          {hero.map((p, i) => (
+            <ClickableCard key={p.slug} label={p.name} href={`/products/${p.category}/${p.slug}`} padding={0} variant="transparent">
+              <VStack gap={2}>
+                <Photo src={p.images[0]} alt={p.imageAlts?.[0] || p.name} width={1400} height={933} ratio={4 / 3} fit="cover" priority={i < 2} />
+                <VStack gap={0.5} paddingInline={1}>
+                  <Text weight="semibold">{p.name}</Text>
+                  <Text type="supporting" color="secondary">{p.categoryLabel}</Text>
+                </VStack>
+              </VStack>
+            </ClickableCard>
+          ))}
+        </Grid>
+      </Band>
 
-      {/* ── HERO ─────────────────────────────────────── */}
-      <section className="relative min-h-[calc(100dvh-75px)] md:min-h-[520px] lg:min-h-[600px] flex items-stretch border-b border-muted/15 overflow-hidden hero-white">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 w-full flex flex-col md:flex-row items-stretch justify-between relative z-10 md:py-0">
-          
-          {/* Mobile: Top (order-1), Desktop: Right Panel — flush to top, no gap */}
-          <div
-            className="order-1 md:order-2 w-full md:w-1/2 md:absolute md:top-0 md:bottom-0 md:right-0 h-72 sm:h-96 md:h-full relative overflow-hidden"
-            aria-roledescription="slideshow"
-            aria-label="Indus Heaters products"
-          >
-            {/* Product photos as a 3D dot cloud that morphs from one product to the next */}
-            <ParticleHero images={heroImages} activeIndex={Math.max(0, activeIndex - heroBanners.length)} alt={heroAlt(slides.find((x) => x.src)?.src)} />
-            {slides.filter((x) => x.banner).map((slide) => (
-              <HeroBannerSlide key={slide.key} banner={slide.banner} active={slides[activeIndex]?.key === slide.key} />
-            ))}
-          </div>
+      {/* Proof */}
+      <Band tone="mist" padding={8} label="Indus Heaters in numbers">
+        <MetadataList columns={4} orientation="horizontal" label={{ position: 'top' }}>
+          <MetadataListItem label="Making heaters">
+            <Text size="3xl" weight="bold" hasTabularNumbers>{yearsLabel()} years</Text>
+          </MetadataListItem>
+          <MetadataListItem label="Custom configurations built">
+            <Text size="3xl" weight="bold" hasTabularNumbers>500+</Text>
+          </MetadataListItem>
+          <MetadataListItem label="Product families">
+            <Text size="3xl" weight="bold" hasTabularNumbers>{shown.length}</Text>
+          </MetadataListItem>
+          <MetadataListItem label="Factories and offices in Tamil Nadu">
+            <Text size="3xl" weight="bold" hasTabularNumbers>{COMPANY.locations.length}</Text>
+          </MetadataListItem>
+        </MetadataList>
+      </Band>
 
-          {/* Mobile: Bottom (order-2), Desktop: Left Panel */}
-          <motion.div
-            className="order-2 md:order-1 w-full md:w-1/2 py-8 sm:py-12 md:py-20 lg:py-24 md:pr-12"
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          >
-            {/* Headline: each line rises out of a mask */}
-            <h1 className="font-heading mb-6 sm:mb-8" style={{ lineHeight: 1.05 }}>
-              <span className="md:hidden block" style={{ fontSize: 'clamp(1.7rem, 7.4vw, 2.4rem)' }}>
-                <Rise d={0.05}><span className="text-brand font-extrabold">ENGINEERED TO </span><span className="heavy text-primary font-black">HEAT.</span></Rise>
-                <Rise d={0.2}><span className="text-brand font-extrabold">BUILT TO </span><span className="text-primary font-black">PERFORM.</span></Rise>
-              </span>
-              <span className="hidden md:flex flex-col whitespace-nowrap text-[2.9rem] lg:text-[5.2rem] xl:text-8xl">
-                <Rise d={0.05}><span className="block text-brand text-[0.38em] font-extrabold tracking-[0.12em] leading-none mb-[0.2em]">ENGINEERED TO</span></Rise>
-                <Rise d={0.15}><span className="block heavy text-primary font-black leading-[0.95] tracking-[-0.04em]">HEAT.</span></Rise>
-                <Rise d={0.3}><span className="block text-brand text-[0.38em] font-extrabold tracking-[0.12em] leading-none mt-[0.35em] mb-[0.2em]">BUILT TO</span></Rise>
-                <Rise d={0.4}><span className="block heavy volt-text font-black leading-[0.95] tracking-[-0.04em] pb-[0.06em]">PERFORM.</span></Rise>
-              </span>
-            </h1>
+      {/* Full range */}
+      <Band padding={10} label="Product range">
+        <HStack justify="between" vAlign="end" wrap="wrap" gap={4}>
+          <VStack gap={2} maxWidth={640}>
+            <Heading level={2}>Our heater range</Heading>
+            <Text color="secondary">{products.length} products in {shown.length} families. Every one can be built to your size, wattage and voltage.</Text>
+          </VStack>
+          <Button label="Browse all products" variant="secondary" href="/products" />
+        </HStack>
+        <Grid columns={{ minWidth: 260, repeat: 'fill' }} gap={6}>
+          {shown.map((c) => (
+            <ClickableCard key={c.slug} label={`${c.label}, ${countIn(c.slug)} products`} href={`/products?category=${c.slug}`} padding={0} variant="transparent">
+              <VStack gap={3}>
+                <Photo src={c.image} alt={c.label} width={PHOTO.width} height={PHOTO.height} ratio={PHOTO.ratio} />
+                <VStack gap={1} paddingInline={1} paddingBlockEnd={2}>
+                  <HStack justify="between" vAlign="center" gap={2}>
+                    <Heading level={3}>{c.label}</Heading>
+                    <Text type="supporting" color="secondary" hasTabularNumbers>{countIn(c.slug)}</Text>
+                  </HStack>
+                  <Text color="secondary">{c.desc}</Text>
+                </VStack>
+              </VStack>
+            </ClickableCard>
+          ))}
+        </Grid>
+      </Band>
 
-            {/* Color Mix: Grey Paragraph on White */}
-            <p className="text-primary text-base sm:text-lg leading-normal mb-8 sm:mb-10 max-w-md font-normal">
-              Industrial heater manufacturer in Chennai since 2002. Custom heating elements for plastic, packaging, rubber and engineering industries, built to your drawing.
-            </p>
+      {/* How ordering works */}
+      <Band tone="mist" padding={10} label="How ordering works">
+        <Heading level={2}>How ordering works</Heading>
+        <Grid columns={{ minWidth: 260, repeat: 'fit' }} gap={8}>
+          {STEPS.map((s, i) => (
+            <VStack key={s.title} gap={2}>
+              <HStack gap={3} vAlign="center">
+                <StepNumber n={i + 1} />
+                <Icon icon={s.icon} color="secondary" />
+              </HStack>
+              <Heading level={3}>{s.title}</Heading>
+              <Text color="secondary">{s.text}</Text>
+            </VStack>
+          ))}
+        </Grid>
+        <HStack gap={3} wrap="wrap">
+          <Button label="Start an enquiry" variant="primary" href="/enquiry" />
+          <Button label="Ask on WhatsApp" variant="secondary" href={whatsappLink('Hi Indus Heaters, I have an enquiry.')} target="_blank" rel="noopener noreferrer" />
+        </HStack>
+      </Band>
 
-            {/* Color Mix: Buttons */}
-            <div className="flex flex-col md:flex-row gap-4 w-full md:w-auto">
-              <HeroButton to="/products" variant="solid" icon={ArrowRight}>
-                View products
-              </HeroButton>
-              <HeroButton to="/enquiry" variant="outline">
-                Request a quote
-              </HeroButton>
-            </div>
-          </motion.div>
+      {/* Why us + industries */}
+      <Band padding={10} gap={10} label="Why Indus Heaters">
+        <Grid columns={{ minWidth: 320, repeat: 'fit' }} gap={10}>
+          <VStack gap={5}>
+            <Heading level={2}>Why plants choose us</Heading>
+            <VStack gap={5} as="ul">
+              {REASONS.map((r) => (
+                <VStack key={r.title} gap={1} as="li">
+                  <Heading level={3}>{r.title}</Heading>
+                  <Text color="secondary">{r.text}</Text>
+                </VStack>
+              ))}
+            </VStack>
+            <Link href="/about" isStandalone>More about Indus Heaters</Link>
+          </VStack>
+          <VStack gap={5}>
+            <Heading level={2}>Industries we supply</Heading>
+            <MetadataList label={{ position: 'top' }}>
+              {INDUSTRIES.map(([name, text]) => (
+                <MetadataListItem key={name} label={name}>
+                  <Text>{text}</Text>
+                </MetadataListItem>
+              ))}
+            </MetadataList>
+          </VStack>
+        </Grid>
+      </Band>
 
-        </div>
-      </section>
-
-
-      {/* ── SCROLLING WORD BAND ───────────────────────── */}
-      <div className="pt-10 sm:pt-14 -mb-2">
-        <ScrollMarquee items={['Tubular', 'Cartridge', 'Band', 'Coil', 'Hot runner', 'Immersion']} />
-      </div>
-
-      {/* ── PRODUCT CATEGORIES: one big stage per range ─── */}
-      <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24" aria-label="Our heater range">
-        <SectionHeading
-          title="Our heater range"
-          theme="on-white"
-          action={
-            <Link to="/products" className="volt-btn flex items-center gap-3 text-sm font-heading font-extrabold uppercase tracking-wider text-white bg-[#1F7BFF] hover:bg-[#3D8BFF] rounded-full px-6 py-3 transition-colors group">
-              View all products <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" aria-hidden="true" />
-            </Link>
-          }
-        />
-        <BigProducts categories={categories} />
-      </section>
-
-
-      {/* ── IN NUMBERS ─────────────────────────────── */}
-      <StatsBar />
-
-      {/* ── STATEMENT: words light up as you scroll ───── */}
-      <section className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 py-24 sm:py-32">
-        <ScrollWords
-          className="hl font-black text-[clamp(2rem,6vw,4.75rem)] text-primary"
-          text="Heaters built to your drawing, matched to your machine, so your line never stops."
-          highlight={['drawing', 'machine', 'stops']}
-        />
-      </section>
-
-
-      {/* ── ABOUT ──────────────────────────────────── */}
-      <section className="surface-aurora border-b border-muted/15 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 items-center">
-
-          {/* Mobile: photo first. Desktop: photo on the right */}
-          <div className="group order-1 lg:order-2 lg:col-span-7 w-full relative overflow-hidden h-64 sm:h-80 lg:h-[480px] rounded-[2rem] shadow-[0_30px_60px_-30px_rgba(22,130,196,0.5)] my-6 lg:my-10">
-            <img
-              src={ourApproachImg}
-              alt="Formed tubular heating elements with ceramic-insulated terminals"
-              width="1600"
-              height="900"
-              loading="lazy"
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-            />
-          </div>
-
-          <div className="order-2 lg:order-1 lg:col-span-5 py-12 lg:py-16 pr-0 lg:pr-10 lg:border-r border-muted/15 structural-line-left pl-4">
-            <SectionHeading
-              title="Made for production lines that can't stop"
-              theme="on-white"
-            />
-            <p className="text-primary leading-normal mb-4 text-sm sm:text-base font-normal">
-              Since 2002, Indus Heaters has made heating elements for production lines that can't afford to stop. We build to your application, not just to our catalogue.
-            </p>
-            <p className="text-primary leading-normal mb-8 text-sm sm:text-base font-normal">
-              We make heaters at our two factories in Chennai and Mutlur, with sales offices in Chennai and Coimbatore.
-            </p>
-            <Link to="/about" className="btn-industrial inline-flex items-center gap-3 text-sm font-heading font-light text-accent hover:text-accent-dark transition-colors">
-              About Indus Heaters <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-        </div>
-      </section>
-
-
-      {/* ── WHY CHOOSE US ───────────────────────────── */}
-      <div className="surface-tint"><WhyChooseUs /></div>
-
-
-      {/* ── INDUSTRIES ─────────────────────────────── */}
-      <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-20 border-b border-muted/15">
-        <SectionHeading title="Industries we serve" theme="on-white" />
-        <ul className="border-t border-white/15">
-          {industryGroups.map(({ name, icon, items }) => {
-            const Icon = icon;
-            return (
-              <li key={name} className="group grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-start py-8 sm:py-10 border-b border-white/15 hover:bg-white/[0.03] transition-colors duration-300">
-                <div className="lg:col-span-5 flex items-center gap-4">
-                  <Icon className="w-7 h-7 text-[#4D9BFF] shrink-0" aria-hidden="true" />
-                  <h3 className="font-heading font-black uppercase text-2xl sm:text-3xl tracking-tight text-primary">{name}</h3>
-                </div>
-                <ul className="lg:col-span-7 flex flex-wrap gap-x-6 gap-y-2 text-base sm:text-lg text-grey">
-                  {items.map((it) => (
-                    <li key={it} className="before:content-['/'] before:mr-3 before:text-[#4D9BFF]/70">{it}</li>
-                  ))}
-                </ul>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-
-
-      {/* ── CTA ────────────────────────────────────── */}
-      <section className="surface-ink text-white py-16 sm:py-20 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
-          <div>
-            <h2 className="font-heading hl font-black text-4xl sm:text-6xl text-white mb-6 text-balance">
-              Can't find what you need? We build to your specification.
-            </h2>
-            <p className="text-white/90 leading-normal max-w-md text-base sm:text-lg font-normal">
-              Custom wattage, diameter, voltage and shape. Describe your requirement and our engineers will reply within one working day.
-            </p>
-          </div>
-          <div className="flex lg:justify-end">
-            <HeroButton to="/enquiry" variant="outline-white">
-              Send an enquiry
-            </HeroButton>
-          </div>
-        </div>
-      </section>
-
-    </div>
+      {/* Closing call to action */}
+      <Band tone="mist" padding={10} label="Request a quote">
+        <HStack justify="between" vAlign="center" wrap="wrap" gap={6}>
+          <VStack gap={2} maxWidth={640}>
+            <Heading level={2}>Have a drawing or an old heater to replace?</Heading>
+            <Text color="secondary">Send it to us. We reply with a price within one working day, by phone or WhatsApp.</Text>
+          </VStack>
+          <HStack gap={3} wrap="wrap">
+            <Button label="Request a quote" variant="primary" size="lg" href="/enquiry" />
+            <Button label={`Call ${COMPANY.phone}`} variant="secondary" size="lg" href={`tel:${COMPANY.phone.replace(/[^\d+]/g, '')}`} />
+          </HStack>
+        </HStack>
+      </Band>
+    </>
   );
 }

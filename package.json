@@ -17,6 +17,7 @@
     "@astryxdesign/cli": "^0.7.25",
     "@astryxdesign/core": "^0.7.25",
     "@astryxdesign/theme-neutral": "^0.7.25",
+    "@fontsource-variable/archivo": "^5.3.1",
     "@hookform/resolvers": "^5.2.2",
     "@stylexjs/stylex": "^0.19.2",
     "@supabase/supabase-js": "^2.80.0",
