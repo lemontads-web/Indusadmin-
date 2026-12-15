@@ -9,7 +9,8 @@ const prefersReduced = () =>
 // A number that counts up once, in about a second, when it scrolls into
 // view ("500+" counts 0 to 500 and keeps its "+"). Screen readers get the
 // final value only; reduced motion shows the final value at once.
-export default function CountUp({ value, duration = 1000, ...textProps }) {
+// immediate: count on page load (hero) instead of when scrolled into view.
+export default function CountUp({ value, duration = 1000, immediate = false, ...textProps }) {
   const ref = useRef(null);
   const inView = useInView(ref, { threshold: 0.6 });
   const target = parseInt(String(value).replace(/\D/g, ''), 10);
@@ -18,7 +19,7 @@ export default function CountUp({ value, duration = 1000, ...textProps }) {
   const [n, setN] = useState(animate ? 0 : target);
 
   useEffect(() => {
-    if (!inView || !animate) return undefined;
+    if (!(inView || immediate) || !animate) return undefined;
     let frame;
     const start = performance.now();
     const tick = (now) => {
@@ -28,7 +29,7 @@ export default function CountUp({ value, duration = 1000, ...textProps }) {
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [inView, animate, target, duration]);
+  }, [inView, immediate, animate, target, duration]);
 
   return (
     <Text ref={ref} hasTabularNumbers {...textProps}>

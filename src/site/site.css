@@ -194,3 +194,37 @@ a, button, [role="button"], input, label, select, textarea { touch-action: manip
 @media (pointer: fine) { html { overscroll-behavior: none; } }
 /* Anchored sections (#find-us) stop below the sticky header */
 [id] { scroll-margin-top: 96px; }
+
+/* ───────────── Hero showcase ───────────── */
+.ih-showcase { min-height: 380px; padding: 32px 8px 120px; }
+/* Lit floor under the featured part, with a soft contact shadow */
+.ih-floor { position: relative; }
+/* The photo's white studio background drops out against the stage glow
+   (blend the whole layer: the photo's own fade creates a stacking context) */
+.ih-showcase .ih-layer-mid { mix-blend-mode: multiply; }
+.ih-floor::after {
+  content: ""; position: absolute; left: 14%; right: 14%; bottom: 2%; height: 9%;
+  background: radial-gradient(50% 50% at 50% 50%, rgb(18 21 25 / 0.22), transparent 70%);
+  filter: blur(8px); z-index: -1; pointer-events: none;
+}
+.ih-spec { position: absolute; left: 0; bottom: 0; width: min(340px, 78%); z-index: 2; }
+.ih-chip { top: 0; right: 0; }
+.ih-thumb { border-radius: var(--radius-element); outline: 2px solid transparent; outline-offset: 2px; transition: outline-color var(--duration-fast, 175ms) var(--ease-standard, ease); }
+.ih-thumb.is-active { outline-color: var(--color-accent); }
+
+/* Parallax depth: layers follow the pointer by different amounts */
+.ih-layer-back, .ih-layer-mid, .ih-layer-front {
+  transition: translate var(--duration-medium, 410ms) var(--ease-move, ease-out);
+}
+.ih-layer-back  { translate: calc(var(--px, 0) * -18px) calc(var(--py, 0) * -12px); }
+.ih-layer-mid   { translate: calc(var(--px, 0) * 10px) calc(var(--py, 0) * 6px); }
+.ih-layer-front { translate: calc(var(--px, 0) * 22px) calc(var(--py, 0) * 14px); }
+
+@media (max-width: 639px) {
+  .ih-showcase { padding: 8px 0 0; min-height: 0; }
+  .ih-spec { position: static; width: auto; margin-top: 12px; }
+  .ih-chip { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ih-layer-back, .ih-layer-mid, .ih-layer-front { translate: none; }
+}

@@ -14,6 +14,10 @@ import Drawing from '../site/Drawing';
 import Reveal from '../site/Reveal';
 import CountUp from '../site/CountUp';
 import Tilt from '../site/Tilt';
+import HeroShowcase from '../site/HeroShowcase';
+import { TextInput } from '@astryxdesign/core/TextInput';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Clock } from 'lucide-react';
 import { Carousel } from '@astryxdesign/core/Carousel';
 import { CALLOUTS } from '../site/drawingCallouts';
@@ -47,6 +51,8 @@ const INDUSTRIES = [
 ];
 
 // Brass step number: a small detail accent, never an action colour (brand guide).
+const QUICK_FAMILIES = [['band-heaters', 'Band'], ['cartridge-heaters', 'Cartridge'], ['coil-heaters', 'Coil'], ['tubular-heaters', 'Tubular'], ['thermocouples', 'Thermocouples']];
+
 const HEADLINE = 'Heating elements made to your drawing';
 
 // The headline's words rise one after another on load (CSS .ih-word; still
@@ -87,6 +93,8 @@ export default function Home() {
     'Indus Heaters, Chennai: tubular, cartridge, band, coil and hot runner heaters made to your drawing since 2002. Get a price within one working day.'
   );
   const { categories, products, banners } = useCatalogue();
+  const navigate = useNavigate();
+  const [query, setQuery] = useState('');
   const homeBanners = banners.filter((b) => b.placement === 'home_hero');
   const shown = categories.filter((c) => products.some((p) => p.category === c.slug));
   const hero = HERO_PRODUCTS.map((slug) => products.find((p) => p.slug === slug)).filter((p) => p?.images?.[0]);
@@ -94,9 +102,9 @@ export default function Home() {
 
   return (
     <>
-      {/* Hero: a big statement beside a "bench" of real parts, each named */}
-      <Band padding={10} gap={8} label="Introduction">
-        <Grid columns={{ minWidth: 340, repeat: 'fit' }} gap={10} align="center">
+      {/* Hero: statement, search and proof beside one featured part on a lit stage */}
+      <Band padding={8} gap={6} label="Introduction">
+        <Grid columns={{ minWidth: 460, repeat: 'fit' }} gap={10} align="center" className="lg:min-h-[calc(100dvh-160px)]">
           <VStack gap={6}>
             <VStack gap={4}>
               <Text weight="semibold" style={{ color: 'var(--ih-brass)' }}>Chennai and Mutlur, since {COMPANY.foundedYear}</Text>
@@ -104,52 +112,46 @@ export default function Home() {
                 <RisingWords text={HEADLINE} />
               </Heading>
               <Text type="large" color="secondary" textWrap="pretty">
-                Tubular, cartridge, band, coil and hot runner heaters from our own two factories, for plastics, packaging, rubber and engineering lines. A price within one working day.
+                Tubular, cartridge, band, coil and hot runner heaters from our own two factories. Send a drawing or pick a part, and get a price within one working day.
               </Text>
             </VStack>
+
+            {/* Find a heater straight from the hero */}
+            <VStack as="form" role="search" gap={3} onSubmit={(e) => { e.preventDefault(); navigate(`/products${query.trim() ? `?q=${encodeURIComponent(query.trim())}` : ''}`); }}>
+              <HStack gap={2} vAlign="end">
+                <VStack width="100%">
+                  <TextInput type="search" label="Find a heater" isLabelHidden placeholder="Search heaters, e.g. immersion, 230 V…" startIcon="search" value={query} onChange={setQuery} size="lg" width="100%" autoComplete="off" />
+                </VStack>
+                <HStack className="shrink-0">
+                  <Button label="Search" type="submit" variant="primary" size="lg" />
+                </HStack>
+              </HStack>
+              <HStack gap={2} wrap="wrap" vAlign="center">
+                <Text type="supporting" color="secondary">Popular:</Text>
+                {QUICK_FAMILIES.map(([slug, label]) => (
+                  <Button key={slug} label={label} size="sm" variant="secondary" href={`/products?category=${slug}`} />
+                ))}
+              </HStack>
+            </VStack>
+
             <HStack gap={3} wrap="wrap">
               <Button label="Request a quote" variant="primary" size="lg" href="/enquiry" endContent={<Icon icon={ArrowRight} color="inherit" size="sm" />} />
-              <Button label="See all products" variant="secondary" size="lg" href="/products" />
+              <Button label="Send a drawing on WhatsApp" variant="ghost" size="lg" href={whatsappLink('Hi Indus Heaters, I have a drawing for a heater.')} target="_blank" rel="noopener noreferrer" />
             </HStack>
+
             <HStack gap={8} wrap="wrap" paddingBlockStart={2}>
-              {[[`${yearsLabel()}`, 'years making heaters'], ['500+', 'custom configurations'], [String(COMPANY.locations.length), 'locations in Tamil Nadu']].map(([n, l]) => (
+              {[[`${yearsLabel()}`, 'years making heaters'], ['500+', 'custom configurations'], [String(products.length), 'products in the range']].map(([n, l]) => (
                 <VStack key={l} gap={0.5}>
-                  <CountUp value={n} size="3xl" weight="bold" />
+                  <CountUp value={n} immediate size="3xl" weight="bold" />
                   <Text type="supporting" color="secondary">{l}</Text>
                 </VStack>
               ))}
             </HStack>
           </VStack>
 
-          {hero.length > 0 && (
-            <VStack className="ih-stage">
-              {/* Depth: soft light pools drift behind the bench */}
-              <VStack className="ih-glow" aria-hidden="true" />
-              <Grid columns={2} gap={4}>
-                {hero.map((p, i) => (
-                  <VStack key={p.slug} className="ih-settle" style={{ '--i': i }}>
-                    <Tilt strength={7}>
-                      <ClickableCard label={p.name} href={`/products/${p.category}/${p.slug}`} padding={0} variant="transparent" className="ih-depth">
-                        <VStack className="relative" style={{ transformStyle: 'preserve-3d' }}>
-                          <Photo src={p.images[0]} alt={p.imageAlts?.[0] || p.name} width={1400} height={933} ratio={1} fit="cover" priority={i < 2} vtName={`photo-${p.slug}`} />
-                          {/* Frosted caption floats above the photo in depth */}
-                          <VStack gap={0} padding={2} className="ih-caption ih-pop">
-                            <Text weight="semibold" maxLines={1}>{p.name}</Text>
-                            <Text type="supporting" color="secondary">{p.categoryLabel}</Text>
-                          </VStack>
-                        </VStack>
-                      </ClickableCard>
-                    </Tilt>
-                  </VStack>
-                ))}
-              </Grid>
-              {/* Floating frosted chip: the promise, kept in view beside the parts */}
-              <HStack gap={2} vAlign="center" padding={3} className="ih-glass ih-float -top-5 -left-4 hidden sm:flex">
-                <Icon icon={Clock} size="sm" color="accent" />
-                <Text weight="semibold">Price within 1 working day</Text>
-              </HStack>
-            </VStack>
-          )}
+          <VStack className="ih-settle">
+            <HeroShowcase products={hero} />
+          </VStack>
         </Grid>
         <HomeBanners banners={homeBanners} />
       </Band>
