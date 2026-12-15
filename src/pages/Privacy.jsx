@@ -24,6 +24,12 @@ const sections = [
     ],
   },
   {
+    title: 'Fonts',
+    body: [
+      'The website’s fonts are served by Fontshare (Indian Type Foundry). When a page loads, your browser requests the font files from Fontshare, which receives your IP address under its own privacy policy. No cookies are set for this.',
+    ],
+  },
+  {
     title: 'How we use it',
     body: [
       'Only to reply to you, prepare quotes, and handle orders you place with us. We do not sell your details or use them for advertising.',
