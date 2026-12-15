@@ -6,12 +6,13 @@
    overscroll) matches, but only while the public site is mounted. */
 .ih-page { background-color: var(--color-background-page); color: var(--color-text-primary); }
 body:has(.ih-page) { background-color: #0B0D10; color-scheme: dark; }
-html { -webkit-tap-highlight-color: rgb(255 107 44 / 0.2); background: var(--ih-ink, #0B0D10); }
-a, button, [role="button"], input, label, select, textarea { touch-action: manipulation; }
-@media (pointer: fine) { html { overscroll-behavior: none; } }
-[id] { scroll-margin-top: 96px; }
-main { overflow-x: clip; }
-::selection { background: var(--ih-molten); color: var(--ih-ink); }
+/* Scoped to the public site (.ih-page), so none of it reaches /admin */
+html:has(.ih-page) { -webkit-tap-highlight-color: rgb(255 107 44 / 0.2); background: #0B0D10; }
+.ih-page :is(a, button, [role="button"], input, label, select, textarea) { touch-action: manipulation; }
+@media (pointer: fine) { html:has(.ih-page) { overscroll-behavior: none; } }
+.ih-page [id] { scroll-margin-top: 96px; }
+.ih-page main { overflow-x: clip; }
+.ih-page ::selection { background: var(--ih-molten); color: var(--ih-ink); }
 
 /* Mono labels: indexes, eyebrows, spec lines (engineering datasheet voice) */
 .ih-mono { font-family: var(--ih-mono); font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ih-ash); }
@@ -161,3 +162,6 @@ main { overflow-x: clip; }
 
 /* Buttons on the Molten block: Ink buttons */
 .ih-molten-block .astryx-button { background-color: var(--ih-ink) !important; color: #EDEFF2 !important; border-color: var(--ih-ink) !important; }
+/* Long family names wrap instead of pushing the arrow off-screen */
+.ih-index-name { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 767px) { .ih-index-name .astryx-heading { font-size: clamp(1.4rem, 7vw, 2rem); } }
