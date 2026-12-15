@@ -19,6 +19,8 @@ import { Divider } from '@astryxdesign/core/Divider';
 import Band from '../site/Band';
 import PageHeader from '../site/PageHeader';
 import Photo from '../site/Photo';
+import Honeypot from '../site/Honeypot';
+import { isBot } from '../site/spamTrap';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 import { useCartStore } from '../store/useCartStore';
 import { useHistoryStore } from '../store/useHistoryStore';
@@ -135,6 +137,11 @@ export default function Enquiry() {
   const handleSubmit = (event) => {
     event.preventDefault();
     setSendError('');
+    if (isBot(formRef.current)) {
+      // Spam trap filled: behave as if sent, send nothing
+      navigate('/enquiry/success', { state: { sent: true } });
+      return;
+    }
     const problems = validate();
     const first = Object.keys(problems)[0];
     if (first) {
@@ -242,6 +249,7 @@ export default function Enquiry() {
             <Card variant="muted" padding={6}>
               <VStack as="form" ref={formRef} gap={5} onSubmit={handleSubmit} noValidate aria-labelledby="reach-you">
                 <Heading level={2} id="reach-you">How can we reach you?</Heading>
+                <Honeypot />
                 <Grid columns={{ minWidth: 220, repeat: 'fit' }} gap={4}>
                   <TextInput label="Your name" htmlName="buyerName" autoComplete="name" {...field('buyerName')} status={status('buyerName')} />
                   <TextInput label="Company" htmlName="companyName" autoComplete="organization" isOptional {...field('companyName')} />

@@ -7,6 +7,7 @@ import RouterLink from '../../site/RouterLink';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import QuoteBand from '../../site/QuoteBand';
+import useCanonical from '../../site/useCanonical';
 import WhatsAppFloat from '../WhatsAppFloat';
 import AnnouncementStrip from '../AnnouncementStrip';
 import StructuredData from '../StructuredData';
@@ -18,6 +19,7 @@ import { useCatalogue } from '../../data/catalogueContext';
 export default function MainLayout({ children }) {
   const { banners } = useCatalogue();
   const { banner, dismiss } = useTopStrip(banners);
+  useCanonical();
 
   return (
     <Theme theme={themes[defaultThemeSlug]} mode={themeModes[defaultThemeSlug] ?? 'light'}>

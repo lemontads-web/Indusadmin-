@@ -15,6 +15,8 @@ import Band from '../site/Band';
 import PageHeader from '../site/PageHeader';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 import LocationsMap from '../components/LocationsMap';
+import Honeypot from '../site/Honeypot';
+import { isBot } from '../site/spamTrap';
 import { COMPANY, telHref } from '../data/company';
 import { whatsappLink } from '../utils/whatsapp';
 import { saveEnquiryToInbox } from '../utils/enquirySubmit';
@@ -56,6 +58,11 @@ export default function Contact() {
   const handleSubmit = (e) => {
     e.preventDefault();
     setSendError('');
+    if (isBot(formRef.current)) {
+      // Spam trap filled: behave as if sent, send nothing
+      setSent(true);
+      return;
+    }
     const first = Object.keys(validate())[0];
     if (first) {
       formRef.current?.querySelector(`[name="${first}"]`)?.focus();
@@ -117,6 +124,7 @@ export default function Contact() {
             ) : (
               <VStack as="form" ref={formRef} gap={4} onSubmit={handleSubmit} noValidate aria-labelledby="send-message">
                 <Heading level={2} id="send-message">Send a message</Heading>
+                <Honeypot />
                 <Grid columns={{ minWidth: 220, repeat: 'fit' }} gap={4}>
                   <TextInput label="Full name" autoComplete="name" {...field('name')} />
                   <TextInput label="Company" autoComplete="organization" isOptional {...field('company')} />

@@ -3,7 +3,7 @@
 //   npx astryx theme build src/themes/workshop/workshopTheme.ts
 import {defineTheme} from '@astryxdesign/core/theme';
 import {themePalette} from '@astryxdesign/core/palette';
-import {neutralTheme} from '@astryxdesign/theme-neutral';
+import {neutralTheme} from '@astryxdesign/theme-neutral/built';
 
 // Named colours (contrast measured on White unless noted)
 //   White #FFFFFF page | Mist #EDF0F3 bands | Ink #121519 text 18.3:1
