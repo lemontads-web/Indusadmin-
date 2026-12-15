@@ -1,5 +1,8 @@
-import { Link } from 'react-router-dom';
-import SectionHeading from '../components/SectionHeading';
+import { HStack, VStack } from '@astryxdesign/core/Layout';
+import { Heading, Text } from '@astryxdesign/core/Text';
+import { Link } from '@astryxdesign/core/Link';
+import { Divider } from '@astryxdesign/core/Divider';
+import Band from '../site/Band';
 import { COMPANY } from '../data/company';
 import usePageTitle from '../hooks/usePageTitle';
 
@@ -49,25 +52,22 @@ const sections = [
 export default function Privacy() {
   usePageTitle('Privacy Policy', 'How Indus Heaters uses the details you send through the website.');
   return (
-    <div className="bg-white text-primary font-heading font-light">
-      <div className="border-b border-muted/15">
-        <div className="max-w-3xl mx-auto px-5 sm:px-8 py-12">
-          <SectionHeading as="h1" title="Privacy policy" className="mb-0" />
-        </div>
-      </div>
-      <div className="max-w-3xl mx-auto px-5 sm:px-8 py-10 space-y-10">
-        {sections.map((s) => (
-          <section key={s.title}>
-            <h2 className="font-heading text-2xl font-light text-primary normal-case mb-3">{s.title}</h2>
-            {s.body.map((p) => (
-              <p key={p} className="text-base font-normal leading-[1.5] mb-3">{p}</p>
-            ))}
-          </section>
-        ))}
-        <p className="text-sm font-normal text-primary border-t border-muted/15 pt-6">
-          {COMPANY.legalName}. Questions? <Link to="/contact" className="text-accent underline underline-offset-2">Contact us</Link>.
-        </p>
-      </div>
-    </div>
+    <Band padding={8} label="Privacy policy">
+      <HStack justify="center">
+        <VStack gap={8} maxWidth={720} width="100%">
+          <Heading level={1} type="display-2">Privacy policy</Heading>
+          {sections.map((s) => (
+            <VStack key={s.title} gap={3} as="section">
+              <Heading level={2}>{s.title}</Heading>
+              {s.body.map((p) => <Text key={p} as="p" display="block">{p}</Text>)}
+            </VStack>
+          ))}
+          <Divider />
+          <Text color="secondary">
+            {COMPANY.legalName}. Questions? <Link href="/contact">Contact us</Link>.
+          </Text>
+        </VStack>
+      </HStack>
+    </Band>
   );
 }

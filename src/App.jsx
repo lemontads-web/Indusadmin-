@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Suspense, lazy } from 'react';
-import { MotionConfig } from 'framer-motion';
+import { Spinner } from '@astryxdesign/core/Spinner';
+import { HStack } from '@astryxdesign/core/Layout';
 import MainLayout from './components/layout/MainLayout';
 import ScrollToTop from './components/ScrollToTop';
 import CatalogueProvider from './data/CatalogueProvider';
@@ -18,6 +19,13 @@ const NotFound = lazy(() => import('./pages/NotFound'));
 // Admin panel: separate download, only fetched when someone opens /admin
 const AdminApp = lazy(() => import('./admin/AdminApp'));
 
+// Public pages load inside the site frame, so the header and footer stay put.
+const PageLoader = () => (
+  <HStack justify="center" vAlign="center" minHeight="60vh">
+    <Spinner size="lg" aria-label="Loading page" />
+  </HStack>
+);
+
 const Loader = () => (
   <div className="min-h-dvh flex items-center justify-center bg-white">
     <div className="flex gap-2">
@@ -30,8 +38,6 @@ const Loader = () => (
 
 function App() {
   return (
-    // reducedMotion="user": every framer-motion animation follows the visitor's "reduce motion" setting
-    <MotionConfig reducedMotion="user">
     <CatalogueProvider>
     <Router>
       <ScrollToTop />
@@ -39,7 +45,7 @@ function App() {
         <Route path="/admin/*" element={<Suspense fallback={<Loader />}><AdminApp /></Suspense>} />
         <Route path="*" element={
       <MainLayout>
-        <Suspense fallback={<Loader />}>
+        <Suspense fallback={<PageLoader />}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/products" element={<Products />} />
@@ -58,7 +64,6 @@ function App() {
       </Routes>
     </Router>
     </CatalogueProvider>
-    </MotionConfig>
   );
 }
 

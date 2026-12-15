@@ -1,9 +1,7 @@
-import { useState } from 'react';
+import { Suspense, lazy, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { ClipboardList, Heart, Menu } from 'lucide-react';
 import { TopNav, TopNavItem, TopNavMenu } from '@astryxdesign/core/TopNav';
-import { MobileNav } from '@astryxdesign/core/MobileNav';
-import { SideNavItem, SideNavSection } from '@astryxdesign/core/SideNav';
 import { Button } from '@astryxdesign/core/Button';
 import { IconButton } from '@astryxdesign/core/IconButton';
 import { Icon } from '@astryxdesign/core/Icon';
@@ -13,6 +11,8 @@ import { useCartStore } from '../../store/useCartStore';
 import { useSavedStore } from '../../store/useSavedStore';
 import { useCatalogue } from '../../data/catalogueContext';
 import logo from '../../assets/logo-blue.png';
+
+const PhoneMenu = lazy(() => import('../../site/PhoneMenu'));
 
 const PAGES = [
   ['/', 'Home'],
@@ -33,8 +33,12 @@ export default function Navbar({ strip = null }) {
   // The phone menu remembers the page it was opened on, so it closes by
   // itself as soon as a link changes the page.
   const [openOn, setOpenOn] = useState(null);
+  const [menuUsed, setMenuUsed] = useState(false);
   const menuOpen = openOn === pathname;
-  const setMenuOpen = (open) => setOpenOn(open ? pathname : null);
+  const setMenuOpen = (open) => {
+    if (open) setMenuUsed(true);
+    setOpenOn(open ? pathname : null);
+  };
   const enquiryCount = useCartStore((s) => s.getTotalCount());
   const savedCount = useSavedStore((s) => s.items.length);
   const { products, categories: allCategories } = useCatalogue();
@@ -100,20 +104,20 @@ export default function Navbar({ strip = null }) {
           </HStack>
         }
       />
-      <MobileNav isOpen={menuOpen} onOpenChange={setMenuOpen} label="Menu" side="end" header={<Logo />}>
-        <SideNavSection title="Pages">
-          {PAGES.map(([path, label]) => (
-            <SideNavItem key={path} label={label} href={path} isSelected={path === '/' ? pathname === '/' : pathname.startsWith(path)} />
-          ))}
-          <SideNavItem label={savedCount ? `Saved products (${savedCount})` : 'Saved products'} href="/saved" isSelected={pathname === '/saved'} />
-          <SideNavItem label={enquiryCount ? `Enquiry list (${enquiryCount})` : 'Enquiry list'} href="/enquiry" isSelected={pathname.startsWith('/enquiry')} />
-        </SideNavSection>
-        <SideNavSection title="Products">
-          {categories.map((c) => (
-            <SideNavItem key={c.slug} label={c.label} href={`/products?category=${c.slug}`} />
-          ))}
-        </SideNavSection>
-      </MobileNav>
+      {menuUsed && (
+        <Suspense fallback={null}>
+          <PhoneMenu
+            isOpen={menuOpen}
+            onOpenChange={setMenuOpen}
+            header={<Logo />}
+            pathname={pathname}
+            pages={PAGES}
+            categories={categories}
+            savedCount={savedCount}
+            enquiryCount={enquiryCount}
+          />
+        </Suspense>
+      )}
     </VStack>
   );
 }

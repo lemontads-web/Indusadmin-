@@ -2,7 +2,6 @@ import '@fontsource-variable/archivo/wdth.css';
 import { Theme } from '@astryxdesign/core/theme';
 import { LinkProvider } from '@astryxdesign/core/Link';
 import { VStack } from '@astryxdesign/core/Layout';
-import { ToastViewport } from '@astryxdesign/core/Toast';
 import { themes, defaultThemeSlug, themeModes } from '../../astryx-themes';
 import RouterLink from '../../site/RouterLink';
 import Navbar from './Navbar';
@@ -22,7 +21,6 @@ export default function MainLayout({ children }) {
   return (
     <Theme theme={themes[defaultThemeSlug]} mode={themeModes[defaultThemeSlug] ?? 'light'}>
       <LinkProvider component={RouterLink}>
-        <ToastViewport position="bottomStart">
         <VStack minHeight="100dvh">
           <a
             href="#main"
@@ -38,7 +36,6 @@ export default function MainLayout({ children }) {
           <WhatsAppFloat />
           <StructuredData />
         </VStack>
-        </ToastViewport>
       </LinkProvider>
     </Theme>
   );

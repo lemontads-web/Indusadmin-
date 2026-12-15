@@ -9,6 +9,7 @@ import { MetadataList, MetadataListItem } from '@astryxdesign/core/MetadataList'
 import { Link } from '@astryxdesign/core/Link';
 import Band from '../site/Band';
 import Photo from '../site/Photo';
+import HomeBanners from '../site/HomeBanners';
 import { useCatalogue } from '../data/catalogueContext';
 import { COMPANY, yearsLabel } from '../data/company';
 import { whatsappLink } from '../utils/whatsapp';
@@ -50,7 +51,8 @@ export default function Home() {
     null,
     'Indus Heaters, Chennai: tubular, cartridge, band, coil and hot runner heaters made to your drawing since 2002. Get a price within one working day.'
   );
-  const { categories, products } = useCatalogue();
+  const { categories, products, banners } = useCatalogue();
+  const homeBanners = banners.filter((b) => b.placement === 'home_hero');
   const shown = categories.filter((c) => products.some((p) => p.category === c.slug));
   const hero = HERO_PRODUCTS.map((slug) => products.find((p) => p.slug === slug)).filter((p) => p?.images?.[0]);
   const countIn = (slug) => products.filter((p) => p.category === slug).length;
@@ -86,6 +88,7 @@ export default function Home() {
             </ClickableCard>
           ))}
         </Grid>
+        <HomeBanners banners={homeBanners} />
       </Band>
 
       {/* Proof */}
