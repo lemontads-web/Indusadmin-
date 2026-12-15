@@ -38,13 +38,13 @@ Copy rules: second person; numbers and units over adjectives; sentence case for 
 
 Blue is the only action colour. Brass is never a button or link. No gradients, no dark sections.
 
-**Type.** Archivo (variable, self-hosted via `@fontsource-variable/archivo`). Headings use Archivo expanded (`font-stretch: 118%`) at weight 700; body uses Archivo at normal width and weight 400. Scale: 16 px base, ratio 1.25. Numbers in specs use tabular figures.
+**Type.** Chillax by Indian Type Foundry (free licence), loaded from Fontshare in `index.html`, for all text. Headings are semibold (600) and slightly tightened; body is regular (400). Scale: 16 px base, ratio 1.25. Numbers in specs use tabular figures.
 
-**Imagery.** Real product photos only, shot on white or light grey and shown whole (`object-fit: contain`) on a Mist tile so the parts read as objects on a bench. No stock people, no illustrations, no AI art. Every photo has dimensions and specific alt text ("Ceramic band heater with brass terminals").
+**Imagery.** Real product photos only, shot on white and shown borderless: no tile, frame or rounded corners. `mix-blend-mode: multiply` drops the white so parts sit directly on White or Mist. No stock people, no illustrations, no AI art. Every photo has dimensions and specific alt text.
 
 **Icons.** lucide-react, one stroke weight (2), sized by Astryx `Icon` sizes. Icons sit beside text and are never the only label.
 
-**Motion.** Quiet. Only state changes animate (menus, drawer, hover), through Astryx's motion tokens; product photos lift 4.5% when their card is hovered. No scroll-triggered reveals, counters or parallax. Everything is off under reduced motion.
+**Motion.** Purposeful and quick, timed with the Astryx motion tokens (`--duration-*`, `--ease-*`): the hero headline rises word by word and the product bench settles in; the blueprint drawing draws its lines then pops markers 1 to 4; numbers count up once in about a second; cards and headings fade up as they scroll into view (80 ms stagger); product photos fade when switched and open full screen in a Lightbox; the Enquiry button bumps when the list grows; photos lift on hover. Everything is off under reduced motion (`html.ih-motion` is only set when motion is allowed).
 
 **Signature moment.** On Home, a real heater sits on blueprint paper (Mist with a fine Blue grid) with brass dimension lines and numbered callouts 1-4 for what the buyer specifies: size and shape, sheath, rating, terminals. Use this device only once per page; don't turn it into decoration.
 

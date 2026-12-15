@@ -11,6 +11,9 @@ import Band from '../site/Band';
 import Photo from '../site/Photo';
 import HomeBanners from '../site/HomeBanners';
 import Drawing from '../site/Drawing';
+import Reveal from '../site/Reveal';
+import CountUp from '../site/CountUp';
+import { Carousel } from '@astryxdesign/core/Carousel';
 import { CALLOUTS } from '../site/drawingCallouts';
 import { useCatalogue } from '../data/catalogueContext';
 import { COMPANY, yearsLabel } from '../data/company';
@@ -42,6 +45,32 @@ const INDUSTRIES = [
 ];
 
 // Brass step number: a small detail accent, never an action colour (brand guide).
+const HEADLINE = 'Heating elements made to your drawing';
+
+// The headline's words rise one after another on load (CSS .ih-word; still
+// for reduced motion). Screen readers read the heading as one phrase.
+const RisingWords = ({ text }) => text.split(' ').map((w, i, all) => (
+  <span key={w + i}>
+    <span className="ih-word" style={{ '--i': i }}>{w}</span>{i < all.length - 1 ? ' ' : ''}
+  </span>
+));
+
+// One heater family on the Home range (grid on desktop, carousel on phones).
+const FamilyCard = ({ c, count }) => (
+  <ClickableCard label={`${c.label}, ${count} products`} href={`/products?category=${c.slug}`} padding={0} variant="transparent">
+    <VStack gap={3}>
+      <Photo src={c.image} alt={c.label} width={PHOTO.width} height={PHOTO.height} ratio={PHOTO.ratio} />
+      <VStack gap={1} paddingInline={1} paddingBlockEnd={2}>
+        <HStack justify="between" vAlign="center" gap={2}>
+          <Heading level={3}>{c.label}</Heading>
+          <Text type="supporting" color="secondary" hasTabularNumbers>{count}</Text>
+        </HStack>
+        <Text color="secondary">{c.desc}</Text>
+      </VStack>
+    </VStack>
+  </ClickableCard>
+);
+
 const StepNumber = ({ n, pad = true }) => (
   <Text weight="bold" size="2xl" hasTabularNumbers style={{ color: 'var(--ih-brass)' }} aria-hidden="true">
     {pad ? String(n).padStart(2, '0') : n}
@@ -67,8 +96,8 @@ export default function Home() {
           <VStack gap={6}>
             <VStack gap={4}>
               <Text weight="semibold" style={{ color: 'var(--ih-brass)' }}>Chennai and Mutlur, since {COMPANY.foundedYear}</Text>
-              <Heading level={1} type="display-1" textWrap="balance">
-                Heating elements made to your drawing
+              <Heading level={1} type="display-1" textWrap="balance" aria-label={HEADLINE}>
+                <RisingWords text={HEADLINE} />
               </Heading>
               <Text type="large" color="secondary" textWrap="pretty">
                 Tubular, cartridge, band, coil and hot runner heaters from our own two factories, for plastics, packaging, rubber and engineering lines. A price within one working day.
@@ -81,7 +110,7 @@ export default function Home() {
             <HStack gap={8} wrap="wrap" paddingBlockStart={2}>
               {[[`${yearsLabel()}`, 'years making heaters'], ['500+', 'custom configurations'], [String(COMPANY.locations.length), 'locations in Tamil Nadu']].map(([n, l]) => (
                 <VStack key={l} gap={0.5}>
-                  <Text size="3xl" weight="bold" hasTabularNumbers>{n}</Text>
+                  <CountUp value={n} size="3xl" weight="bold" />
                   <Text type="supporting" color="secondary">{l}</Text>
                 </VStack>
               ))}
@@ -91,15 +120,17 @@ export default function Home() {
           {hero.length > 0 && (
             <Grid columns={2} gap={3}>
               {hero.map((p, i) => (
-                <ClickableCard key={p.slug} label={p.name} href={`/products/${p.category}/${p.slug}`} padding={0} variant="transparent">
-                  <VStack gap={2}>
-                    <Photo src={p.images[0]} alt={p.imageAlts?.[0] || p.name} width={1400} height={933} ratio={1} fit="cover" priority={i < 2} />
-                    <VStack gap={0} paddingInline={1}>
-                      <Text weight="semibold" maxLines={1}>{p.name}</Text>
-                      <Text type="supporting" color="secondary">{p.categoryLabel}</Text>
+                <VStack key={p.slug} className="ih-settle" style={{ '--i': i }}>
+                  <ClickableCard label={p.name} href={`/products/${p.category}/${p.slug}`} padding={0} variant="transparent">
+                    <VStack gap={2}>
+                      <Photo src={p.images[0]} alt={p.imageAlts?.[0] || p.name} width={1400} height={933} ratio={1} fit="cover" priority={i < 2} />
+                      <VStack gap={0} paddingInline={1}>
+                        <Text weight="semibold" maxLines={1}>{p.name}</Text>
+                        <Text type="supporting" color="secondary">{p.categoryLabel}</Text>
+                      </VStack>
                     </VStack>
-                  </VStack>
-                </ClickableCard>
+                  </ClickableCard>
+                </VStack>
               ))}
             </Grid>
           )}
@@ -112,19 +143,21 @@ export default function Home() {
         <Grid columns={{ minWidth: 340, repeat: 'fit' }} gap={10} align="center">
           <Drawing />
           <VStack gap={5}>
-            <VStack gap={2}>
+            <Reveal gap={2}>
               <Heading level={2} type="display-3">Tell us four things. We build the rest.</Heading>
               <Text color="secondary">No catalogue number needed. Send a drawing, a photo of the old heater, or just these details.</Text>
-            </VStack>
+            </Reveal>
             <VStack gap={4} as="ol">
-              {CALLOUTS.map((c) => (
-                <HStack key={c.n} gap={3} vAlign="start" as="li">
-                  <StepNumber n={c.n} pad={false} />
-                  <VStack gap={0.5}>
-                    <Text weight="semibold">{c.title}</Text>
-                    <Text color="secondary">{c.text}</Text>
-                  </VStack>
-                </HStack>
+              {CALLOUTS.map((c, i) => (
+                <Reveal key={c.n} as="li" index={i + 1}>
+                  <HStack gap={3} vAlign="start">
+                    <StepNumber n={c.n} pad={false} />
+                    <VStack gap={0.5}>
+                      <Text weight="semibold">{c.title}</Text>
+                      <Text color="secondary">{c.text}</Text>
+                    </VStack>
+                  </HStack>
+                </Reveal>
               ))}
             </VStack>
             <HStack gap={3} wrap="wrap">
@@ -138,43 +171,45 @@ export default function Home() {
       {/* Full range */}
       <Band padding={10} label="Product range">
         <HStack justify="between" vAlign="end" wrap="wrap" gap={4}>
-          <VStack gap={2} maxWidth={640}>
+          <Reveal gap={2} maxWidth={640}>
             <Heading level={2}>Our heater range</Heading>
             <Text color="secondary">{products.length} products in {shown.length} families. Every one can be built to your size, wattage and voltage.</Text>
-          </VStack>
+          </Reveal>
           <Button label="Browse all products" variant="secondary" href="/products" />
         </HStack>
-        <Grid columns={{ minWidth: 260, repeat: 'fill' }} gap={6}>
-          {shown.map((c) => (
-            <ClickableCard key={c.slug} label={`${c.label}, ${countIn(c.slug)} products`} href={`/products?category=${c.slug}`} padding={0} variant="transparent">
-              <VStack gap={3}>
-                <Photo src={c.image} alt={c.label} width={PHOTO.width} height={PHOTO.height} ratio={PHOTO.ratio} />
-                <VStack gap={1} paddingInline={1} paddingBlockEnd={2}>
-                  <HStack justify="between" vAlign="center" gap={2}>
-                    <Heading level={3}>{c.label}</Heading>
-                    <Text type="supporting" color="secondary" hasTabularNumbers>{countIn(c.slug)}</Text>
-                  </HStack>
-                  <Text color="secondary">{c.desc}</Text>
-                </VStack>
-              </VStack>
-            </ClickableCard>
+        {/* Tablet and desktop: a grid whose cards fade up in turn */}
+        <Grid columns={{ minWidth: 260, repeat: 'fill' }} gap={6} className="hidden sm:grid">
+          {shown.map((c, i) => (
+            <Reveal key={c.slug} index={i % 3}>
+              <FamilyCard c={c} count={countIn(c.slug)} />
+            </Reveal>
           ))}
         </Grid>
+        {/* Phones: one swipeable row instead of a long stack */}
+        <VStack className="sm:hidden">
+          <Carousel label="Heater families" gap={3} hasSnap hasButtons={false}>
+            {shown.map((c) => (
+              <VStack key={c.slug} width={260}>
+                <FamilyCard c={c} count={countIn(c.slug)} />
+              </VStack>
+            ))}
+          </Carousel>
+        </VStack>
       </Band>
 
       {/* How ordering works */}
       <Band tone="mist" padding={10} label="How ordering works">
-        <Heading level={2}>How ordering works</Heading>
+        <Reveal><Heading level={2}>How ordering works</Heading></Reveal>
         <Grid columns={{ minWidth: 260, repeat: 'fit' }} gap={8}>
           {STEPS.map((s, i) => (
-            <VStack key={s.title} gap={2}>
+            <Reveal key={s.title} gap={2} index={i}>
               <HStack gap={3} vAlign="center">
                 <StepNumber n={i + 1} />
                 <Icon icon={s.icon} color="secondary" />
               </HStack>
               <Heading level={3}>{s.title}</Heading>
               <Text color="secondary">{s.text}</Text>
-            </VStack>
+            </Reveal>
           ))}
         </Grid>
         <HStack gap={3} wrap="wrap">
@@ -189,11 +224,11 @@ export default function Home() {
           <VStack gap={5}>
             <Heading level={2}>Why plants choose us</Heading>
             <VStack gap={5} as="ul">
-              {REASONS.map((r) => (
-                <VStack key={r.title} gap={1} as="li">
+              {REASONS.map((r, i) => (
+                <Reveal key={r.title} gap={1} as="li" index={i}>
                   <Heading level={3}>{r.title}</Heading>
                   <Text color="secondary">{r.text}</Text>
-                </VStack>
+                </Reveal>
               ))}
             </VStack>
             <Link href="/about" isStandalone>More about Indus Heaters</Link>

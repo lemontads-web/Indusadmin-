@@ -11,6 +11,9 @@ import { Icon } from '@astryxdesign/core/Icon';
 import { NumberInput } from '@astryxdesign/core/NumberInput';
 import { TextInput } from '@astryxdesign/core/TextInput';
 import { Thumbnail } from '@astryxdesign/core/Thumbnail';
+import { Lightbox } from '@astryxdesign/core/Lightbox';
+import { ClickableCard } from '@astryxdesign/core/ClickableCard';
+import { Maximize2 } from 'lucide-react';
 import { MetadataList, MetadataListItem } from '@astryxdesign/core/MetadataList';
 import { List } from '@astryxdesign/core/List';
 import { Item } from '@astryxdesign/core/Item';
@@ -21,6 +24,7 @@ import { Divider } from '@astryxdesign/core/Divider';
 import Band from '../site/Band';
 import Photo from '../site/Photo';
 import ProductCard from '../site/ProductCard';
+import Reveal from '../site/Reveal';
 import SaveButton from '../components/SaveButton';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 import { useCatalogue } from '../data/catalogueContext';
@@ -65,6 +69,7 @@ export default function ProductDetail() {
   const [sizes, setSizes] = useState({});
   const [added, setAdded] = useState(false);
   const [photo, setPhoto] = useState(0);
+  const [viewerOpen, setViewerOpen] = useState(false);
   const [shownSlug, setShownSlug] = useState(productSlug);
   if (shownSlug !== productSlug) {
     // Opening another product: start fresh
@@ -129,7 +134,25 @@ export default function ProductDetail() {
         <Grid columns={{ minWidth: 340, repeat: 'fit' }} gap={10} align="start">
           {/* Photos */}
           <VStack gap={3}>
-            <Photo src={product.images[photo] || product.images[0]} alt={alt(photo)} width={1400} height={933} ratio={4 / 3} priority />
+            {/* Click the photo to view it full screen (zoom, swipe between photos) */}
+            <ClickableCard label={`View ${alt(photo)} full screen`} onClick={() => setViewerOpen(true)} padding={0} variant="transparent">
+              <VStack className="relative">
+                {/* key: a new photo remounts and fades in (.ih-swap) */}
+                <Photo key={photo} className="ih-swap" src={product.images[photo] || product.images[0]} alt={alt(photo)} width={1400} height={933} ratio={4 / 3} priority />
+                <HStack gap={1} vAlign="center" className="absolute bottom-3 right-3 rounded-full bg-white/90 px-3 py-1.5 shadow-sm">
+                  <Icon icon={Maximize2} size="sm" color="secondary" />
+                  <Text type="supporting" color="secondary">Full screen</Text>
+                </HStack>
+              </VStack>
+            </ClickableCard>
+            <Lightbox
+              isOpen={viewerOpen}
+              onOpenChange={setViewerOpen}
+              media={product.images.map((src, i) => ({ src, alt: alt(i), caption: product.name }))}
+              index={photo}
+              onIndexChange={setPhoto}
+              hasZoom
+            />
             {product.images.length > 1 && (
               <HStack gap={2} wrap="wrap" as="ul" aria-label={`${product.name} photos`}>
                 {product.images.map((src, i) => (
@@ -251,8 +274,8 @@ export default function ProductDetail() {
         <Band tone="mist" padding={10} label="Related products">
           <Heading level={2}>Related products</Heading>
           <Grid columns={{ minWidth: 240, repeat: 'fill' }} gap={6} as="ul">
-            {related.map((p) => (
-              <VStack as="li" key={p.id}><ProductCard product={p} /></VStack>
+            {related.map((p, i) => (
+              <Reveal as="li" key={p.id} index={i}><ProductCard product={p} /></Reveal>
             ))}
           </Grid>
         </Band>

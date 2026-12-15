@@ -19,8 +19,8 @@ export const workshopTheme = defineTheme({
   }),
   typography: {
     scale: {base: 16, ratio: 1.25},
-    body: {family: 'Archivo Variable', fallbacks: 'Arial, sans-serif'},
-    heading: {family: 'Archivo Variable', fallbacks: 'Arial Black, Arial, sans-serif', weight: '700'},
+    body: {family: 'Chillax', fallbacks: 'Arial, sans-serif'},
+    heading: {family: 'Chillax', fallbacks: 'Arial, sans-serif', weight: '600'},
   },
   radius: {base: 6, multiplier: 1},
   motion: {tempo: 1, character: 'crisp'},
@@ -39,8 +39,10 @@ export const workshopTheme = defineTheme({
     '--ih-grid-minor': 'rgb(19 111 168 / 0.05)',
   },
   components: {
-    // Expanded Archivo for every heading: the one typographic signature.
-    heading: {base: {fontStretch: '118%', letterSpacing: '-0.01em'}},
+    // Chillax headings: semibold, slightly tightened at display sizes.
+    heading: {base: {letterSpacing: '-0.015em'}},
+    // Borderless thumbnails, to match the borderless product photos.
+    thumbnail: {base: {borderWidth: '0'}},
     // Mist bands (footer, "how ordering works") use Section's muted variant.
     section: {'variant:muted': {backgroundColor: 'var(--ih-mist)'}},
     // The site header is sticky: give it a solid surface and a hairline.

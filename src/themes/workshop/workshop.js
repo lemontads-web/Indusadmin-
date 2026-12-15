@@ -32,22 +32,22 @@ export const workshopTheme = {
     "--font-size-4xl": "3.0625rem",
     "--font-size-5xl": "3.8125rem",
     "--text-heading-1-size": "var(--font-size-2xl)",
-    "--text-heading-1-weight": "700",
+    "--text-heading-1-weight": "600",
     "--text-heading-1-leading": "1.4194",
     "--text-heading-2-size": "var(--font-size-xl)",
-    "--text-heading-2-weight": "700",
+    "--text-heading-2-weight": "600",
     "--text-heading-2-leading": "1.44",
     "--text-heading-3-size": "var(--font-size-lg)",
-    "--text-heading-3-weight": "700",
+    "--text-heading-3-weight": "600",
     "--text-heading-3-leading": "1.4",
     "--text-heading-4-size": "var(--font-size-base)",
-    "--text-heading-4-weight": "700",
+    "--text-heading-4-weight": "600",
     "--text-heading-4-leading": "1.5",
     "--text-heading-5-size": "var(--font-size-sm)",
-    "--text-heading-5-weight": "700",
+    "--text-heading-5-weight": "600",
     "--text-heading-5-leading": "1.5385",
     "--text-heading-6-size": "var(--font-size-xs)",
-    "--text-heading-6-weight": "700",
+    "--text-heading-6-weight": "600",
     "--text-heading-6-leading": "1.6",
     "--text-body-size": "var(--font-size-base)",
     "--text-body-weight": "var(--font-weight-normal)",
@@ -92,8 +92,8 @@ export const workshopTheme = {
     "--_astryx-pre-tempo-duration-slow": "700ms",
     "--_astryx-pre-tempo-duration-slow-max": "935ms",
     "--_astryx-motion-tempo": "1",
-    "--font-family-body": "\"Archivo Variable\", Arial, sans-serif",
-    "--font-family-heading": "\"Archivo Variable\", Arial Black, Arial, sans-serif",
+    "--font-family-body": "Chillax, Arial, sans-serif",
+    "--font-family-heading": "Chillax, Arial, sans-serif",
     "--font-family-code": "ui-monospace, \"SF Mono\", Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
     "--color-syntax-keyword": "light-dark(#6b187c, #efa8ff)",
     "--color-syntax-string": "light-dark(#0b5615, #a4d6a3)",
@@ -292,8 +292,7 @@ export const workshopTheme = {
         "lineHeight": "var(--text-display-3-leading)"
       },
       "base": {
-        "fontStretch": "118%",
-        "letterSpacing": "-0.01em"
+        "letterSpacing": "-0.015em"
       }
     },
     "text": {
@@ -574,6 +573,11 @@ export const workshopTheme = {
         "backgroundColor": "var(--ih-mist)"
       }
     },
+    "thumbnail": {
+      "base": {
+        "borderWidth": "0"
+      }
+    },
     "top-nav": {
       "base": {
         "backgroundColor": "var(--color-background-page)",
@@ -631,13 +635,13 @@ export const workshopTheme = {
         "ratio": 1.25
       },
       "body": {
-        "family": "Archivo Variable",
+        "family": "Chillax",
         "fallbacks": "Arial, sans-serif"
       },
       "heading": {
-        "family": "Archivo Variable",
-        "fallbacks": "Arial Black, Arial, sans-serif",
-        "weight": "700"
+        "family": "Chillax",
+        "fallbacks": "Arial, sans-serif",
+        "weight": "600"
       },
       "code": {
         "family": "ui-monospace",

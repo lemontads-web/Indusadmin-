@@ -21,3 +21,72 @@
 }
 /* White studio backgrounds drop out so the part sits on the paper. */
 .ih-blueprint img { mix-blend-mode: multiply; }
+
+/* ───────────── Motion ─────────────
+   Opt-in: main.jsx adds html.ih-motion only when the visitor has not asked
+   for reduced motion. Without that class every element is simply shown.
+   Timing comes from the Astryx motion tokens, so the theme retunes it. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Scroll reveal: fade up as it enters the screen; --i staggers siblings */
+  html.ih-motion .ih-reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity var(--duration-slow, 975ms) var(--ease-entrance, ease-out),
+      transform var(--duration-slow, 975ms) var(--ease-entrance, ease-out);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+  html.ih-motion .ih-reveal.is-in { opacity: 1; transform: none; }
+
+  /* Hero headline: words rise one after another on load */
+  html.ih-motion .ih-word {
+    display: inline-block;
+    animation: ih-rise var(--duration-slow, 975ms) var(--ease-entrance, ease-out) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 60ms);
+  }
+  @keyframes ih-rise { from { opacity: 0; transform: translateY(0.55em); } to { opacity: 1; transform: none; } }
+
+  /* Hero product bench: tiles settle into place after the headline */
+  html.ih-motion .ih-settle {
+    animation: ih-settle var(--duration-slow-max, 1300ms) var(--ease-entrance, ease-out) both;
+    animation-delay: calc(var(--i, 0) * 120ms + 350ms);
+  }
+  @keyframes ih-settle { from { opacity: 0; transform: translateY(36px) scale(0.96); } to { opacity: 1; transform: none; } }
+
+  /* Blueprint drawing: lines draw themselves, then markers pop in 1 to 4 */
+  html.ih-motion .ih-draw .ih-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset var(--duration-slow-max, 1300ms) var(--ease-move, ease-in-out);
+    transition-delay: calc(var(--i, 0) * 260ms + 150ms);
+  }
+  html.ih-motion .ih-draw.is-in .ih-line { stroke-dashoffset: 0; }
+  html.ih-motion .ih-draw .ih-fade {
+    opacity: 0;
+    transition: opacity var(--duration-medium, 410ms) var(--ease-entrance, ease-out);
+    transition-delay: calc(var(--i, 0) * 260ms + 700ms);
+  }
+  html.ih-motion .ih-draw.is-in .ih-fade { opacity: 1; }
+  html.ih-motion .ih-draw .ih-marker {
+    opacity: 0;
+    transform: scale(0.2);
+    transform-box: fill-box;
+    transform-origin: center;
+    transition:
+      opacity var(--duration-medium, 410ms) var(--ease-entrance, ease-out),
+      transform var(--duration-medium, 410ms) cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition-delay: calc(var(--i, 0) * 260ms + 900ms);
+  }
+  html.ih-motion .ih-draw.is-in .ih-marker { opacity: 1; transform: none; }
+  /* The part itself fades onto the paper first */
+  html.ih-motion .ih-draw img { opacity: 0; transition: opacity var(--duration-slow, 975ms) var(--ease-entrance, ease-out); }
+  html.ih-motion .ih-draw.is-in img { opacity: 1; }
+
+  /* Enquiry button: springy bump when the list grows */
+  html.ih-motion .ih-bump { animation: ih-bump var(--duration-medium-max, 550ms) cubic-bezier(0.34, 1.56, 0.64, 1); }
+  @keyframes ih-bump { 0% { transform: scale(1); } 35% { transform: scale(1.16); } 100% { transform: scale(1); } }
+
+  /* Product photo swap: the new photo fades in */
+  html.ih-motion .ih-swap { animation: ih-fade var(--duration-medium, 410ms) var(--ease-entrance, ease-out) both; }
+  @keyframes ih-fade { from { opacity: 0; transform: scale(0.985); } to { opacity: 1; transform: none; } }
+}

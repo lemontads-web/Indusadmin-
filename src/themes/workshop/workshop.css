@@ -110,22 +110,22 @@
     --_scaled-font-size-5xl: calc(3.8125rem * var(--_dynamic-type-large-title, 1));
     --font-size-5xl: var(--_scaled-font-size-5xl);
     --text-heading-1-size: var(--font-size-2xl);
-    --text-heading-1-weight: 700;
+    --text-heading-1-weight: 600;
     --text-heading-1-leading: 1.4194;
     --text-heading-2-size: var(--font-size-xl);
-    --text-heading-2-weight: 700;
+    --text-heading-2-weight: 600;
     --text-heading-2-leading: 1.44;
     --text-heading-3-size: var(--font-size-lg);
-    --text-heading-3-weight: 700;
+    --text-heading-3-weight: 600;
     --text-heading-3-leading: 1.4;
     --text-heading-4-size: var(--font-size-base);
-    --text-heading-4-weight: 700;
+    --text-heading-4-weight: 600;
     --text-heading-4-leading: 1.5;
     --text-heading-5-size: var(--font-size-sm);
-    --text-heading-5-weight: 700;
+    --text-heading-5-weight: 600;
     --text-heading-5-leading: 1.5385;
     --text-heading-6-size: var(--font-size-xs);
-    --text-heading-6-weight: 700;
+    --text-heading-6-weight: 600;
     --text-heading-6-leading: 1.6;
     --text-body-size: var(--font-size-base);
     --text-body-weight: var(--font-weight-normal);
@@ -170,8 +170,8 @@
     --_astryx-pre-tempo-duration-slow: 700ms;
     --_astryx-pre-tempo-duration-slow-max: 935ms;
     --_astryx-motion-tempo: 1;
-    --font-family-body: "Archivo Variable", Arial, sans-serif;
-    --font-family-heading: "Archivo Variable", Arial Black, Arial, sans-serif;
+    --font-family-body: Chillax, Arial, sans-serif;
+    --font-family-heading: Chillax, Arial, sans-serif;
     --font-family-code: ui-monospace, "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     --color-syntax-keyword: light-dark(#6b187c, #efa8ff);
     --color-syntax-string: light-dark(#0b5615, #a4d6a3);
@@ -381,8 +381,7 @@
   }
 
   .astryx-heading {
-    font-stretch: 118%;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
   }
 
   .astryx-text[data-type="body"] {
@@ -1522,6 +1521,10 @@
     background-color: var(--ih-mist);
   }
 
+  .astryx-thumbnail {
+    border-width: 0;
+  }
+
   .astryx-top-nav {
     background-color: var(--color-background-page);
     border-block-end: 1px solid var(--color-border);
@@ -1612,22 +1615,22 @@
     --_scaled-font-size-5xl: calc(2.625rem * var(--_dynamic-type-large-title, 1));
     --font-size-5xl: var(--_scaled-font-size-5xl);
     --text-heading-1-size: var(--font-size-2xl);
-    --text-heading-1-weight: 700;
+    --text-heading-1-weight: 600;
     --text-heading-1-leading: 1.3846;
     --text-heading-2-size: var(--font-size-xl);
-    --text-heading-2-weight: 700;
+    --text-heading-2-weight: 600;
     --text-heading-2-leading: 1.4545;
     --text-heading-3-size: var(--font-size-lg);
-    --text-heading-3-weight: 700;
+    --text-heading-3-weight: 600;
     --text-heading-3-leading: 1.4737;
     --text-heading-4-size: var(--font-size-base);
-    --text-heading-4-weight: 700;
+    --text-heading-4-weight: 600;
     --text-heading-4-leading: 1.5;
     --text-heading-5-size: var(--font-size-sm);
-    --text-heading-5-weight: 700;
+    --text-heading-5-weight: 600;
     --text-heading-5-leading: 1.4286;
     --text-heading-6-size: var(--font-size-xs);
-    --text-heading-6-weight: 700;
+    --text-heading-6-weight: 600;
     --text-heading-6-leading: 1.6667;
     --text-body-size: var(--font-size-base);
     --text-body-weight: var(--font-weight-normal);
@@ -1653,8 +1656,8 @@
     --text-display-3-size: var(--font-size-3xl);
     --text-display-3-weight: var(--font-weight-normal);
     --text-display-3-leading: 1.4667;
-    --font-family-body: "Archivo Variable", Arial, sans-serif;
-    --font-family-heading: "Archivo Variable", Arial Black, Arial, sans-serif;
+    --font-family-body: Chillax, Arial, sans-serif;
+    --font-family-heading: Chillax, Arial, sans-serif;
     --font-family-code: ui-monospace, "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   }
   }

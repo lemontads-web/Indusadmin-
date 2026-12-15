@@ -8,7 +8,7 @@ import { AspectRatio } from '@astryxdesign/core/AspectRatio';
 // Offers and festival greetings the team adds in the admin panel
 // (banners with placement "home_hero"). Shown under the Home hero, each
 // as a card: its photo (phone photo on small screens) and caption.
-const fill = { width: '100%', height: '100%', objectFit: 'cover', borderRadius: 'var(--radius-container)' };
+const fill = { width: '100%', height: '100%', objectFit: 'cover' };
 
 export default function HomeBanners({ banners }) {
   if (!banners.length) return null;

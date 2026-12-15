@@ -12,6 +12,7 @@ import { EmptyState } from '@astryxdesign/core/EmptyState';
 import { Card } from '@astryxdesign/core/Card';
 import Band from '../site/Band';
 import ProductCard from '../site/ProductCard';
+import Reveal from '../site/Reveal';
 import { useCatalogue } from '../data/catalogueContext';
 import { searchProducts } from '../utils/productSearch';
 import { whatsappLink } from '../utils/whatsapp';
@@ -142,10 +143,10 @@ export default function Products() {
               />
             ) : (
               <Grid columns={{ minWidth: 240, repeat: 'fill' }} gap={6} as="ul">
-                {results.map((p) => (
-                  <VStack as="li" key={p.id}>
+                {results.map((p, i) => (
+                  <Reveal as="li" key={p.id} index={i % 4}>
                     <ProductCard product={p} showCategory={!active} headingLevel={2} />
-                  </VStack>
+                  </Reveal>
                 ))}
               </Grid>
             )}

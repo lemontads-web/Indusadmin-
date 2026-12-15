@@ -1,4 +1,4 @@
-import { Suspense, lazy, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { ClipboardList, Heart, Menu } from 'lucide-react';
 import { TopNav, TopNavItem, TopNavMenu } from '@astryxdesign/core/TopNav';
@@ -41,6 +41,21 @@ export default function Navbar({ strip = null }) {
   };
   const enquiryCount = useCartStore((s) => s.getTotalCount());
   const savedCount = useSavedStore((s) => s.items.length);
+
+  // A small springy bump on the Enquiry button when something is added
+  // (not on page load or removal). CSS .ih-bump, off under reduced motion;
+  // Astryx's useAnimator would add ~20 kB to every page for the same effect.
+  const bumpRef = useRef(null);
+  const lastCount = useRef(enquiryCount);
+  useEffect(() => {
+    const el = bumpRef.current;
+    if (el && enquiryCount > lastCount.current) {
+      el.classList.remove('ih-bump');
+      void el.offsetWidth; // restart the animation
+      el.classList.add('ih-bump');
+    }
+    lastCount.current = enquiryCount;
+  }, [enquiryCount]);
   const { products, categories: allCategories } = useCatalogue();
   const categories = allCategories.filter((c) => products.some((p) => p.category === c.slug));
 
@@ -80,6 +95,7 @@ export default function Navbar({ strip = null }) {
               href="/saved"
               icon={<Icon icon={Heart} />}
             />
+            <HStack ref={bumpRef} vAlign="center">
             <HStack className="hidden sm:flex">
               <Button
                 label={enquiryCount > 0 ? `Enquiry (${enquiryCount})` : 'Enquiry'}
@@ -92,6 +108,7 @@ export default function Navbar({ strip = null }) {
             {/* Phones: icon only, so the bar stays on one line */}
             <HStack className="sm:hidden">
               <IconButton label={enquiryLabel} variant="primary" href="/enquiry" icon={<Icon icon={ClipboardList} color="inherit" />} />
+            </HStack>
             </HStack>
             <HStack className="lg:hidden">
               <IconButton

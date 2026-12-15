@@ -5,6 +5,8 @@ import { Button } from '@astryxdesign/core/Button';
 import { MetadataList, MetadataListItem } from '@astryxdesign/core/MetadataList';
 import Band from '../site/Band';
 import Photo from '../site/Photo';
+import Reveal from '../site/Reveal';
+import CountUp from '../site/CountUp';
 import LocationsMap from '../components/LocationsMap';
 import pvtCert from '../assets/pvt-limited.jpg';
 import aboutHeroImg from '../assets/products/about-hero.jpg';
@@ -51,9 +53,9 @@ export default function About() {
 
       <Band tone="mist" padding={8} label="Indus Heaters in numbers">
         <MetadataList columns={3} orientation="horizontal" label={{ position: 'top' }}>
-          <MetadataListItem label="Making heaters"><Text size="3xl" weight="bold">{yearsLabel()} years</Text></MetadataListItem>
-          <MetadataListItem label="Custom configurations built"><Text size="3xl" weight="bold">500+</Text></MetadataListItem>
-          <MetadataListItem label="Factories and sales offices"><Text size="3xl" weight="bold">{COMPANY.locations.length}</Text></MetadataListItem>
+          <MetadataListItem label="Making heaters (years)"><CountUp value={yearsLabel()} size="3xl" weight="bold" /></MetadataListItem>
+          <MetadataListItem label="Custom configurations built"><CountUp value="500+" size="3xl" weight="bold" /></MetadataListItem>
+          <MetadataListItem label="Factories and sales offices"><CountUp value={String(COMPANY.locations.length)} size="3xl" weight="bold" /></MetadataListItem>
         </MetadataList>
       </Band>
 
@@ -73,12 +75,12 @@ export default function About() {
       <Band tone="mist" padding={10} label="Milestones">
         <Heading level={2}>Milestones</Heading>
         <Grid columns={{ minWidth: 220, repeat: 'fit' }} gap={8} as="ol">
-          {MILESTONES.map((m) => (
-            <VStack key={m.year} gap={1} as="li">
+          {MILESTONES.map((m, i) => (
+            <Reveal key={m.year} gap={1} as="li" index={i}>
               <Year>{m.year}</Year>
               <Heading level={3}>{m.title}</Heading>
               <Text color="secondary">{m.text}</Text>
-            </VStack>
+            </Reveal>
           ))}
         </Grid>
       </Band>
@@ -86,11 +88,11 @@ export default function About() {
       <Band padding={10} label="What we stand for">
         <Heading level={2}>What we stand for</Heading>
         <Grid columns={{ minWidth: 240, repeat: 'fit' }} gap={8}>
-          {VALUES.map((v) => (
-            <VStack key={v.title} gap={2}>
+          {VALUES.map((v, i) => (
+            <Reveal key={v.title} gap={2} index={i}>
               <Heading level={3}>{v.title}</Heading>
               <Text color="secondary">{v.text}</Text>
-            </VStack>
+            </Reveal>
           ))}
         </Grid>
       </Band>
