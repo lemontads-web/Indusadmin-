@@ -71,7 +71,7 @@ export default function Products() {
             <TextInput
               type="search"
               label="Search products"
-              placeholder="e.g. immersion, thermocouple"
+              placeholder="e.g. immersion, thermocouple…"
               startIcon="search"
               hasClear
               value={query}

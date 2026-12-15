@@ -46,7 +46,12 @@ export const workshopTheme = defineTheme({
     // Mist bands (footer, "how ordering works") use Section's muted variant.
     section: {'variant:muted': {backgroundColor: 'var(--ih-mist)'}},
     // The site header is sticky: give it a solid surface and a hairline.
-    'top-nav': {base: {backgroundColor: 'var(--color-background-page)', borderBlockEnd: '1px solid var(--color-border)'}},
+    // Sticky header is frosted glass: translucent here, blur in site.css
+    // (the theme pipeline does not emit backdrop-filter).
+    'top-nav': {base: {
+      backgroundColor: 'rgb(255 255 255 / 0.72)',
+      borderBlockEnd: '1px solid rgb(18 21 25 / 0.08)',
+    }},
   },
 });
 

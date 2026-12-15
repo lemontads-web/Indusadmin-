@@ -249,15 +249,15 @@ export default function Enquiry() {
                     type="tel"
                     htmlName="contactNumber"
                     autoComplete="tel"
-                    placeholder="e.g. 98765 43210"
+                    placeholder="e.g. 98765 43210…"
                     description="We'll call or WhatsApp you with the price."
                     {...field('contactNumber')}
                     status={status('contactNumber')}
                   />
-                  <TextInput label="Email" type="email" htmlName="email" autoComplete="email" isOptional {...field('email')} status={status('email')} />
+                  <TextInput label="Email" type="email" htmlName="email" autoComplete="email" hasSpellCheck={false} isOptional {...field('email')} status={status('email')} />
                 </Grid>
                 <TextArea label="Delivery address" htmlName="deliveryAddress" isOptional rows={3} description="Only needed if you want the price including delivery." {...field('deliveryAddress')} />
-                <TextArea label="Anything else?" htmlName="message" isOptional rows={3} placeholder="Delivery date, application, the machine it's for" {...field('message')} />
+                <TextArea label="Anything else?" htmlName="message" isOptional rows={3} placeholder="Delivery date, application, the machine it’s for…" {...field('message')} />
                 <FileInput
                   label="Drawings or photos"
                   isOptional

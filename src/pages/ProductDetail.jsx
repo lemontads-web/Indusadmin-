@@ -138,7 +138,7 @@ export default function ProductDetail() {
             <ClickableCard label={`View ${alt(photo)} full screen`} onClick={() => setViewerOpen(true)} padding={0} variant="transparent">
               <VStack className="relative">
                 {/* key: a new photo remounts and fades in (.ih-swap) */}
-                <Photo key={photo} className="ih-swap" src={product.images[photo] || product.images[0]} alt={alt(photo)} width={1400} height={933} ratio={4 / 3} priority />
+                <Photo key={photo} className="ih-swap" src={product.images[photo] || product.images[0]} alt={alt(photo)} width={1400} height={933} ratio={4 / 3} priority vtName={photo === 0 ? `photo-${product.slug}` : undefined} />
                 <HStack gap={1} vAlign="center" className="absolute bottom-3 right-3 rounded-full bg-white/90 px-3 py-1.5 shadow-sm">
                   <Icon icon={Maximize2} size="sm" color="secondary" />
                   <Text type="supporting" color="secondary">Full screen</Text>
@@ -190,7 +190,8 @@ export default function ProductDetail() {
                     <TextInput
                       key={f.key}
                       label={`${f.label} (${f.unit})`}
-                      placeholder={f.placeholder}
+                      placeholder={`${f.placeholder}…`}
+                      autoComplete="off"
                       value={sizes[f.key] || ''}
                       onChange={(v) => setSizes((s) => ({ ...s, [f.key]: v }))}
                       isOptional

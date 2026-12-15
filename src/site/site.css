@@ -90,3 +90,107 @@
   html.ih-motion .ih-swap { animation: ih-fade var(--duration-medium, 410ms) var(--ease-entrance, ease-out) both; }
   @keyframes ih-fade { from { opacity: 0; transform: scale(0.985); } to { opacity: 1; transform: none; } }
 }
+
+/* ───────────── Premium: frosted glass, depth, 3D ───────────── */
+
+/* Frosted sticky header: the page blurs behind it (background from the theme) */
+.astryx-top-nav {
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+}
+
+/* Frosted glass panel (chips, photo captions) */
+.ih-glass {
+  background: rgb(255 255 255 / 0.62);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid rgb(255 255 255 / 0.75);
+  box-shadow: 0 1px 1px rgb(18 21 25 / 0.04), 0 12px 32px -12px rgb(18 21 25 / 0.22);
+  border-radius: var(--radius-container);
+}
+
+/* Layered shadow: objects float above the page instead of being boxed in */
+.ih-depth {
+  background: #fff;
+  border-radius: var(--radius-container);
+  box-shadow:
+    0 1px 2px rgb(18 21 25 / 0.05),
+    0 8px 24px -10px rgb(18 21 25 / 0.14),
+    0 28px 56px -28px rgb(19 111 168 / 0.28);
+  transition: box-shadow var(--duration-medium, 410ms) var(--ease-standard, ease-out);
+}
+.ih-depth:hover {
+  box-shadow:
+    0 2px 4px rgb(18 21 25 / 0.06),
+    0 16px 40px -12px rgb(18 21 25 / 0.2),
+    0 44px 80px -32px rgb(19 111 168 / 0.38);
+}
+
+/* Hero backdrop: two soft light pools (logo blue, brass) behind the bench */
+.ih-stage { position: relative; isolation: isolate; }
+.ih-glow {
+  position: absolute; inset: -12% -8%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(40% 45% at 30% 35%, rgb(19 111 168 / 0.22), transparent 70%),
+    radial-gradient(35% 40% at 75% 70%, rgb(138 97 34 / 0.18), transparent 70%);
+  filter: blur(30px);
+}
+
+/* 3D tilt: useTilt sets --rx / --ry from the pointer; children with
+   .ih-pop float above the card in depth */
+.ih-tilt {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform var(--duration-medium, 410ms) var(--ease-move, ease-out);
+  will-change: transform;
+}
+.ih-tilt.is-tilting { transition-duration: 80ms; }
+.ih-tilt .ih-pop { transform: translateZ(36px); }
+
+/* Hero photo captions: under the photo on phones, frosted glass floating
+   over the photo from 640 px */
+@media (min-width: 640px) {
+  .ih-caption {
+    position: absolute; left: 8px; right: 8px; bottom: 8px;
+    background: rgb(255 255 255 / 0.62);
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
+    backdrop-filter: blur(18px) saturate(170%);
+    border: 1px solid rgb(255 255 255 / 0.75);
+    box-shadow: 0 1px 1px rgb(18 21 25 / 0.04), 0 12px 32px -12px rgb(18 21 25 / 0.22);
+    border-radius: var(--radius-container);
+  }
+}
+
+/* The hero glow spills past the column; never let it cause sideways scroll */
+main { overflow-x: clip; }
+
+/* Floating chip over the hero bench */
+.ih-float { position: absolute; z-index: 2; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html.ih-motion .ih-glow { animation: ih-drift 18s ease-in-out infinite alternate; }
+  @keyframes ih-drift {
+    from { transform: translate3d(-2%, -1%, 0) scale(1); }
+    to { transform: translate3d(3%, 2%, 0) scale(1.08); }
+  }
+  html.ih-motion .ih-float { animation: ih-bob 6s ease-in-out infinite alternate; }
+  @keyframes ih-bob { from { transform: translateY(-4px); } to { transform: translateY(6px); } }
+}
+
+/* Page changes cross-fade with a slight rise; a product photo carries over
+   into its own page (shared view-transition-name). Native View Transitions,
+   triggered by React Router; browsers without support just navigate. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: 160ms ease-in both ih-vt-out; }
+  ::view-transition-new(root) { animation: 260ms cubic-bezier(0.24, 1, 0.4, 1) 80ms both ih-vt-in; }
+  @keyframes ih-vt-out { to { opacity: 0; } }
+  @keyframes ih-vt-in { from { opacity: 0; transform: translateY(10px); } }
+  ::view-transition-group(*) { animation-duration: 420ms; animation-timing-function: cubic-bezier(0.24, 1, 0.4, 1); }
+}
+
+/* Vercel Web Interface Guidelines: touch and anchors */
+html { -webkit-tap-highlight-color: rgb(19 111 168 / 0.15); }
+a, button, [role="button"], input, label, select, textarea { touch-action: manipulation; }
+@media (pointer: fine) { html { overscroll-behavior: none; } }
+/* Anchored sections (#find-us) stop below the sticky header */
+[id] { scroll-margin-top: 96px; }

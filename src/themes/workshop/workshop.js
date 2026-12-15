@@ -580,8 +580,8 @@ export const workshopTheme = {
     },
     "top-nav": {
       "base": {
-        "backgroundColor": "var(--color-background-page)",
-        "borderBlockEnd": "1px solid var(--color-border)"
+        "backgroundColor": "rgb(255 255 255 / 0.72)",
+        "borderBlockEnd": "1px solid rgb(18 21 25 / 0.08)"
       }
     }
   },

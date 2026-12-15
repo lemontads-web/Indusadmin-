@@ -8,9 +8,10 @@ import { AspectRatio } from '@astryxdesign/core/AspectRatio';
 const containImg = { width: '100%', height: '100%', objectFit: 'contain', mixBlendMode: 'multiply' };
 const coverImg = { width: '100%', height: '100%', objectFit: 'cover', mixBlendMode: 'multiply' };
 
-export default function Photo({ src, alt, ratio = 4 / 3, fit = 'contain', priority = false, width = 800, height = 600, className = '' }) {
+// vtName: a view-transition-name, so the same photo glides into the product page.
+export default function Photo({ src, alt, ratio = 4 / 3, fit = 'contain', priority = false, width = 800, height = 600, className = '', vtName }) {
   return (
-    <AspectRatio ratio={ratio} className={`ih-photo ${className}`.trim()}>
+    <AspectRatio ratio={ratio} className={`ih-photo ${className}`.trim()} style={vtName ? { viewTransitionName: vtName } : undefined}>
       <img
         src={src}
         alt={alt}

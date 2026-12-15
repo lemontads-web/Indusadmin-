@@ -117,10 +117,10 @@ export default function Contact() {
                 <Grid columns={{ minWidth: 220, repeat: 'fit' }} gap={4}>
                   <TextInput label="Full name" autoComplete="name" {...field('name')} />
                   <TextInput label="Company" autoComplete="organization" isOptional {...field('company')} />
-                  <TextInput label="Email" type="email" autoComplete="email" {...field('email')} />
+                  <TextInput label="Email" type="email" autoComplete="email" hasSpellCheck={false} {...field('email')} />
                   <TextInput label="Phone" type="tel" autoComplete="tel" {...field('phone')} />
                 </Grid>
-                <TextArea label="Message" rows={5} placeholder="Describe your requirement or question" {...field('message')} />
+                <TextArea label="Message" rows={5} placeholder="Describe your requirement or question…" {...field('message')} />
                 {sendError && <Banner status="error" title="Not sent" description={sendError} collapsible={false} />}
                 <Button label={loading ? 'Sending…' : 'Send message'} type="submit" variant="primary" size="lg" width="100%" isLoading={loading} />
               </VStack>

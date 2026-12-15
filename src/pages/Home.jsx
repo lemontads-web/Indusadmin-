@@ -13,6 +13,8 @@ import HomeBanners from '../site/HomeBanners';
 import Drawing from '../site/Drawing';
 import Reveal from '../site/Reveal';
 import CountUp from '../site/CountUp';
+import Tilt from '../site/Tilt';
+import { Clock } from 'lucide-react';
 import { Carousel } from '@astryxdesign/core/Carousel';
 import { CALLOUTS } from '../site/drawingCallouts';
 import { useCatalogue } from '../data/catalogueContext';
@@ -57,7 +59,8 @@ const RisingWords = ({ text }) => text.split(' ').map((w, i, all) => (
 
 // One heater family on the Home range (grid on desktop, carousel on phones).
 const FamilyCard = ({ c, count }) => (
-  <ClickableCard label={`${c.label}, ${count} products`} href={`/products?category=${c.slug}`} padding={0} variant="transparent">
+  <Tilt strength={4} height="100%">
+  <ClickableCard label={`${c.label}, ${count} products`} href={`/products?category=${c.slug}`} padding={3} variant="transparent" className="ih-depth" height="100%">
     <VStack gap={3}>
       <Photo src={c.image} alt={c.label} width={PHOTO.width} height={PHOTO.height} ratio={PHOTO.ratio} />
       <VStack gap={1} paddingInline={1} paddingBlockEnd={2}>
@@ -69,6 +72,7 @@ const FamilyCard = ({ c, count }) => (
       </VStack>
     </VStack>
   </ClickableCard>
+  </Tilt>
 );
 
 const StepNumber = ({ n, pad = true }) => (
@@ -118,21 +122,33 @@ export default function Home() {
           </VStack>
 
           {hero.length > 0 && (
-            <Grid columns={2} gap={3}>
-              {hero.map((p, i) => (
-                <VStack key={p.slug} className="ih-settle" style={{ '--i': i }}>
-                  <ClickableCard label={p.name} href={`/products/${p.category}/${p.slug}`} padding={0} variant="transparent">
-                    <VStack gap={2}>
-                      <Photo src={p.images[0]} alt={p.imageAlts?.[0] || p.name} width={1400} height={933} ratio={1} fit="cover" priority={i < 2} />
-                      <VStack gap={0} paddingInline={1}>
-                        <Text weight="semibold" maxLines={1}>{p.name}</Text>
-                        <Text type="supporting" color="secondary">{p.categoryLabel}</Text>
-                      </VStack>
-                    </VStack>
-                  </ClickableCard>
-                </VStack>
-              ))}
-            </Grid>
+            <VStack className="ih-stage">
+              {/* Depth: soft light pools drift behind the bench */}
+              <VStack className="ih-glow" aria-hidden="true" />
+              <Grid columns={2} gap={4}>
+                {hero.map((p, i) => (
+                  <VStack key={p.slug} className="ih-settle" style={{ '--i': i }}>
+                    <Tilt strength={7}>
+                      <ClickableCard label={p.name} href={`/products/${p.category}/${p.slug}`} padding={0} variant="transparent" className="ih-depth">
+                        <VStack className="relative" style={{ transformStyle: 'preserve-3d' }}>
+                          <Photo src={p.images[0]} alt={p.imageAlts?.[0] || p.name} width={1400} height={933} ratio={1} fit="cover" priority={i < 2} vtName={`photo-${p.slug}`} />
+                          {/* Frosted caption floats above the photo in depth */}
+                          <VStack gap={0} padding={2} className="ih-caption ih-pop">
+                            <Text weight="semibold" maxLines={1}>{p.name}</Text>
+                            <Text type="supporting" color="secondary">{p.categoryLabel}</Text>
+                          </VStack>
+                        </VStack>
+                      </ClickableCard>
+                    </Tilt>
+                  </VStack>
+                ))}
+              </Grid>
+              {/* Floating frosted chip: the promise, kept in view beside the parts */}
+              <HStack gap={2} vAlign="center" padding={3} className="ih-glass ih-float -top-5 -left-4 hidden sm:flex">
+                <Icon icon={Clock} size="sm" color="accent" />
+                <Text weight="semibold">Price within 1 working day</Text>
+              </HStack>
+            </VStack>
           )}
         </Grid>
         <HomeBanners banners={homeBanners} />
@@ -141,7 +157,11 @@ export default function Home() {
       {/* Signature: the part, marked up like a technical drawing */}
       <Band tone="mist" padding={10} label="Made to your drawing">
         <Grid columns={{ minWidth: 340, repeat: 'fit' }} gap={10} align="center">
-          <Drawing />
+          <Tilt strength={4}>
+            <VStack className="ih-depth" padding={3}>
+              <Drawing />
+            </VStack>
+          </Tilt>
           <VStack gap={5}>
             <Reveal gap={2}>
               <Heading level={2} type="display-3">Tell us four things. We build the rest.</Heading>
