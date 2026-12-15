@@ -1,13 +1,16 @@
-import { ArrowRight, FileText, MessageCircle, Truck } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Grid } from '@astryxdesign/core/Grid';
 import { HStack, VStack } from '@astryxdesign/core/Layout';
 import { Heading, Text } from '@astryxdesign/core/Text';
 import { Button } from '@astryxdesign/core/Button';
 import { Icon } from '@astryxdesign/core/Icon';
 import { ClickableCard } from '@astryxdesign/core/ClickableCard';
-import { MetadataList, MetadataListItem } from '@astryxdesign/core/MetadataList';
-import { Link } from '@astryxdesign/core/Link';
 import Band from '../site/Band';
+import PromiseStrip from '../site/PromiseStrip';
+import PartsMarquee from '../site/PartsMarquee';
+import RouterLink from '../site/RouterLink';
+import useInView from '../site/useInView';
+import { AspectRatio } from '@astryxdesign/core/AspectRatio';
 import Photo from '../site/Photo';
 import HomeBanners from '../site/HomeBanners';
 import Drawing from '../site/Drawing';
@@ -16,9 +19,8 @@ import CountUp from '../site/CountUp';
 import Tilt from '../site/Tilt';
 import HeroShowcase from '../site/HeroShowcase';
 import { TextInput } from '@astryxdesign/core/TextInput';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Clock } from 'lucide-react';
 import { Carousel } from '@astryxdesign/core/Carousel';
 import { CALLOUTS } from '../site/drawingCallouts';
 import { useCatalogue } from '../data/catalogueContext';
@@ -32,10 +34,31 @@ const PHOTO = { width: 898, height: 500, ratio: 898 / 500 };
 const HERO_PRODUCTS = ['ceramic-band-heaters', 'high-density-cartridge-heaters', 'spring-coil-heaters', 'u-shaped-tubular-heaters'];
 
 const STEPS = [
-  { icon: FileText, title: 'Send your drawing or pick a product', text: 'Add products to your enquiry list, or send a drawing, photo or the old heater’s details.' },
-  { icon: MessageCircle, title: 'We confirm the spec and price', text: 'An engineer checks wattage, voltage, size and sheath with you, and you get a price within one working day.' },
-  { icon: Truck, title: 'Made in our factory and dispatched', text: 'Your heaters are built in Chennai or Mutlur and sent to you, anywhere in India.' },
+  { title: 'Send your drawing', text: 'Or a photo of the old heater, or just the size, voltage and wattage.' },
+  { title: 'We confirm the spec', text: 'An engineer checks the details with you and suggests the right watt density.' },
+  { title: 'You get a price', text: 'Within one working day, on the phone or WhatsApp.' },
+  { title: 'Made and dispatched', text: 'Built in Chennai or Mutlur and sent to you anywhere in India.' },
 ];
+
+// Four numbered steps joined by a brass line that draws across on scroll.
+function ProcessSteps() {
+  const ref = useRef(null);
+  const inView = useInView(ref, { threshold: 0.4 });
+  return (
+    <VStack ref={ref} className={`ih-process${inView ? ' is-in' : ''}`}>
+      <VStack className="ih-process-line" aria-hidden="true" />
+      <Grid columns={{ minWidth: 200, repeat: 'fit' }} gap={8} as="ol">
+        {STEPS.map((s, i) => (
+          <Reveal key={s.title} gap={2} as="li" index={i}>
+            <VStack className="ih-step-dot" aria-hidden="true">{i + 1}</VStack>
+            <Heading level={3}>{s.title}</Heading>
+            <Text color="secondary">{s.text}</Text>
+          </Reveal>
+        ))}
+      </Grid>
+    </VStack>
+  );
+}
 
 const REASONS = [
   { title: 'The right watt density', text: 'We help you choose the watt density that suits your machine, so the heater uses less power and lasts longer.' },
@@ -43,11 +66,12 @@ const REASONS = [
   { title: 'Built to your specification', text: 'Wattage, voltage, size, sheath material and terminals made to your drawing.' },
 ];
 
+// [name, what they heat, family to show, photo]
 const INDUSTRIES = [
-  ['Plastics, packaging and rubber', 'Injection and blow moulding, extrusion, PET preforms, sealing and corrugation lines, moulds and dies.'],
-  ['Process and fluids', 'Water, oil and chemical heating, food processing, powder coating, foundries and power plants.'],
-  ['Engineering and automotive', 'Dies, platens and tooling, automotive plants and kitchen equipment makers.'],
-  ['HVAC and domestic', 'Air heating, defrost for cold rooms and air conditioning, and appliance elements.'],
+  ['Plastics and packaging', 'Barrels, nozzles, moulds and sealing jaws.', 'band-heaters', '/images/products/main-image9.jpg'],
+  ['Process and fluids', 'Water, oil and chemicals, coating and curing.', 'tubular-heaters', '/images/products/main-image7.jpg'],
+  ['Engineering and dies', 'Dies, platens, tooling and hot runners.', 'cartridge-heaters', '/images/products/main-image3.jpg'],
+  ['HVAC and air', 'Air heating, defrost and appliance elements.', 'tubular-heaters', '/images/products/main-image10.jpg'],
 ];
 
 // Brass step number: a small detail accent, never an action colour (brand guide).
@@ -97,6 +121,8 @@ export default function Home() {
   const [query, setQuery] = useState('');
   const homeBanners = banners.filter((b) => b.placement === 'home_hero');
   const shown = categories.filter((c) => products.some((p) => p.category === c.slug));
+  // Marquee: one product per family, the first that has a photo
+  const marquee = shown.map((c) => products.find((p) => p.category === c.slug && p.images?.[0])).filter(Boolean);
   const hero = HERO_PRODUCTS.map((slug) => products.find((p) => p.slug === slug)).filter((p) => p?.images?.[0]);
   const countIn = (slug) => products.filter((p) => p.category === slug).length;
 
@@ -156,6 +182,26 @@ export default function Home() {
         <HomeBanners banners={homeBanners} />
       </Band>
 
+      <PromiseStrip />
+
+      {/* Statement: one big line with a heat word, three reasons, then the parts themselves */}
+      <Band padding={10} gap={8} label="Why Indus Heaters">
+        <Reveal gap={3} maxWidth={900}>
+          <Heading level={2} type="display-1" textWrap="balance">
+            We build the heater your machine <span style={{ color: 'var(--ih-ember)' }}>actually</span> needs.
+          </Heading>
+        </Reveal>
+        <Grid columns={{ minWidth: 260, repeat: 'fit' }} gap={8} as="ul">
+          {REASONS.map((r, i) => (
+            <Reveal key={r.title} gap={1} as="li" index={i}>
+              <Heading level={3}>{r.title}</Heading>
+              <Text color="secondary">{r.text}</Text>
+            </Reveal>
+          ))}
+        </Grid>
+      </Band>
+      <PartsMarquee products={marquee} />
+
       {/* Signature: the part, marked up like a technical drawing */}
       <Band tone="mist" padding={10} label="Made to your drawing">
         <Grid columns={{ minWidth: 340, repeat: 'fit' }} gap={10} align="center">
@@ -200,7 +246,7 @@ export default function Home() {
           <Button label="Browse all products" variant="secondary" href="/products" />
         </HStack>
         {/* Tablet and desktop: a grid whose cards fade up in turn */}
-        <Grid columns={{ minWidth: 260, repeat: 'fill' }} gap={6} className="hidden sm:grid">
+        <Grid columns={{ minWidth: 260, repeat: 'fill' }} gap={6} className="hidden sm:grid ih-focus-grid">
           {shown.map((c, i) => (
             <Reveal key={c.slug} index={i % 3}>
               <FamilyCard c={c} count={countIn(c.slug)} />
@@ -219,67 +265,40 @@ export default function Home() {
         </VStack>
       </Band>
 
-      {/* How ordering works */}
-      <Band tone="mist" padding={10} label="How ordering works">
-        <Reveal><Heading level={2}>How ordering works</Heading></Reveal>
-        <Grid columns={{ minWidth: 260, repeat: 'fit' }} gap={8}>
-          {STEPS.map((s, i) => (
-            <Reveal key={s.title} gap={2} index={i}>
-              <HStack gap={3} vAlign="center">
-                <StepNumber n={i + 1} />
-                <Icon icon={s.icon} color="secondary" />
-              </HStack>
-              <Heading level={3}>{s.title}</Heading>
-              <Text color="secondary">{s.text}</Text>
-            </Reveal>
-          ))}
-        </Grid>
+      {/* How ordering works: four steps on a brass line that draws itself */}
+      <Band tone="mist" padding={10} gap={8} label="How ordering works">
+        <Reveal gap={2} maxWidth={720}>
+          <Heading level={2} type="display-3">From your drawing to dispatch</Heading>
+          <Text color="secondary">No account, no catalogue number. Most orders follow the same four steps.</Text>
+        </Reveal>
+        <ProcessSteps />
         <HStack gap={3} wrap="wrap">
           <Button label="Start an enquiry" variant="primary" href="/enquiry" />
           <Button label="Ask on WhatsApp" variant="secondary" href={whatsappLink('Hi Indus Heaters, I have an enquiry.')} target="_blank" rel="noopener noreferrer" />
         </HStack>
       </Band>
 
-      {/* Why us + industries */}
-      <Band padding={10} gap={10} label="Why Indus Heaters">
-        <Grid columns={{ minWidth: 320, repeat: 'fit' }} gap={10}>
-          <VStack gap={5}>
-            <Heading level={2}>Why plants choose us</Heading>
-            <VStack gap={5} as="ul">
-              {REASONS.map((r, i) => (
-                <Reveal key={r.title} gap={1} as="li" index={i}>
-                  <Heading level={3}>{r.title}</Heading>
-                  <Text color="secondary">{r.text}</Text>
-                </Reveal>
-              ))}
-            </VStack>
-            <Link href="/about" isStandalone>More about Indus Heaters</Link>
-          </VStack>
-          <VStack gap={5}>
-            <Heading level={2}>Industries we supply</Heading>
-            <MetadataList label={{ position: 'top' }}>
-              {INDUSTRIES.map(([name, text]) => (
-                <MetadataListItem key={name} label={name}>
-                  <Text>{text}</Text>
-                </MetadataListItem>
-              ))}
-            </MetadataList>
-          </VStack>
+      {/* Industries: photo tiles of the heaters each sector uses */}
+      <Band padding={10} gap={6} label="Industries we supply">
+        <Reveal gap={2} maxWidth={720}>
+          <Heading level={2} type="display-3">Industries we supply</Heading>
+          <Text color="secondary">The same heaters run in very different plants. Choose yours to see what they typically use.</Text>
+        </Reveal>
+        <Grid columns={{ minWidth: 260, repeat: 'fit' }} gap={4} className="ih-focus-grid">
+          {INDUSTRIES.map(([name, text, slug, img], i) => (
+            <Reveal key={name} index={i}>
+              <RouterLink href={`/products?category=${slug}`} className="ih-industry block" aria-label={`${name}: ${text}`}>
+                <AspectRatio ratio={3 / 4}>
+                  <img src={img} alt="" width="898" height="500" loading="lazy" decoding="async" />
+                </AspectRatio>
+                <VStack gap={1} className="ih-industry-caption">
+                  <Text weight="bold" size="lg" color="inherit">{name}</Text>
+                  <Text type="supporting" color="inherit">{text}</Text>
+                </VStack>
+              </RouterLink>
+            </Reveal>
+          ))}
         </Grid>
-      </Band>
-
-      {/* Closing call to action */}
-      <Band tone="mist" padding={10} label="Request a quote">
-        <HStack justify="between" vAlign="center" wrap="wrap" gap={6}>
-          <VStack gap={2} maxWidth={640}>
-            <Heading level={2}>Have a drawing or an old heater to replace?</Heading>
-            <Text color="secondary">Send it to us. We reply with a price within one working day, by phone or WhatsApp.</Text>
-          </VStack>
-          <HStack gap={3} wrap="wrap">
-            <Button label="Request a quote" variant="primary" size="lg" href="/enquiry" />
-            <Button label={`Call ${COMPANY.phone}`} variant="secondary" size="lg" href={`tel:${COMPANY.phone.replace(/[^\d+]/g, '')}`} />
-          </HStack>
-        </HStack>
       </Band>
     </>
   );

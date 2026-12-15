@@ -38,7 +38,8 @@ export default function About() {
       <Band padding={8} label="About Indus Heaters">
         <Grid columns={{ minWidth: 320, repeat: 'fit' }} gap={10} align="center">
           <VStack gap={4}>
-            <Heading level={1} type="display-2" textWrap="balance">Heaters made in Chennai since {COMPANY.foundedYear}</Heading>
+            <Text weight="semibold" style={{ color: 'var(--ih-brass)' }}>About us</Text>
+            <Heading level={1} type="display-1" textWrap="balance">Heaters made in <span style={{ color: 'var(--ih-ember)' }}>Chennai</span> since {COMPANY.foundedYear}</Heading>
             <Text type="large" color="secondary">
               Indus Heaters makes heating elements that keep production lines running, for plastics, packaging, rubber and chemical plants across India.
             </Text>

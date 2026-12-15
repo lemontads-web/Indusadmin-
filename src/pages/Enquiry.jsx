@@ -17,6 +17,7 @@ import { EmptyState } from '@astryxdesign/core/EmptyState';
 import { MetadataList, MetadataListItem } from '@astryxdesign/core/MetadataList';
 import { Divider } from '@astryxdesign/core/Divider';
 import Band from '../site/Band';
+import PageHeader from '../site/PageHeader';
 import Photo from '../site/Photo';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 import { useCartStore } from '../store/useCartStore';
@@ -189,12 +190,12 @@ export default function Enquiry() {
 
   return (
     <>
-      <Band padding={8} gap={2} label="Request a quote">
-        <Heading level={1} type="display-2">Request a quote</Heading>
-        <Text type="large" color="secondary">
-          Check the products in your list, tell us how to reach you, and we'll send you a price, usually within one working day.
-        </Text>
-      </Band>
+      <PageHeader
+        eyebrow="Request a quote"
+        title="Get a price within one working day"
+        heat="one working day"
+        lead="Check the products in your list, tell us how to reach you, and attach a drawing if you have one."
+      />
 
       {items.length === 0 ? (
         <Band padding={8} label="Empty list">

@@ -12,6 +12,7 @@ import { TextArea } from '@astryxdesign/core/TextArea';
 import { Banner } from '@astryxdesign/core/Banner';
 import { MetadataList, MetadataListItem } from '@astryxdesign/core/MetadataList';
 import Band from '../site/Band';
+import PageHeader from '../site/PageHeader';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 import LocationsMap from '../components/LocationsMap';
 import { COMPANY, telHref } from '../data/company';
@@ -97,10 +98,12 @@ export default function Contact() {
 
   return (
     <>
-      <Band padding={8} gap={2} label="Contact us">
-        <Heading level={1} type="display-2">Contact us</Heading>
-        <Text type="large" color="secondary">Ask about a product, a custom heater or anything else. Our team replies within one working day.</Text>
-      </Band>
+      <PageHeader
+        eyebrow="Contact us"
+        title="Talk to the people who make your heaters"
+        heat="make"
+        lead="Ask about a product, a custom heater or anything else. Our team replies within one working day."
+      />
 
       <Band padding={4} label="Message and contacts">
         <Grid columns={{ minWidth: 320, repeat: 'fit' }} gap={10} align="start">

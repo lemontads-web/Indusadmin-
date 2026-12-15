@@ -3,6 +3,7 @@ import { Heading, Text } from '@astryxdesign/core/Text';
 import { Link } from '@astryxdesign/core/Link';
 import { Divider } from '@astryxdesign/core/Divider';
 import Band from '../site/Band';
+import PageHeader from '../site/PageHeader';
 import { COMPANY } from '../data/company';
 import usePageTitle from '../hooks/usePageTitle';
 
@@ -52,10 +53,11 @@ const sections = [
 export default function Privacy() {
   usePageTitle('Privacy Policy', 'How Indus Heaters uses the details you send through the website.');
   return (
-    <Band padding={8} label="Privacy policy">
+    <>
+    <PageHeader eyebrow="Your data" title="Privacy policy" lead="What we collect when you contact us, why, and how to have it removed." />
+    <Band padding={4} label="Privacy policy text">
       <HStack justify="center">
         <VStack gap={8} maxWidth={720} width="100%">
-          <Heading level={1} type="display-2">Privacy policy</Heading>
           {sections.map((s) => (
             <VStack key={s.title} gap={3} as="section">
               <Heading level={2}>{s.title}</Heading>
@@ -69,5 +71,6 @@ export default function Privacy() {
         </VStack>
       </HStack>
     </Band>
+    </>
   );
 }

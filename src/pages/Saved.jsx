@@ -8,6 +8,7 @@ import { Icon } from '@astryxdesign/core/Icon';
 import { Link } from '@astryxdesign/core/Link';
 import { EmptyState } from '@astryxdesign/core/EmptyState';
 import Band from '../site/Band';
+import PageHeader from '../site/PageHeader';
 import Photo from '../site/Photo';
 import RouterLink from '../site/RouterLink';
 import ProductCard from '../site/ProductCard';
@@ -33,17 +34,13 @@ export default function Saved() {
 
   return (
     <>
-      <Band padding={8} gap={4} label="Saved products">
-        <HStack justify="between" vAlign="end" wrap="wrap" gap={4}>
-          <VStack gap={2} maxWidth={640}>
-            <Heading level={1} type="display-2">Saved products</Heading>
-            <Text color="secondary">Products you saved with the heart. They stay in this browser until you remove them.</Text>
-          </VStack>
-          {notInList.length > 0 && (
-            <Button label={`Add all ${notInList.length} to enquiry`} variant="primary" onClick={addAll} />
-          )}
-        </HStack>
-      </Band>
+      <PageHeader eyebrow="Your shortlist" title="Saved products" lead="Products you saved with the heart. They stay in this browser until you remove them.">
+        {notInList.length > 0 && (
+          <HStack paddingBlockStart={2}>
+            <Button label={`Add all ${notInList.length} to enquiry`} variant="primary" size="lg" onClick={addAll} />
+          </HStack>
+        )}
+      </PageHeader>
 
       <Band padding={4} label="Saved list">
         {rows.length === 0 ? (
@@ -54,7 +51,7 @@ export default function Saved() {
             actions={<Button label="Browse products" variant="primary" href="/products" icon={<Icon icon={Heart} color="inherit" />} />}
           />
         ) : (
-          <Grid columns={{ minWidth: 240, repeat: 'fill' }} gap={6} as="ul">
+          <Grid columns={{ minWidth: 240, repeat: 'fill' }} gap={6} as="ul" className="ih-focus-grid">
             {rows.map(({ snap, live }) => (
               <VStack as="li" key={snap.id}>
                 {live ? (

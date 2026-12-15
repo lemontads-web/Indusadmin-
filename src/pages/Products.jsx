@@ -11,6 +11,7 @@ import { Button } from '@astryxdesign/core/Button';
 import { EmptyState } from '@astryxdesign/core/EmptyState';
 import { Card } from '@astryxdesign/core/Card';
 import Band from '../site/Band';
+import PageHeader from '../site/PageHeader';
 import ProductCard from '../site/ProductCard';
 import Reveal from '../site/Reveal';
 import { useCatalogue } from '../data/catalogueContext';
@@ -59,28 +60,27 @@ export default function Products() {
 
   return (
     <>
-      <Band padding={8} gap={4} label="Products">
-        <HStack justify="between" vAlign="end" wrap="wrap" gap={6}>
-          <VStack gap={2} maxWidth={640}>
-            <Heading level={1} type="display-2">{active ? active.label : 'Products'}</Heading>
-            <Text color="secondary">
-              {active?.desc || 'Our full heater range. Choose a family, or search by name. Every product can be built to your size, wattage and voltage.'}
-            </Text>
-          </VStack>
-          <VStack width={360} maxWidth="100%" role="search">
-            <TextInput
-              type="search"
-              label="Search products"
-              placeholder="e.g. immersion, thermocouple…"
-              startIcon="search"
-              hasClear
-              value={query}
-              onChange={(v) => update({ q: v }, { replace: true })}
-              width="100%"
-            />
-          </VStack>
-        </HStack>
-      </Band>
+      <PageHeader
+        eyebrow={active ? 'Product family' : 'Catalogue'}
+        title={active ? active.label : 'Heaters built to your size'}
+        heat={active ? undefined : 'your size'}
+        lead={active?.desc || `${products.length} products in ${families.length} families. Choose a family or search by name; every one can be built to your size, wattage and voltage.`}
+      >
+        <VStack width={480} maxWidth="100%" role="search" paddingBlockStart={2}>
+          <TextInput
+            type="search"
+            label="Search products"
+            isLabelHidden
+            size="lg"
+            placeholder="Search heaters, e.g. immersion, thermocouple…"
+            startIcon="search"
+            hasClear
+            value={query}
+            onChange={(v) => update({ q: v }, { replace: true })}
+            width="100%"
+          />
+        </VStack>
+      </PageHeader>
 
       <Band padding={4} gap={6} label="Product list">
         <HStack gap={8} vAlign="start">
@@ -142,7 +142,7 @@ export default function Products() {
                 }
               />
             ) : (
-              <Grid columns={{ minWidth: 240, repeat: 'fill' }} gap={6} as="ul">
+              <Grid columns={{ minWidth: 240, repeat: 'fill' }} gap={6} as="ul" className="ih-focus-grid">
                 {results.map((p, i) => (
                   <Reveal as="li" key={p.id} index={i % 4}>
                     <ProductCard product={p} showCategory={!active} headingLevel={2} />

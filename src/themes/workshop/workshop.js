@@ -227,6 +227,7 @@ export const workshopTheme = {
     "--astryx-theme-neutral-color-status-fill-accent": "light-dark(#0074e2, #6d9cfe)",
     "--ih-mist": "#EDF0F3",
     "--ih-brass": "#8A6122",
+    "--ih-ember": "#B4371A",
     "--ih-grid-major": "rgb(19 111 168 / 0.10)",
     "--ih-grid-minor": "rgb(19 111 168 / 0.05)"
   },
@@ -234,6 +235,7 @@ export const workshopTheme = {
     "--astryx-theme-neutral-color-status-fill-accent": "neutral",
     "--ih-mist": "workshop",
     "--ih-brass": "workshop",
+    "--ih-ember": "workshop",
     "--ih-grid-major": "workshop",
     "--ih-grid-minor": "workshop"
   },

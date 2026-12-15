@@ -228,3 +228,55 @@ a, button, [role="button"], input, label, select, textarea { touch-action: manip
 @media (prefers-reduced-motion: reduce) {
   .ih-layer-back, .ih-layer-mid, .ih-layer-front { translate: none; }
 }
+
+/* ───────────── Site-wide inspiration pieces ───────────── */
+.ih-glow-soft { inset: -40% -10% -40% -20%; opacity: 0.7; }
+
+/* Parts marquee */
+.ih-marquee { overflow: hidden; padding-block: 8px;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.ih-marquee-track { width: max-content; }
+.ih-marquee-row { padding-inline-end: var(--spacing-8, 32px); }
+.ih-marquee-item { display: block; text-decoration: none; color: inherit; }
+.ih-marquee-item img { width: 200px; height: 134px; object-fit: contain; mix-blend-mode: multiply;
+  transition: transform var(--duration-medium, 410ms) var(--ease-move, ease-out); }
+.ih-marquee-item:hover img, .ih-marquee-item:focus-visible img { transform: translateY(-6px) scale(1.04); }
+@media (prefers-reduced-motion: no-preference) {
+  html.ih-motion .ih-marquee-track { animation: ih-marquee 48s linear infinite; }
+  html.ih-motion .ih-marquee:hover .ih-marquee-track,
+  html.ih-motion .ih-marquee:focus-within .ih-marquee-track { animation-play-state: paused; }
+  @keyframes ih-marquee { to { transform: translateX(-50%); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ih-marquee { overflow-x: auto; mask-image: none; }
+  .ih-marquee-row[aria-hidden="true"] { display: none; }
+}
+
+/* Grid focus: hovering one card softly recedes the others */
+@media (hover: hover) and (pointer: fine) {
+  .ih-focus-grid:has(> *:hover) > *:not(:hover) {
+    opacity: 0.55; filter: saturate(0.6);
+    transition: opacity var(--duration-medium, 410ms) var(--ease-standard, ease), filter var(--duration-medium, 410ms) var(--ease-standard, ease);
+  }
+  .ih-focus-grid > * { transition: opacity var(--duration-medium, 410ms) var(--ease-standard, ease), filter var(--duration-medium, 410ms) var(--ease-standard, ease); }
+}
+
+/* Process line: a brass rule that draws across the steps on scroll */
+.ih-process { position: relative; }
+.ih-process-line { position: absolute; left: 0; right: 0; top: 22px; height: 2px; background: var(--ih-brass);
+  transform-origin: left center; z-index: 0; }
+@media (max-width: 767px) { .ih-process-line { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  html.ih-motion .ih-process .ih-process-line { transform: scaleX(0); transition: transform 1400ms var(--ease-move, ease-in-out); }
+  html.ih-motion .ih-process.is-in .ih-process-line { transform: scaleX(1); }
+}
+.ih-step-dot { width: 44px; height: 44px; border-radius: 999px; background: var(--ih-brass); color: #fff;
+  display: grid; place-items: center; font-weight: 700; position: relative; z-index: 1;
+  box-shadow: 0 0 0 6px var(--ih-mist); }
+
+/* Industry tiles: photo with the name on a dark scrim */
+.ih-industry { position: relative; overflow: hidden; border-radius: var(--radius-container); }
+.ih-industry img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease-move, ease-out); }
+.ih-industry:hover img { transform: scale(1.06); }
+.ih-industry-caption { position: absolute; inset: auto 0 0 0; padding: 20px;
+  background: linear-gradient(transparent, rgb(18 21 25 / 0.82)); color: #fff; }

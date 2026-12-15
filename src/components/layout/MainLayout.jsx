@@ -6,6 +6,7 @@ import { themes, defaultThemeSlug, themeModes } from '../../astryx-themes';
 import RouterLink from '../../site/RouterLink';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import QuoteBand from '../../site/QuoteBand';
 import WhatsAppFloat from '../WhatsAppFloat';
 import AnnouncementStrip from '../AnnouncementStrip';
 import StructuredData from '../StructuredData';
@@ -21,7 +22,7 @@ export default function MainLayout({ children }) {
   return (
     <Theme theme={themes[defaultThemeSlug]} mode={themeModes[defaultThemeSlug] ?? 'light'}>
       <LinkProvider component={RouterLink}>
-        <VStack minHeight="100dvh">
+        <VStack minHeight="100dvh" className="overflow-x-clip">
           <a
             href="#main"
             className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:p-3"
@@ -32,6 +33,7 @@ export default function MainLayout({ children }) {
           <VStack as="main" id="main" tabIndex={-1} className="grow focus:outline-none">
             {children}
           </VStack>
+          <QuoteBand />
           <Footer />
           <WhatsAppFloat />
           <StructuredData />
