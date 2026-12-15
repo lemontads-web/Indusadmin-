@@ -19,7 +19,7 @@ export default function SectionHeading({
     <div className={`flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10 lg:mb-12 ${className}`}>
       <div className={`flex flex-col ${alignClasses}`}>
         {title && (
-          <Tag className={`font-heading text-3xl sm:text-4xl lg:text-5xl font-light normal-case tracking-tight leading-[1.15] text-balance ${onColour ? 'text-white' : 'text-primary'}`}>
+          <Tag className={`font-heading text-3xl sm:text-4xl lg:text-5xl font-black hl text-balance ${onColour ? 'text-white' : 'text-primary'}`}>
             {title}
           </Tag>
         )}
@@ -29,7 +29,7 @@ export default function SectionHeading({
           </p>
         )}
       </div>
-      {action && <div className="shrink-0">{action}</div>}
+      {action && <div className="shrink-0 self-start md:self-auto">{action}</div>}
     </div>
   );
 }

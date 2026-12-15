@@ -11,7 +11,7 @@ const Footer = () => {
   const { products, categories } = useCatalogue();
   const footerCategories = categories.filter((c) => products.some((p) => p.category === c.slug));
   return (
-    <footer className="bg-white text-primary border-t-4 border-brand font-heading font-light">
+    <footer className="footer-dark surface-ink text-white border-t-4 border-brand font-heading font-light">
 
       {/* Main Footer Grid */}
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-16 pb-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 border-b border-muted/15">
@@ -19,7 +19,7 @@ const Footer = () => {
         {/* Brand */}
         <div>
           <div className="mb-5">
-            <img src={finalLogo} alt="Indus Heaters" width="1460" height="202" loading="lazy" className="h-12 w-auto object-contain" />
+            <img src={finalLogo} alt="Indus Heaters" width="1460" height="202" loading="lazy" className="h-12 w-auto object-contain bg-white px-3 py-2 shadow-lg shadow-black/30" />
           </div>
           <p className="text-primary text-sm leading-normal mb-5 font-normal">
             Industrial heater manufacturer in Chennai since 2002. Custom heating elements for plastic, packaging, rubber and engineering industries.

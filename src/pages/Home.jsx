@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Layers, UtensilsCrossed, Thermometer, Factory } from 'lucide-react';
 
 import ourApproachImg from '../assets/products/our-approach.jpg';
 
@@ -13,6 +13,9 @@ import StatsBar from '../components/StatsBar';
 import WhyChooseUs from '../components/WhyChooseUs';
 import HeroButton from '../components/HeroButton';
 import HeroBannerSlide from '../components/HeroBannerSlide';
+import ParticleHero from '../components/ParticleHero';
+import BigProducts from '../components/BigProducts';
+import { ScrollWords, ScrollMarquee } from '../components/ScrollFx';
 import usePageTitle from '../hooks/usePageTitle';
 
 // Hero photos: every image in src/image-animation, in file-name order. When the same
@@ -43,27 +46,30 @@ const heroAlt = (src) => {
   return key ? HERO_ALT[key] : 'Indus Heaters product';
 };
 
-const industries = [
-  'Plastic industry',
-  'Packaging industry',
-  'Corrugated industry',
-  'Medical industry',
-  'Food processing industry',
-  'Engineering sectors',
-  'Kitchen equipment manufacturing industry',
-  'Powder coating industry',
-  'Air conditioning systems',
-  'Cold room industry',
-  'Moulds and dies heating industry',
-  'Liquid heating industry (water, oil, chemical)',
-  'Power plants',
-  'Foundry',
-  'Domestic applications',
-  'PET preform blow moulding industry',
-  'Rubber industry',
-  'Automotive industry',
+// colours taken from the products themselves: red terminals, copper and brass, steel sheaths, electric-blue leads
+
+const industryGroups = [
+  { name: 'Plastics, rubber & packaging', icon: Layers, items: ['Plastic industry', 'Packaging industry', 'Corrugated industry', 'PET preform blow moulding', 'Moulds and dies heating', 'Rubber industry'] },
+  { name: 'Food, kitchen & medical', icon: UtensilsCrossed, items: ['Food processing industry', 'Kitchen equipment manufacturing', 'Medical industry'] },
+  { name: 'Heating & cooling', icon: Thermometer, items: ['Liquid heating (water, oil, chemical)', 'Powder coating industry', 'Air conditioning systems', 'Cold room industry', 'Domestic applications'] },
+  { name: 'Heavy industry', icon: Factory, items: ['Foundry', 'Power plants', 'Automotive industry', 'Engineering sectors'] },
 ];
 
+
+function Rise({ d = 0, children }) {
+  return (
+    <span className="block overflow-hidden">
+      <motion.span
+        className="block"
+        initial={{ y: '110%' }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: d }}
+      >
+        {children}
+      </motion.span>
+    </span>
+  );
+}
 
 export default function Home() {
   usePageTitle(null, 'Indus Heaters, Chennai — manufacturer of tubular, immersion, cartridge, band, coil, hot runner and manifold heaters, thermocouples and temperature controllers since 2002.');
@@ -90,42 +96,28 @@ export default function Home() {
     // (browsers pause timers in hidden tabs, so this also rests when nobody is looking)
     const timer = setTimeout(() => {
       setCurrentHeroIndex((prev) => (prev + 1) % slideCount);
-    }, activeIsBanner ? 6000 : 3500);
+    }, activeIsBanner ? 6000 : 4800);
 
     return () => clearTimeout(timer);
   }, [currentHeroIndex, slideCount, activeIsBanner]);
 
   return (
-    <div className="bg-white text-primary font-heading font-light">
+    <div className="text-primary font-heading font-light">
 
       {/* ── HERO ─────────────────────────────────────── */}
-      <section className="relative min-h-[calc(100vh-75px)] md:min-h-[520px] lg:min-h-[600px] flex items-stretch border-b border-muted/15 overflow-hidden bg-white">
+      <section className="relative min-h-[calc(100dvh-75px)] md:min-h-[520px] lg:min-h-[600px] flex items-stretch border-b border-muted/15 overflow-hidden hero-white">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 w-full flex flex-col md:flex-row items-stretch justify-between relative z-10 md:py-0">
           
           {/* Mobile: Top (order-1), Desktop: Right Panel — flush to top, no gap */}
           <div
-            className="order-1 md:order-2 w-full md:w-1/2 md:absolute md:top-0 md:bottom-0 md:right-0 h-64 sm:h-80 md:h-full relative overflow-hidden bg-white"
+            className="order-1 md:order-2 w-full md:w-1/2 md:absolute md:top-0 md:bottom-0 md:right-0 h-72 sm:h-96 md:h-full relative overflow-hidden"
             aria-roledescription="slideshow"
             aria-label="Indus Heaters products"
           >
-            {slides.map((slide, idx) => (
-              slide.banner ? (
-                <HeroBannerSlide key={slide.key} banner={slide.banner} active={idx === activeIndex} />
-              ) : (
-                <img
-                  key={slide.key}
-                  src={slide.src}
-                  alt={heroAlt(slide.src)}
-                  aria-hidden={idx !== activeIndex}
-                  width="1600"
-                  height="1600"
-                  loading={idx === 0 ? 'eager' : 'lazy'}
-                  fetchPriority={idx === 0 ? 'high' : undefined}
-                  className={`absolute inset-0 w-full h-full object-contain object-center transition-opacity duration-1000 ease-in-out ${
-                    idx === activeIndex ? 'opacity-100 z-10' : 'opacity-0 z-0'
-                  }`}
-                />
-              )
+            {/* Product photos as a 3D dot cloud that morphs from one product to the next */}
+            <ParticleHero images={heroImages} activeIndex={Math.max(0, activeIndex - heroBanners.length)} alt={heroAlt(slides.find((x) => x.src)?.src)} />
+            {slides.filter((x) => x.banner).map((slide) => (
+              <HeroBannerSlide key={slide.key} banner={slide.banner} active={slides[activeIndex]?.key === slide.key} />
             ))}
           </div>
 
@@ -136,20 +128,17 @@ export default function Home() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           >
-            {/* Headline: line-height 1.25 only — no block wrappers, no extra gaps */}
-            <h1 className="font-heading font-light mb-6 sm:mb-8 tracking-tight" style={{ lineHeight: 1.25 }}>
-              {/* Mobile: 2 lines, fluid clamp font */}
-              <span className="md:hidden" style={{ fontSize: 'clamp(1.5rem, 6.7vw, 2.1rem)' }}>
-                <span className="text-brand">ENGINEERED TO </span><span className="text-grey">HEAT.</span>
-                <br />
-                <span className="text-brand">BUILT TO </span><span className="text-grey">PERFORM.</span>
+            {/* Headline: each line rises out of a mask */}
+            <h1 className="font-heading mb-6 sm:mb-8" style={{ lineHeight: 1.05 }}>
+              <span className="md:hidden block" style={{ fontSize: 'clamp(1.7rem, 7.4vw, 2.4rem)' }}>
+                <Rise d={0.05}><span className="text-brand font-extrabold">ENGINEERED TO </span><span className="heavy text-primary font-black">HEAT.</span></Rise>
+                <Rise d={0.2}><span className="text-brand font-extrabold">BUILT TO </span><span className="text-primary font-black">PERFORM.</span></Rise>
               </span>
-              {/* Desktop: 4 lines — small blue lead-in, big grey keyword (as on the brand slides) */}
-              <span className="hidden md:flex flex-col text-5xl sm:text-7xl lg:text-8xl">
-                <span className="block text-brand text-[0.4em] tracking-wide leading-none">ENGINEERED TO</span>
-                <span className="block text-grey leading-[1.05]">HEAT.</span>
-                <span className="block text-brand text-[0.4em] tracking-wide leading-none mt-[0.35em]">BUILT TO</span>
-                <span className="block text-grey leading-[1.05]">PERFORM.</span>
+              <span className="hidden md:flex flex-col whitespace-nowrap text-[2.9rem] lg:text-[5.2rem] xl:text-8xl">
+                <Rise d={0.05}><span className="block text-brand text-[0.38em] font-extrabold tracking-[0.12em] leading-none mb-[0.2em]">ENGINEERED TO</span></Rise>
+                <Rise d={0.15}><span className="block heavy text-primary font-black leading-[0.95] tracking-[-0.04em]">HEAT.</span></Rise>
+                <Rise d={0.3}><span className="block text-brand text-[0.38em] font-extrabold tracking-[0.12em] leading-none mt-[0.35em] mb-[0.2em]">BUILT TO</span></Rise>
+                <Rise d={0.4}><span className="block heavy volt-text font-black leading-[0.95] tracking-[-0.04em] pb-[0.06em]">PERFORM.</span></Rise>
               </span>
             </h1>
 
@@ -173,65 +162,45 @@ export default function Home() {
       </section>
 
 
-      {/* ── PRODUCT CATEGORIES ────────────────────────── */}
-      <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-20">
+      {/* ── SCROLLING WORD BAND ───────────────────────── */}
+      <div className="pt-10 sm:pt-14 -mb-2">
+        <ScrollMarquee items={['Tubular', 'Cartridge', 'Band', 'Coil', 'Hot runner', 'Immersion']} />
+      </div>
+
+      {/* ── PRODUCT CATEGORIES: one big stage per range ─── */}
+      <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24" aria-label="Our heater range">
         <SectionHeading
           title="Our heater range"
           theme="on-white"
           action={
-            <Link to="/products" className="flex items-center gap-3 text-sm font-heading font-light text-primary hover:text-accent transition-colors group">
+            <Link to="/products" className="volt-btn flex items-center gap-3 text-sm font-heading font-extrabold uppercase tracking-wider text-white bg-[#1F7BFF] hover:bg-[#3D8BFF] rounded-full px-6 py-3 transition-colors group">
               View all products <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" aria-hidden="true" />
             </Link>
           }
         />
-
-        {/* Each card draws its own right + bottom line, so the grid stays tidy at any column count */}
-        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-l border-t border-muted/40">
-          {categories.map((cat) => (
-            <li key={cat.slug} className="group relative bg-white border-r border-b border-muted/40 hover:z-10 hover:-translate-y-1 hover:shadow-xl hover:shadow-accent/10 transition-[translate,box-shadow] duration-300">
-              <Link to={`/products?category=${cat.slug}`} className="h-full flex flex-col">
-                <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-white border-b border-muted/40">
-                  {cat.image ? (
-                    <img
-                      src={cat.image}
-                      alt=""
-                      width="898"
-                      height="500"
-                      loading="lazy"
-                      className="absolute inset-0 w-full h-full p-5 object-contain group-hover:scale-105 transition-transform duration-500"
-                    />
-                  ) : (
-                    // No photo chosen yet in the admin panel: show the logo instead of an empty frame
-                    <img src={categoryPlaceholder} alt="" width="1460" height="202" loading="lazy" className="absolute inset-0 m-auto w-1/2 h-auto object-contain opacity-60" />
-                  )}
-                </div>
-                <div className="p-5 flex-1 flex flex-col">
-                  <h3 className="font-heading text-xl font-light text-primary tracking-tight group-hover:text-accent transition-colors mb-2">
-                    {cat.label}
-                  </h3>
-                  <p className="text-sm text-grey font-normal leading-normal">{cat.desc}</p>
-                  <div className="mt-auto pt-4 flex items-center gap-2 text-sm font-heading font-light text-accent">
-                    <span>View category</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" aria-hidden="true" />
-                  </div>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <BigProducts categories={categories} />
       </section>
 
 
       {/* ── IN NUMBERS ─────────────────────────────── */}
       <StatsBar />
 
+      {/* ── STATEMENT: words light up as you scroll ───── */}
+      <section className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 py-24 sm:py-32">
+        <ScrollWords
+          className="hl font-black text-[clamp(2rem,6vw,4.75rem)] text-primary"
+          text="Heaters built to your drawing, matched to your machine, so your line never stops."
+          highlight={['drawing', 'machine', 'stops']}
+        />
+      </section>
+
 
       {/* ── ABOUT ──────────────────────────────────── */}
-      <section className="border-b border-muted/15 bg-white overflow-hidden">
+      <section className="surface-aurora border-b border-muted/15 overflow-hidden">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 items-center">
 
           {/* Mobile: photo first. Desktop: photo on the right */}
-          <div className="group order-1 lg:order-2 lg:col-span-7 w-full bg-white relative overflow-hidden h-64 sm:h-80 lg:h-[480px]">
+          <div className="group order-1 lg:order-2 lg:col-span-7 w-full relative overflow-hidden h-64 sm:h-80 lg:h-[480px] rounded-[2rem] shadow-[0_30px_60px_-30px_rgba(22,130,196,0.5)] my-6 lg:my-10">
             <img
               src={ourApproachImg}
               alt="Formed tubular heating elements with ceramic-insulated terminals"
@@ -263,41 +232,38 @@ export default function Home() {
 
 
       {/* ── WHY CHOOSE US ───────────────────────────── */}
-      <WhyChooseUs />
+      <div className="surface-tint"><WhyChooseUs /></div>
 
 
       {/* ── INDUSTRIES ─────────────────────────────── */}
       <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-20 border-b border-muted/15">
         <SectionHeading title="Industries we serve" theme="on-white" />
-        {/* Each tile draws its own right + bottom line, so a short last row stays tidy.
-            Hover: blue fills the tile from the bottom and the text turns white. */}
-        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-l border-t border-muted/40">
-          {industries.map((ind, i) => (
-            <li
-              key={ind}
-              className="group relative isolate overflow-hidden min-h-20 flex items-center justify-between gap-4 px-6 py-5 bg-white border-r border-b border-muted/40 cursor-default hover:z-10 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/25 transition-[translate,box-shadow] duration-300"
-            >
-              <span
-                aria-hidden="true"
-                className="absolute inset-0 -z-10 bg-accent origin-bottom scale-y-0 group-hover:scale-y-100 transition-transform duration-300 ease-out"
-              />
-              <span className="text-base uppercase tracking-[0.08em] leading-snug text-primary group-hover:text-white transition-colors duration-300">
-                {ind}
-              </span>
-              <span className="shrink-0 text-xs text-grey [font-variant-numeric:tabular-nums] group-hover:text-white/80 transition-colors duration-300" aria-hidden="true">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-            </li>
-          ))}
+        <ul className="border-t border-white/15">
+          {industryGroups.map(({ name, icon, items }) => {
+            const Icon = icon;
+            return (
+              <li key={name} className="group grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-start py-8 sm:py-10 border-b border-white/15 hover:bg-white/[0.03] transition-colors duration-300">
+                <div className="lg:col-span-5 flex items-center gap-4">
+                  <Icon className="w-7 h-7 text-[#4D9BFF] shrink-0" aria-hidden="true" />
+                  <h3 className="font-heading font-black uppercase text-2xl sm:text-3xl tracking-tight text-primary">{name}</h3>
+                </div>
+                <ul className="lg:col-span-7 flex flex-wrap gap-x-6 gap-y-2 text-base sm:text-lg text-grey">
+                  {items.map((it) => (
+                    <li key={it} className="before:content-['/'] before:mr-3 before:text-[#4D9BFF]/70">{it}</li>
+                  ))}
+                </ul>
+              </li>
+            );
+          })}
         </ul>
       </section>
 
 
       {/* ── CTA ────────────────────────────────────── */}
-      <section className="bg-accent text-white py-16 sm:py-20 relative overflow-hidden">
+      <section className="surface-ink text-white py-16 sm:py-20 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
           <div>
-            <h2 className="font-heading text-4xl sm:text-5xl font-light text-white leading-[1.15] tracking-tight mb-6 text-balance">
+            <h2 className="font-heading hl font-black text-4xl sm:text-6xl text-white mb-6 text-balance">
               Can't find what you need? We build to your specification.
             </h2>
             <p className="text-white/90 leading-normal max-w-md text-base sm:text-lg font-normal">

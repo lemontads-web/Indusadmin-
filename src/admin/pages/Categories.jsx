@@ -134,7 +134,7 @@ export default function Categories() {
                   <div className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4">
                     <span className={`w-6 text-center text-[15px] ${MUTED}`} aria-hidden="true">{i + 1}</span>
                     <div className="w-20 h-16 shrink-0 border border-black/10 flex items-center justify-center bg-white">
-                      {c.imageUrl ? <img src={c.imageUrl} alt="" className="w-full h-full object-contain" /> : <ImageOff className="w-5 h-5 text-accent" aria-hidden="true" />}
+                      {c.imageUrl ? <img src={c.imageUrl} alt="" width="64" height="64" className="w-full h-full object-contain" /> : <ImageOff className="w-5 h-5 text-accent" aria-hidden="true" />}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="text-[17px] font-heading">{c.name}</div>

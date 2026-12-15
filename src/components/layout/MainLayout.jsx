@@ -1,3 +1,4 @@
+import FluxBackground from '../FluxBackground';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import WhatsAppFloat from '../WhatsAppFloat';
@@ -11,7 +12,9 @@ const MainLayout = ({ children }) => {
   const { banner, dismiss } = useTopStrip(banners);
 
   return (
-    <div className="site-type flex flex-col min-h-screen bg-white" style={{ '--strip': `${banner ? STRIP_HEIGHT : 0}px` }}>
+    <div className="site-type relative isolate flex flex-col min-h-dvh" style={{ '--strip': `${banner ? STRIP_HEIGHT : 0}px` }}>
+      <FluxBackground className="!fixed" />
+      <div className="black-veil" aria-hidden="true" />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-accent focus:px-4 focus:py-3 focus:border-2 focus:border-accent text-base font-medium"

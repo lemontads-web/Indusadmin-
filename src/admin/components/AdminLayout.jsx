@@ -50,7 +50,7 @@ export default function AdminLayout() {
   const moreLinks = links.filter((l) => !l.phone);
 
   return (
-    <div className="admin-ui min-h-screen bg-[#f6f6f6]">
+    <div className="admin-ui min-h-dvh bg-[#f6f6f6]">
       <a href="#admin-main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] bg-white px-4 py-3 border border-accent">
         Skip to main content
       </a>
@@ -66,7 +66,7 @@ export default function AdminLayout() {
         <div className="h-[3px] bg-accent" />
         <div className="flex items-center justify-between gap-3 px-4 sm:px-6 h-16">
           <Link to="/admin" className="flex items-center gap-3 min-h-11">
-            <img src={finalLogo} alt="Indus Heaters — admin home" className="h-7 sm:h-9 w-auto max-w-[150px] sm:max-w-none object-contain" />
+            <img src={finalLogo} alt="Indus Heaters — admin home" width="1460" height="202" className="h-7 sm:h-9 w-auto max-w-[150px] sm:max-w-none object-contain" />
             <span className="hidden sm:inline text-[14px] font-heading text-accent border-l border-black/15 pl-3">Admin</span>
           </Link>
           <div className="flex items-center gap-1 sm:gap-2">
@@ -86,7 +86,7 @@ export default function AdminLayout() {
 
       <div className="flex">
         {/* Desktop / tablet: side menu */}
-        <nav aria-label="Admin sections" className="hidden md:block w-60 shrink-0 bg-white border-r border-black/10 min-h-[calc(100vh-67px)] py-4">
+        <nav aria-label="Admin sections" className="hidden md:block w-60 shrink-0 bg-white border-r border-black/10 min-h-[calc(100dvh-67px)] py-4">
           {links.map((link) => {
             const LinkIcon = link.Icon;
             return (

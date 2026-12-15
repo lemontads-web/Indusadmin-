@@ -45,15 +45,15 @@ function CountUp({ value, duration = 4.5 }) {
 
 export default function StatsBar() {
   return (
-    <section className="bg-accent text-white py-10 sm:py-12 lg:py-14 w-full" aria-label="Indus Heaters in numbers">
+    <section className="surface-ink relative overflow-hidden text-white py-10 sm:py-12 lg:py-14 w-full" aria-label="Indus Heaters in numbers">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <dl className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 lg:gap-12">
+        <dl className="grid grid-cols-1 md:grid-cols-3 gap-0 md:divide-x divide-white/15">
           {statsData.map((stat) => (
-            <div key={stat.label} className="flex flex-col-reverse items-start text-left">
-              <dt className="text-base sm:text-lg text-white leading-snug mt-2 sm:mt-3 max-w-xs">
+            <div key={stat.label} className="flex flex-col-reverse justify-end items-start text-left px-0 md:px-10 first:md:pl-0 py-6">
+              <dt className="text-base sm:text-lg text-white/90 leading-snug mt-2 sm:mt-3 max-w-xs">
                 {stat.label}
               </dt>
-              <dd className="font-display font-heading font-light text-5xl sm:text-6xl lg:text-7xl text-white leading-[1.25] tracking-tight [font-variant-numeric:tabular-nums]">
+              <dd className="font-display font-black text-6xl sm:text-7xl lg:text-8xl text-white leading-[1.25] tracking-tight [font-variant-numeric:tabular-nums]">
                 <CountUp value={stat.value} />
               </dd>
             </div>

@@ -19,7 +19,7 @@ const NotFound = lazy(() => import('./pages/NotFound'));
 const AdminApp = lazy(() => import('./admin/AdminApp'));
 
 const Loader = () => (
-  <div className="min-h-screen flex items-center justify-center bg-white">
+  <div className="min-h-dvh flex items-center justify-center bg-white">
     <div className="flex gap-2">
       {[0,1,2].map(i => (
         <div key={i} className="w-2 h-2 bg-accent motion-safe:animate-bounce" style={{ animationDelay: `${i * 0.15}s` }} />

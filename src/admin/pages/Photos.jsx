@@ -32,7 +32,7 @@ function PhotoCard({ photo, owner, onSaved, onDeleted }) {
   return (
     <li className={`bg-white border ${unused ? 'border-dashed border-[#8a8a8a]' : 'border-black/10'} flex flex-col`}>
       <a href={photo.url} target="_blank" rel="noopener noreferrer" className="relative block aspect-square bg-white p-2 border-b border-black/10">
-        <img src={photo.url} alt={photo.alt_text || ''} loading="lazy" className="w-full h-full object-contain" />
+        <img src={photo.url} alt={photo.alt_text || ''} width="400" height="400" loading="lazy" className="w-full h-full object-contain" />
         <span className="sr-only">Open full size (new tab)</span>
         {unused && <span className="absolute top-0 left-0 bg-primary text-white text-[13px] px-2 py-0.5">Not used</span>}
       </a>

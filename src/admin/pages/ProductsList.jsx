@@ -125,7 +125,7 @@ export default function ProductsList() {
               <li key={p.id} className="bg-white border border-black/10 hover:border-black/25">
                 <div className="flex gap-3 sm:gap-4 p-3 sm:p-4">
                   <Link to={`/admin/products/${p.id}`} className="w-20 h-16 sm:w-24 sm:h-[72px] shrink-0 border border-black/10 bg-white flex items-center justify-center" tabIndex={-1} aria-hidden="true">
-                    {p.thumb ? <img src={p.thumb} alt="" className="w-full h-full object-contain" loading="lazy" /> : <ImageOff className="w-5 h-5 text-accent" />}
+                    {p.thumb ? <img src={p.thumb} alt="" width="64" height="64" className="w-full h-full object-contain" loading="lazy" /> : <ImageOff className="w-5 h-5 text-accent" />}
                   </Link>
                   <div className="flex-1 min-w-0">
                     <Link to={`/admin/products/${p.id}`} className="inline-flex items-center min-h-11 text-[17px] font-heading text-primary hover:text-accent hover:underline underline-offset-2">{p.name}</Link>

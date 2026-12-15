@@ -35,7 +35,7 @@ export default function ResetPassword() {
   };
 
   return (
-    <main className="min-h-screen flex items-center justify-center p-4 bg-[#f6f6f6] text-primary">
+    <main className="min-h-dvh flex items-center justify-center p-4 bg-[#f6f6f6] text-primary">
       <form onSubmit={submit} noValidate className="w-full max-w-md bg-white border border-black/10 p-6 sm:p-8 space-y-5">
         <h1 className="text-[24px]">Choose a new password</h1>
         {status === 'signedOut' ? (

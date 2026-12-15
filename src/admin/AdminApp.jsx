@@ -32,7 +32,7 @@ function useNoIndex() {
 function CheckFailed() {
   const { retry, signOut } = useAdminAuth();
   return (
-    <main className="min-h-screen flex items-center justify-center p-4 bg-[#f6f6f6]">
+    <main className="min-h-dvh flex items-center justify-center p-4 bg-[#f6f6f6]">
       <div className="w-full max-w-md bg-white border border-black/10 p-6 space-y-4">
         <Notice type="error" title="We couldn’t check your account">
           This is usually a connection problem. Check your internet and try again.
@@ -67,7 +67,7 @@ function ProductEditRoute() {
 
 function NotConfigured() {
   return (
-    <div className="min-h-screen flex items-center justify-center p-6 bg-white text-primary">
+    <div className="min-h-dvh flex items-center justify-center p-6 bg-white text-primary">
       <div className="max-w-md border border-muted/15 p-6 text-sm font-normal">
         The admin panel needs the Supabase connection. Add <code>VITE_SUPABASE_URL</code> and{' '}
         <code>VITE_SUPABASE_ANON_KEY</code> to <code>.env.local</code> and rebuild — see docs/SUPABASE_SETUP.md.

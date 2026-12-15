@@ -48,12 +48,12 @@ export default function Login() {
   };
 
   return (
-    <main className="min-h-screen flex items-center justify-center p-4 bg-[#f6f6f6] text-primary">
+    <main className="min-h-dvh flex items-center justify-center p-4 bg-[#f6f6f6] text-primary">
       <form onSubmit={submit} noValidate className="w-full max-w-md bg-white border border-black/10">
         <div className="h-[3px] bg-accent" />
         <div className="p-6 sm:p-8 space-y-5">
           <div className="text-center space-y-3 pb-1">
-            <img src={finalLogo} alt="Indus Heaters" className="h-10 w-auto mx-auto" />
+            <img src={finalLogo} alt="Indus Heaters" width="1460" height="202" className="h-10 w-auto mx-auto" />
             <h1 className="text-[24px]">{mode === 'login' ? 'Sign in to manage your website' : 'Forgot your password?'}</h1>
             {mode === 'forgot' && <p className={`text-[15px] ${MUTED}`}>Enter your email and we’ll send you a link to choose a new one.</p>}
           </div>

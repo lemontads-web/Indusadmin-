@@ -55,7 +55,7 @@ export default function ImageManager({ value, onChange, defaultAlt = '', userId,
               <li key={img.media_id} className={`bg-white border-2 ${isMain ? 'border-accent' : 'border-black/10'} flex sm:flex-col`}>
                 {/* Phone: small photo on the left. Bigger screens: photo on top. */}
                 <div className="relative w-28 sm:w-auto shrink-0 aspect-square bg-white p-1.5 sm:p-2 border-r sm:border-r-0 sm:border-b border-black/10">
-                  <img src={img.url} alt={img.alt_text || defaultAlt} className="w-full h-full object-contain" />
+                  <img src={img.url} alt={img.alt_text || defaultAlt} width="400" height="400" className="w-full h-full object-contain" />
                   {isMain && (
                     <span className="absolute top-0 left-0 inline-flex items-center gap-1 bg-accent text-white text-[12px] sm:text-[13px] px-1.5 py-0.5">
                       <Star className="w-3 h-3" aria-hidden="true" /> Main

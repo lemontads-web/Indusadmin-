@@ -41,7 +41,7 @@ const Navbar = ({ strip = null }) => {
 
   return (
     <>
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-muted/15">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-[#04070f]/75 backdrop-blur-xl backdrop-saturate-150 border-b border-[#1F7BFF]/30 shadow-[0_8px_30px_-12px_rgba(31,123,255,0.45)]">
       {strip}
       {/* Top accent line */}
       <div className="h-[3px] bg-brand w-full" />
@@ -55,7 +55,7 @@ const Navbar = ({ strip = null }) => {
             alt="Indus Heaters – home"
             width="1460"
             height="202"
-            className="h-9 sm:h-11 md:h-14 w-auto object-contain max-w-[180px] sm:max-w-[240px]"
+            className="h-9 sm:h-11 md:h-14 brightness-0 invert w-auto object-contain max-w-[180px] sm:max-w-[240px]"
           />
         </Link>
 

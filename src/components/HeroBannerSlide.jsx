@@ -35,7 +35,7 @@ export default function HeroBannerSlide({ banner, active }) {
         <>
           <picture>
             {banner.imageMobile && <source media="(max-width: 767px)" srcSet={banner.imageMobile} />}
-            <img src={banner.imageDesktop || banner.imageMobile} alt={banner.imageAlt} className="w-full h-full object-contain object-center" />
+            <img src={banner.imageDesktop || banner.imageMobile} alt={banner.imageAlt} width="1600" height="900" className="w-full h-full object-contain object-center" />
           </picture>
           {/* Phone: along the bottom of the photo. Desktop: over the lower part of the photo, kept above the fold */}
           <div className="absolute left-3 right-3 bottom-3 sm:left-auto sm:right-4 sm:bottom-4 sm:max-w-sm md:bottom-auto md:top-[50%] bg-white/95 border-l-2 border-accent px-4 py-3 shadow-sm shadow-black/5">

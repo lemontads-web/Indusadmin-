@@ -22,7 +22,32 @@
 @font-face {
   font-family: 'Gilroy';
   src: url('/fonts/Gilroy-Medium.woff2') format('woff2');
-  font-weight: 500 900;
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: 'Gilroy';
+  src: url('/fonts/Gilroy-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gilroy';
+  src: url('/fonts/Gilroy-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gilroy';
+  src: url('/fonts/Gilroy-Black.ttf') format('truetype');
+  font-weight: 900;
   font-style: normal;
   font-display: swap;
 }
@@ -45,34 +70,61 @@
 }
 
 @theme {
-  /* === PALETTE TOKENS ===
-     accent       #136fa8  Deep Blue: small blue text, links, button fills (5.4:1 on white; white on it 5.4:1)
-     brand        #1682c4  Logo Blue: large type, thin brand lines, decorative fills (4.2:1, large text only)
-     accent-dark  #0f5a88  hover/pressed state for blue buttons
-     primary      #3f4044  Graphite: body text (10.3:1)
-     grey         #6d6e71  Dark Grey: secondary text, big grey display words (5.1:1)
-     muted        #818285  Light Grey: borders and dividers (3.8:1 at full strength)
+  /* === PALETTE TOKENS (premium dark-ink + logo blue) ===
+     accent       #136fa8  Logo blue: buttons, links, small accent text (5.2:1 on white; white on it 5.2:1)
+     brand        #1682c4  Bright logo blue: large display words, thin lines (4.3:1, large text only)
+     accent-dark  #0E5784  hover/pressed state
+     primary      #0B1220  Ink: body text and dark sections (18.7:1)
+     grey         #3E5069  Slate: secondary text (7.6:1)
+     muted        #6A7B93  borders and dividers (3.6:1)
+     ink-2        #16213A  second layer of dark sections
+     sky-bright #5CB8F0  accent text ON dark sections (8.0:1 on ink)
 
-     BORDER RULE  border-muted/15 = hairline for full-width section dividers (nav, footer, page bands)
+     BORDER RULE  border-muted/15 = hairline for full-width section dividers
                   border-muted/40 = edges of boxes, cards, tables and grids
                   border-muted    = form fields (needs 3:1 contrast) */
   --color-accent: #136fa8;
   --color-brand: #1682c4;
-  --color-accent-dark: #0f5a88;
-  --color-primary: #3f4044;
-  --color-grey: #6d6e71;
+  --color-accent-dark: #0E5784;
+  --color-primary: #0B1220;
+  --color-grey: #3E5069;
   --color-secondary: #1682c4;
-  --color-highlight: #ecbc45;
+  --color-highlight: #8FD0F5;
   --color-black: #000000;
-  --color-muted: #818285;
+  --color-ink: #0B1220;
+  --color-ink-2: #16213A;
+  --color-sky-bright: #5CB8F0;
+  /* one blue ramp: every tint and shade of the page comes from the logo blue */
+  /* supporting hues, all tuned to sit beside the logo blue */
+  --color-cyan: #12B5D6;
+  --color-teal: #0FA68E;
+  --color-indigo: #5560D8;
+  --color-gold: #F4B740;
+  --color-ember: #D62A1E;
+  --color-copper: #B87333;
+  --color-electric: #1F7BFF;
+  --color-flame: #FF7A1A;
+  --color-amber: #F59E0B;
+  --color-steel: #64748B;
+  --color-blue-50: #F2F8FD;
+  --color-blue-100: #E2F0FA;
+  --color-blue-200: #BFDFF4;
+  --color-blue-300: #8FD0F5;
+  --color-blue-400: #4FA6DC;
+  --color-blue-500: #1682C4;
+  --color-blue-600: #136FA8;
+  --color-blue-700: #0E5784;
+  --color-blue-800: #123A5E;
+  --color-blue-900: #0B1220;
+  --color-muted: #6A7B93;
 
   /* === NEUTRAL TINTS === */
   --color-white: #ffffff;
-  --color-off-white: #ffffff;
-  --color-surface: #ffffff;
-  --color-border: rgba(109, 110, 113, 0.15);
-  --color-border-dark: #6d6e71;
-  --border-subtle: rgba(109, 110, 113, 0.15);
+  --color-off-white: #EEF4FB;
+  --color-surface: #EEF4FB;
+  --color-border: rgba(11, 18, 32, 0.12);
+  --color-border-dark: #3E5069;
+  --border-subtle: rgba(11, 18, 32, 0.12);
 
   /* === TYPOGRAPHY === */
   --font-heading: 'Gilroy', sans-serif;
@@ -84,19 +136,19 @@
 :root {
   --color-accent: #136fa8;
   --color-brand: #1682c4;
-  --color-accent-dark: #0f5a88;
-  --color-primary: #3f4044;
-  --color-grey: #6d6e71;
+  --color-accent-dark: #0E5784;
+  --color-primary: #0B1220;
+  --color-grey: #3E5069;
   --color-secondary: #1682c4;
-  --color-highlight: #ecbc45;
+  --color-highlight: #8FD0F5;
   --color-black: #000000;
-  --color-muted: #818285;
-  --color-border: rgba(109, 110, 113, 0.15);
-  --border-subtle: rgba(109, 110, 113, 0.15);
+  --color-muted: #6A7B93;
+  --color-border: rgba(11, 18, 32, 0.12);
+  --border-subtle: rgba(11, 18, 32, 0.12);
   --heading-weight: 300;
 }
 
-*, *::before, *::after {
+*:not(.site-type):not(.site-type *), *:not(.site-type *)::before, *:not(.site-type *)::after {
   border-radius: 0 !important;
   box-sizing: border-box;
 }
@@ -115,7 +167,7 @@ html, body, button, input, textarea, select {
 
 body {
   background-color: #ffffff;
-  color: #3f4044;
+  color: #0B1220;
   font-weight: 400;
   line-height: 1.5;
   font-synthesis: none;
@@ -177,8 +229,8 @@ body {
 /* ===== SCROLLBAR ===== */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: #ffffff; }
-::-webkit-scrollbar-thumb { background: #6d6e71; }
-::-webkit-scrollbar-thumb:hover { background: #1682c4; }
+::-webkit-scrollbar-thumb { background: #3E5069; }
+::-webkit-scrollbar-thumb:hover { background: #136fa8; }
 
 /* ===== BUTTON POLISH ===== */
 .btn-industrial {
@@ -194,7 +246,7 @@ body {
   left: 0;
   width: 100%;
   height: 2px;
-  background: #1682c4;
+  background: #5CB8F0;
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -210,17 +262,17 @@ body {
 a, button, input, select, textarea, label, summary, [role="button"] {
   touch-action: manipulation;
 }
-html { -webkit-tap-highlight-color: rgba(19, 111, 168, 0.15); }
+html { -webkit-tap-highlight-color: rgba(19, 111, 168, 0.18); }
 
 /* ===== FOCUS RING ===== */
 :focus-visible {
-  outline: 2px solid #1682c4;
+  outline: 2px solid #136fa8;
   outline-offset: 2px;
 }
 
 /* ===== SELECTION ===== */
 ::selection {
-  background: #1682c4;
+  background: #136fa8;
   color: #ffffff;
 }
 
@@ -296,4 +348,154 @@ html { -webkit-tap-highlight-color: rgba(19, 111, 168, 0.15); }
   accent-color: #d81b21;
   width: 1.25rem;
   height: 1.25rem;
+}
+
+
+/* ════════ PREMIUM DEPTH LAYER ════════ */
+/* Dark ink surface with a warm glow and a faint engineering grid */
+.surface-ink {
+  color: #ffffff;
+  background:
+    radial-gradient(900px 420px at 85% -10%, rgba(92, 184, 240, 0.28), transparent 60%),
+    radial-gradient(700px 380px at -5% 110%, rgba(214, 42, 30, 0.2), transparent 60%),
+    linear-gradient(135deg, #0B1220 0%, #16213A 100%);
+  position: relative;
+  isolation: isolate;
+}
+/* Soft tinted section so white cards stand out */
+.surface-tint {
+  background:
+    radial-gradient(800px 360px at 100% 0%, rgba(22, 130, 196, 0.10), transparent 65%),
+    linear-gradient(180deg, rgba(190,220,245,.18) 0%, rgba(150,190,235,.12) 100%);
+}
+/* Layered card shadow: contact + ambient */
+.depth-card {
+  box-shadow: 0 1px 2px rgba(11, 18, 32, 0.08), 0 10px 28px -10px rgba(11, 18, 32, 0.22);
+}
+.depth-card:hover {
+  box-shadow: 0 2px 4px rgba(11, 18, 32, 0.1), 0 22px 44px -14px rgba(19, 111, 168, 0.35);
+}
+/* Dark footer: re-map light-theme text utilities */
+.footer-dark .text-primary { color: #E6EAF2; }
+.footer-dark .text-grey { color: #B4BED0; }
+.footer-dark .text-accent, .footer-dark a:hover { color: #5CB8F0; }
+.footer-dark [class*='border-muted'] { border-color: rgba(255, 255, 255, 0.16); }
+@media (prefers-reduced-motion: reduce) {
+  .depth-card, .depth-card:hover { transition: none; }
+}
+
+
+/* ════════ COLOUR TONES + SOFT SHAPES ════════ */
+/* One class per hue; cards read --tone / --tone-soft, so the same markup can be any colour */
+.tone-blue   { --tone: #1682C4; --tone-soft: #E2F0FA; --tone-glow: rgba(22,130,196,.35); }
+.tone-electric { --tone: #1F6FEB; --tone-soft: #E3EEFF; --tone-glow: rgba(31,123,255,.38); }
+.tone-red { --tone: #CF2A1F; --tone-soft: #FDE7E4; --tone-glow: rgba(214,42,30,.36); }
+.tone-copper { --tone: #A5602A; --tone-soft: #F8E9DB; --tone-glow: rgba(184,115,51,.42); }
+.tone-steel { --tone: #4A5A6E; --tone-soft: #E7ECF1; --tone-glow: rgba(110,125,142,.38); }
+.tone-indigo { --tone: #5560D8; --tone-soft: #E8EAFB; --tone-glow: rgba(85,96,216,.35); }
+.tone-teal   { --tone: #0B8F7B; --tone-soft: #DCF5F0; --tone-glow: rgba(15,166,142,.35); }
+.tone-gold   { --tone: #B97C0B; --tone-soft: #FDF1D6; --tone-glow: rgba(244,183,64,.45); }
+
+.card-soft {
+  border-radius: 1.5rem;
+  background: #fff;
+  border: 1px solid rgba(11, 18, 32, 0.07);
+  box-shadow: 0 1px 2px rgba(11, 18, 32, 0.05), 0 18px 40px -22px var(--tone-glow, rgba(22,130,196,.35));
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.card-soft:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 2px 4px rgba(11, 18, 32, 0.06), 0 28px 50px -20px var(--tone-glow, rgba(22,130,196,.45));
+}
+.tone-media { background: radial-gradient(120% 90% at 50% 0%, #fff 0%, var(--tone-soft) 100%); }
+.tone-chip { background: var(--tone-soft); color: var(--tone); }
+.grad-text { color: #EAF1FF; }
+/* a red-hot to amber edge, like an element warming up */
+.heat-bar { height: 3px; border-radius: 3px; background: linear-gradient(90deg, #D62A1E, #B87333 55%, #9AA7B6); }
+.card-soft.heat-top::before { content:''; position:absolute; inset:0 0 auto 0; height:3px; z-index:2; background: linear-gradient(90deg, var(--tone), #B87333 65%, #AEB9C6); }
+/* a soft colour wash behind whole sections */
+.surface-aurora {
+  background:
+    radial-gradient(700px 320px at 8% 0%, rgba(31,123,255,.12), transparent 65%),
+    radial-gradient(700px 360px at 95% 100%, rgba(184,115,51,.10), transparent 65%),
+    linear-gradient(180deg, rgba(190,220,245,.15) 0%, rgba(170,200,240,.1) 100%);
+}
+
+/* ── Frosted glass over the site-wide fluid background ───────────────────────────── */
+/* no grid lines or hairline dividers: sections and boxes are separated by glass and space */
+main [class*='border-muted/15'], main [class*='border-muted/40'] { border-color: transparent; }
+main [class*='divide-muted'] > * { border-color: transparent; }
+main .bg-white:not(input):not(select):not(textarea):not(button):not(img) {
+  background-color: rgba(240, 246, 255, 0.92);
+}
+.glass, .card-soft, .glass-panel {
+  background: rgba(240, 246, 255, 0.92);
+  -webkit-backdrop-filter: blur(14px) saturate(1.35);
+  backdrop-filter: blur(14px) saturate(1.35);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 18px 40px -22px var(--tone-glow, rgba(22,100,196,.35));
+}
+main .grid.border, main [class*='border-muted/40'].bg-white, main [class*='border-muted/40'][class*='overflow-hidden'] {
+  border-radius: 1.5rem;
+  -webkit-backdrop-filter: blur(12px) saturate(1.3);
+  backdrop-filter: blur(12px) saturate(1.3);
+  box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 20px 44px -26px rgba(22,70,160,.35);
+  overflow: hidden;
+}
+/* Reduced transparency: drop the blur but keep a tinted (not white) surface so the page stays coloured */
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .card-soft, main .bg-white:not(input):not(select):not(textarea):not(button):not(img) {
+    background-color: rgba(236, 244, 255, 0.96);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+}
+
+/* Product photos have white paper behind them: multiply makes that white take on whatever
+   is under the image (glass, tint, background) so only the product itself remains. */
+main .bg-white img, main .card-soft img, main .light-zone img, main .tone-media img { mix-blend-mode: multiply; }
+main img.no-blend, main .no-blend img { mix-blend-mode: normal; }
+
+/* Hero is the one solid-white section; everything else floats on the fluid background. */
+main .hero-white { background-color: #fff !important; }
+
+
+/* ════════ BLACK + ELECTRIC THEME (public site) ════════
+   The page is black with an electric-blue fluid glow. Text on the page flips to light by
+   re-pointing the colour tokens; white cards, glass and the hero put the dark tokens back. */
+.site-type {
+  color: #EAF1FF;
+  --color-primary: #EAF1FF;
+  --color-grey: #B3C2DB;
+  --color-muted: #8497B5;
+  --color-accent: #4D9BFF;
+  --color-brand: #3D8BFF;
+  --color-accent-dark: #2F7BEF;
+}
+.site-type .bg-white, .site-type .card-soft, .site-type .glass, .site-type .glass-panel,
+.site-type .light-zone, .site-type .hero-white, .site-type .tone-media {
+  color: #0B1220;
+  --color-primary: #0B1220;
+  --color-grey: #3E5069;
+  --color-muted: #6A7B93;
+  --color-accent: #136fa8;
+  --color-brand: #1682c4;
+  --color-accent-dark: #0E5784;
+}
+/* heavy, tight headings: the energy comes from weight contrast, not size alone */
+.site-type h1, .site-type h2, .site-type h3 { font-weight: 800; letter-spacing: -0.025em; }
+.site-type .font-display { font-weight: 800; }
+.site-type .font-black { font-weight: 900; }
+.site-type .font-extrabold { font-weight: 800; }
+.hl { text-transform: uppercase; line-height: 0.98 !important; letter-spacing: -0.035em; }
+.outline-text { color: transparent !important; -webkit-text-stroke: 2px rgba(77,155,255,.85) !important; }
+.volt-text { background: linear-gradient(100deg, #7DB6FF 0%, #2F7BEF 55%, #1F7BFF 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.black-veil { position: fixed; inset: 0; z-index: -5; pointer-events: none; background: radial-gradient(120% 80% at 50% 0%, rgba(0,0,0,.5), rgba(0,0,0,.78)); }
+.volt-btn { box-shadow: 0 0 0 1px rgba(77,155,255,.5), 0 10px 36px -8px rgba(31,123,255,.7); }
+
+/* Inner pages: the page-root wrapper is not a card, so it stays black with light text */
+.site-type main > .bg-white:not(.hero-white) {
+  background-color: transparent;
+  color: #EAF1FF;
+  --color-primary: #EAF1FF; --color-grey: #B3C2DB; --color-muted: #8497B5;
+  --color-accent: #4D9BFF; --color-brand: #3D8BFF; --color-accent-dark: #2F7BEF;
 }
