@@ -1,3 +1,5 @@
+import { Theme } from '@astryxdesign/core/theme';
+import { themes, defaultThemeSlug } from '../../astryx-themes';
 import FluxBackground from '../FluxBackground';
 import Navbar from './Navbar';
 import Footer from './Footer';
@@ -11,7 +13,9 @@ const MainLayout = ({ children }) => {
   const { banners } = useCatalogue();
   const { banner, dismiss } = useTopStrip(banners);
 
+  // Astryx theme covers the public site only; /admin stays outside it.
   return (
+    <Theme theme={themes[defaultThemeSlug]} mode="light">
     <div className="site-type relative isolate flex flex-col min-h-dvh" style={{ '--strip': `${banner ? STRIP_HEIGHT : 0}px` }}>
       <FluxBackground className="!fixed" />
       <div className="black-veil" aria-hidden="true" />
@@ -29,6 +33,7 @@ const MainLayout = ({ children }) => {
       <WhatsAppFloat />
       <StructuredData />
     </div>
+    </Theme>
   );
 };
 

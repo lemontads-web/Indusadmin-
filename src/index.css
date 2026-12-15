@@ -1,4 +1,9 @@
+/* Cascade order: Tailwind preflight below Astryx, Tailwind utilities on top. Must stay first. */
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
+
 @import "tailwindcss";
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
 
 /* === FONT FACE REGISTRATION ===
    'Gilroy' is one family with three real weights, so font-light / font-normal /
@@ -69,7 +74,8 @@
   font-display: swap;
 }
 
-@theme {
+/* inline: utilities keep these values even where Astryx sets a token of the same name (accent, border) */
+@theme inline {
   /* === PALETTE TOKENS (premium dark-ink + logo blue) ===
      accent       #136fa8  Logo blue: buttons, links, small accent text (5.2:1 on white; white on it 5.2:1)
      brand        #1682c4  Bright logo blue: large display words, thin lines (4.3:1, large text only)
