@@ -51,7 +51,7 @@ export default function Saved() {
             actions={<Button label="Browse products" variant="primary" href="/products" icon={<Icon icon={Heart} color="inherit" />} />}
           />
         ) : (
-          <Grid columns={{ minWidth: 240, repeat: 'fill' }} gap={6} as="ul" className="ih-focus-grid">
+          <Grid columns={{ minWidth: 240, repeat: 'fill' }} gap={6} as="ul">
             {rows.map(({ snap, live }) => (
               <VStack as="li" key={snap.id}>
                 {live ? (

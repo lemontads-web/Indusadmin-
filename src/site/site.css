@@ -1,282 +1,163 @@
-/* Workshop site effects that Astryx has no prop for. Loaded only by the public layout. */
+/* Option B "Forge" site effects that Astryx has no prop for.
+   Loaded only by the public layout. Colours come from forgeTheme.ts. */
 
-/* Photos lift slightly when their card is hovered (never with reduced motion). */
-.ih-photo { overflow: hidden; }
-.ih-photo img { transition: transform var(--duration-medium, 280ms) var(--ease-move, ease); }
-@media (prefers-reduced-motion: no-preference) {
-  a:hover .ih-photo img,
-  .astryx-clickable-card:hover .ih-photo img { transform: scale(1.045); }
-}
-
-/* Blueprint paper behind the "made to your drawing" diagram. */
-.ih-blueprint {
-  background-color: var(--ih-mist);
-  background-image:
-    linear-gradient(var(--ih-grid-major) 1px, transparent 1px),
-    linear-gradient(90deg, var(--ih-grid-major) 1px, transparent 1px),
-    linear-gradient(var(--ih-grid-minor) 1px, transparent 1px),
-    linear-gradient(90deg, var(--ih-grid-minor) 1px, transparent 1px);
-  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
-  border-radius: var(--radius-container);
-}
-/* White studio backgrounds drop out so the part sits on the paper. */
-.ih-blueprint img { mix-blend-mode: multiply; }
-
-/* ───────────── Motion ─────────────
-   Opt-in: main.jsx adds html.ih-motion only when the visitor has not asked
-   for reduced motion. Without that class every element is simply shown.
-   Timing comes from the Astryx motion tokens, so the theme retunes it. */
-@media (prefers-reduced-motion: no-preference) {
-  /* Scroll reveal: fade up as it enters the screen; --i staggers siblings */
-  html.ih-motion .ih-reveal {
-    opacity: 0;
-    transform: translateY(28px);
-    transition:
-      opacity var(--duration-slow, 975ms) var(--ease-entrance, ease-out),
-      transform var(--duration-slow, 975ms) var(--ease-entrance, ease-out);
-    transition-delay: calc(var(--i, 0) * 80ms);
-  }
-  html.ih-motion .ih-reveal.is-in { opacity: 1; transform: none; }
-
-  /* Hero headline: words rise one after another on load */
-  html.ih-motion .ih-word {
-    display: inline-block;
-    animation: ih-rise var(--duration-slow, 975ms) var(--ease-entrance, ease-out) both;
-    animation-delay: calc(var(--i, 0) * 90ms + 60ms);
-  }
-  @keyframes ih-rise { from { opacity: 0; transform: translateY(0.55em); } to { opacity: 1; transform: none; } }
-
-  /* Hero product bench: tiles settle into place after the headline */
-  html.ih-motion .ih-settle {
-    animation: ih-settle var(--duration-slow-max, 1300ms) var(--ease-entrance, ease-out) both;
-    animation-delay: calc(var(--i, 0) * 120ms + 350ms);
-  }
-  @keyframes ih-settle { from { opacity: 0; transform: translateY(36px) scale(0.96); } to { opacity: 1; transform: none; } }
-
-  /* Blueprint drawing: lines draw themselves, then markers pop in 1 to 4 */
-  html.ih-motion .ih-draw .ih-line {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    transition: stroke-dashoffset var(--duration-slow-max, 1300ms) var(--ease-move, ease-in-out);
-    transition-delay: calc(var(--i, 0) * 260ms + 150ms);
-  }
-  html.ih-motion .ih-draw.is-in .ih-line { stroke-dashoffset: 0; }
-  html.ih-motion .ih-draw .ih-fade {
-    opacity: 0;
-    transition: opacity var(--duration-medium, 410ms) var(--ease-entrance, ease-out);
-    transition-delay: calc(var(--i, 0) * 260ms + 700ms);
-  }
-  html.ih-motion .ih-draw.is-in .ih-fade { opacity: 1; }
-  html.ih-motion .ih-draw .ih-marker {
-    opacity: 0;
-    transform: scale(0.2);
-    transform-box: fill-box;
-    transform-origin: center;
-    transition:
-      opacity var(--duration-medium, 410ms) var(--ease-entrance, ease-out),
-      transform var(--duration-medium, 410ms) cubic-bezier(0.34, 1.56, 0.64, 1);
-    transition-delay: calc(var(--i, 0) * 260ms + 900ms);
-  }
-  html.ih-motion .ih-draw.is-in .ih-marker { opacity: 1; transform: none; }
-  /* The part itself fades onto the paper first */
-  html.ih-motion .ih-draw img { opacity: 0; transition: opacity var(--duration-slow, 975ms) var(--ease-entrance, ease-out); }
-  html.ih-motion .ih-draw.is-in img { opacity: 1; }
-
-  /* Enquiry button: springy bump when the list grows */
-  html.ih-motion .ih-bump { animation: ih-bump var(--duration-medium-max, 550ms) cubic-bezier(0.34, 1.56, 0.64, 1); }
-  @keyframes ih-bump { 0% { transform: scale(1); } 35% { transform: scale(1.16); } 100% { transform: scale(1); } }
-
-  /* Product photo swap: the new photo fades in */
-  html.ih-motion .ih-swap { animation: ih-fade var(--duration-medium, 410ms) var(--ease-entrance, ease-out) both; }
-  @keyframes ih-fade { from { opacity: 0; transform: scale(0.985); } to { opacity: 1; transform: none; } }
-}
-
-/* ───────────── Premium: frosted glass, depth, 3D ───────────── */
-
-/* Frosted sticky header: the page blurs behind it (background from the theme) */
-.astryx-top-nav {
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
-  backdrop-filter: blur(18px) saturate(180%);
-}
-
-/* Frosted glass panel (chips, photo captions) */
-.ih-glass {
-  background: rgb(255 255 255 / 0.62);
-  -webkit-backdrop-filter: blur(18px) saturate(170%);
-  backdrop-filter: blur(18px) saturate(170%);
-  border: 1px solid rgb(255 255 255 / 0.75);
-  box-shadow: 0 1px 1px rgb(18 21 25 / 0.04), 0 12px 32px -12px rgb(18 21 25 / 0.22);
-  border-radius: var(--radius-container);
-}
-
-/* Layered shadow: objects float above the page instead of being boxed in */
-.ih-depth {
-  background: #fff;
-  border-radius: var(--radius-container);
-  box-shadow:
-    0 1px 2px rgb(18 21 25 / 0.05),
-    0 8px 24px -10px rgb(18 21 25 / 0.14),
-    0 28px 56px -28px rgb(19 111 168 / 0.28);
-  transition: box-shadow var(--duration-medium, 410ms) var(--ease-standard, ease-out);
-}
-.ih-depth:hover {
-  box-shadow:
-    0 2px 4px rgb(18 21 25 / 0.06),
-    0 16px 40px -12px rgb(18 21 25 / 0.2),
-    0 44px 80px -32px rgb(19 111 168 / 0.38);
-}
-
-/* Hero backdrop: two soft light pools (logo blue, brass) behind the bench */
-.ih-stage { position: relative; isolation: isolate; }
-.ih-glow {
-  position: absolute; inset: -12% -8%; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(40% 45% at 30% 35%, rgb(19 111 168 / 0.22), transparent 70%),
-    radial-gradient(35% 40% at 75% 70%, rgb(138 97 34 / 0.18), transparent 70%);
-  filter: blur(30px);
-}
-
-/* 3D tilt: useTilt sets --rx / --ry from the pointer; children with
-   .ih-pop float above the card in depth */
-.ih-tilt {
-  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transform-style: preserve-3d;
-  transition: transform var(--duration-medium, 410ms) var(--ease-move, ease-out);
-  will-change: transform;
-}
-.ih-tilt.is-tilting { transition-duration: 80ms; }
-.ih-tilt .ih-pop { transform: translateZ(36px); }
-
-/* Hero photo captions: under the photo on phones, frosted glass floating
-   over the photo from 640 px */
-@media (min-width: 640px) {
-  .ih-caption {
-    position: absolute; left: 8px; right: 8px; bottom: 8px;
-    background: rgb(255 255 255 / 0.62);
-    -webkit-backdrop-filter: blur(18px) saturate(170%);
-    backdrop-filter: blur(18px) saturate(170%);
-    border: 1px solid rgb(255 255 255 / 0.75);
-    box-shadow: 0 1px 1px rgb(18 21 25 / 0.04), 0 12px 32px -12px rgb(18 21 25 / 0.22);
-    border-radius: var(--radius-container);
-  }
-}
-
-/* The hero glow spills past the column; never let it cause sideways scroll */
-main { overflow-x: clip; }
-
-/* Floating chip over the hero bench */
-.ih-float { position: absolute; z-index: 2; }
-
-@media (prefers-reduced-motion: no-preference) {
-  html.ih-motion .ih-glow { animation: ih-drift 18s ease-in-out infinite alternate; }
-  @keyframes ih-drift {
-    from { transform: translate3d(-2%, -1%, 0) scale(1); }
-    to { transform: translate3d(3%, 2%, 0) scale(1.08); }
-  }
-  html.ih-motion .ih-float { animation: ih-bob 6s ease-in-out infinite alternate; }
-  @keyframes ih-bob { from { transform: translateY(-4px); } to { transform: translateY(6px); } }
-}
-
-/* Page changes cross-fade with a slight rise; a product photo carries over
-   into its own page (shared view-transition-name). Native View Transitions,
-   triggered by React Router; browsers without support just navigate. */
-@media (prefers-reduced-motion: no-preference) {
-  ::view-transition-old(root) { animation: 160ms ease-in both ih-vt-out; }
-  ::view-transition-new(root) { animation: 260ms cubic-bezier(0.24, 1, 0.4, 1) 80ms both ih-vt-in; }
-  @keyframes ih-vt-out { to { opacity: 0; } }
-  @keyframes ih-vt-in { from { opacity: 0; transform: translateY(10px); } }
-  ::view-transition-group(*) { animation-duration: 420ms; animation-timing-function: cubic-bezier(0.24, 1, 0.4, 1); }
-}
-
-/* Vercel Web Interface Guidelines: touch and anchors */
-html { -webkit-tap-highlight-color: rgb(19 111 168 / 0.15); }
+/* ── Base ── */
+/* The public frame paints the theme's ink page; the body behind it (and
+   overscroll) matches, but only while the public site is mounted. */
+.ih-page { background-color: var(--color-background-page); color: var(--color-text-primary); }
+body:has(.ih-page) { background-color: #0B0D10; color-scheme: dark; }
+html { -webkit-tap-highlight-color: rgb(255 107 44 / 0.2); background: var(--ih-ink, #0B0D10); }
 a, button, [role="button"], input, label, select, textarea { touch-action: manipulation; }
 @media (pointer: fine) { html { overscroll-behavior: none; } }
-/* Anchored sections (#find-us) stop below the sticky header */
 [id] { scroll-margin-top: 96px; }
+main { overflow-x: clip; }
+::selection { background: var(--ih-molten); color: var(--ih-ink); }
 
-/* ───────────── Hero showcase ───────────── */
-.ih-showcase { min-height: 380px; padding: 32px 8px 120px; }
-/* Lit floor under the featured part, with a soft contact shadow */
-.ih-floor { position: relative; }
-/* The photo's white studio background drops out against the stage glow
-   (blend the whole layer: the photo's own fade creates a stacking context) */
-.ih-showcase .ih-layer-mid { mix-blend-mode: multiply; }
-.ih-floor::after {
-  content: ""; position: absolute; left: 14%; right: 14%; bottom: 2%; height: 9%;
-  background: radial-gradient(50% 50% at 50% 50%, rgb(18 21 25 / 0.22), transparent 70%);
-  filter: blur(8px); z-index: -1; pointer-events: none;
-}
-.ih-spec { position: absolute; left: 0; bottom: 0; width: min(340px, 78%); z-index: 2; }
-.ih-chip { top: 0; right: 0; }
-.ih-thumb { border-radius: var(--radius-element); outline: 2px solid transparent; outline-offset: 2px; transition: outline-color var(--duration-fast, 175ms) var(--ease-standard, ease); }
-.ih-thumb.is-active { outline-color: var(--color-accent); }
+/* Mono labels: indexes, eyebrows, spec lines (engineering datasheet voice) */
+.ih-mono { font-family: var(--ih-mono); font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ih-ash); }
+.ih-mono-molten { color: var(--ih-molten); }
+.ih-rule { border-top: 1px solid var(--ih-line); }
+.ih-molten { color: var(--ih-molten); }
 
-/* Parallax depth: layers follow the pointer by different amounts */
-.ih-layer-back, .ih-layer-mid, .ih-layer-front {
-  transition: translate var(--duration-medium, 410ms) var(--ease-move, ease-out);
-}
-.ih-layer-back  { translate: calc(var(--px, 0) * -18px) calc(var(--py, 0) * -12px); }
-.ih-layer-mid   { translate: calc(var(--px, 0) * 10px) calc(var(--py, 0) * 6px); }
-.ih-layer-front { translate: calc(var(--px, 0) * 22px) calc(var(--py, 0) * 14px); }
-
-@media (max-width: 639px) {
-  .ih-showcase { padding: 8px 0 0; min-height: 0; }
-  .ih-spec { position: static; width: auto; margin-top: 12px; }
-  .ih-chip { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ih-layer-back, .ih-layer-mid, .ih-layer-front { translate: none; }
-}
-
-/* ───────────── Site-wide inspiration pieces ───────────── */
-.ih-glow-soft { inset: -40% -10% -40% -20%; opacity: 0.7; }
-
-/* Parts marquee */
-.ih-marquee { overflow: hidden; padding-block: 8px;
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.ih-marquee-track { width: max-content; }
-.ih-marquee-row { padding-inline-end: var(--spacing-8, 32px); }
-.ih-marquee-item { display: block; text-decoration: none; color: inherit; }
-.ih-marquee-item img { width: 200px; height: 134px; object-fit: contain; mix-blend-mode: multiply;
-  transition: transform var(--duration-medium, 410ms) var(--ease-move, ease-out); }
-.ih-marquee-item:hover img, .ih-marquee-item:focus-visible img { transform: translateY(-6px) scale(1.04); }
+/* ── Specimen plates: white-studio product photos sit on a light plate ── */
+.ih-photo { overflow: hidden; background: var(--ih-plate); }
+.ih-photo img { transition: transform 700ms var(--ease-move, ease-out); }
 @media (prefers-reduced-motion: no-preference) {
-  html.ih-motion .ih-marquee-track { animation: ih-marquee 48s linear infinite; }
-  html.ih-motion .ih-marquee:hover .ih-marquee-track,
-  html.ih-motion .ih-marquee:focus-within .ih-marquee-track { animation-play-state: paused; }
-  @keyframes ih-marquee { to { transform: translateX(-50%); } }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ih-marquee { overflow-x: auto; mask-image: none; }
-  .ih-marquee-row[aria-hidden="true"] { display: none; }
+  a:hover .ih-photo img, .astryx-clickable-card:hover .ih-photo img { transform: scale(1.06); }
 }
 
-/* Grid focus: hovering one card softly recedes the others */
-@media (hover: hover) and (pointer: fine) {
-  .ih-focus-grid:has(> *:hover) > *:not(:hover) {
-    opacity: 0.55; filter: saturate(0.6);
-    transition: opacity var(--duration-medium, 410ms) var(--ease-standard, ease), filter var(--duration-medium, 410ms) var(--ease-standard, ease);
+/* ── X-ray blueprint (Home drawing): photo inverted to light line art on ink ── */
+.ih-blueprint {
+  background-color: #0E1520;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(rgb(255 255 255 / 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.03) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+}
+.ih-blueprint img { filter: invert(1) grayscale(1) contrast(1.15); mix-blend-mode: screen; opacity: 0.92; }
+.ih-blueprint { --ih-brass: var(--ih-molten); }
+
+/* ── Hero heat glow behind the specimen row ── */
+.ih-heat { position: relative; isolation: isolate; }
+.ih-heat::before {
+  content: ""; position: absolute; inset: 10% 0 -10% 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(45% 60% at 50% 100%, rgb(255 107 44 / 0.28), transparent 70%);
+  filter: blur(20px);
+}
+
+/* ── Spec ticker: kinetic mono line of real specs ── */
+.ih-ticker { overflow: hidden; border-block: 1px solid var(--ih-line); padding-block: 14px;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.ih-ticker-track { width: max-content; display: flex; }
+.ih-ticker-row { display: flex; gap: 48px; padding-inline-end: 48px; white-space: nowrap; }
+.ih-ticker-row span { font-family: var(--ih-mono); font-size: 0.875rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ih-ash); }
+.ih-ticker-row span b { color: var(--ih-molten); font-weight: 600; }
+
+/* ── Hover-reveal family list (desktop): a photo follows the pointer ── */
+.ih-index-row { display: grid; grid-template-columns: 64px 1fr auto 32px; gap: 16px; align-items: center;
+  padding-block: 22px; border-top: 1px solid var(--ih-line); color: inherit; text-decoration: none; position: relative; }
+.ih-index-row:last-child { border-bottom: 1px solid var(--ih-line); }
+.ih-index-row .ih-index-name { transition: transform 450ms var(--ease-move, ease-out), color 200ms ease; }
+.ih-index-row:hover .ih-index-name, .ih-index-row:focus-visible .ih-index-name { transform: translateX(12px); color: var(--ih-molten); }
+.ih-index-row .ih-arrow { transition: transform 300ms var(--ease-move, ease-out); color: var(--ih-molten); }
+.ih-index-row:hover .ih-arrow { transform: translateX(6px) rotate(-45deg); }
+.ih-index-thumb { display: none; }
+@media (max-width: 767px) {
+  .ih-index-row { grid-template-columns: 56px 1fr 24px; }
+  .ih-index-row > .ih-mono:first-child, .ih-index-row .ih-index-count { display: none; }
+  .ih-index-thumb { order: -1; }
+  .ih-index-thumb { display: block; width: 56px; height: 56px; background: var(--ih-plate); object-fit: contain; mix-blend-mode: normal; }
+}
+.ih-cursor-photo { position: fixed; left: 0; top: 0; width: 280px; aspect-ratio: 4 / 3; pointer-events: none; z-index: 60;
+  background: var(--ih-plate); opacity: 0; transform: translate(-50%, -50%) scale(0.85);
+  transition: opacity 200ms ease, transform 300ms var(--ease-move, ease-out); }
+.ih-cursor-photo.is-on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.ih-cursor-photo img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; padding: 16px; }
+@media (hover: none), (pointer: coarse) { .ih-cursor-photo { display: none; } }
+
+/* ── Big numerals (process, numbers) ── */
+.ih-numeral { font-family: 'Clash Display', var(--font-family-heading); font-weight: 600; font-size: clamp(3.5rem, 8vw, 7rem); line-height: 0.85;
+  color: transparent; -webkit-text-stroke: 1.5px var(--ih-molten); }
+
+/* ── Industry tiles: duotone until hovered ── */
+.ih-industry { position: relative; overflow: hidden; background: var(--ih-plate); display: block; }
+.ih-industry img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); mix-blend-mode: multiply;
+  transition: filter 500ms ease, transform 900ms var(--ease-move, ease-out); }
+.ih-industry:hover img, .ih-industry:focus-visible img { filter: none; transform: scale(1.05); }
+.ih-industry-caption { position: absolute; inset: auto 0 0 0; padding: 18px; background: var(--ih-ink); color: #EDEFF2;
+  border-top: 2px solid var(--ih-molten); }
+
+/* ── Molten quote block ── */
+.ih-molten-block { background: var(--ih-molten); color: var(--ih-ink); }
+.ih-molten-block .astryx-heading, .ih-molten-block .astryx-text { color: var(--ih-ink) !important; }
+
+/* ── Giant footer wordmark ── */
+.ih-wordmark { font-family: 'Clash Display', var(--font-family-heading); font-weight: 700; text-transform: uppercase;
+  font-size: clamp(2.6rem, 10.8vw, 10.5rem); line-height: 0.8; letter-spacing: -0.03em; color: var(--ih-graphite);
+  -webkit-text-stroke: 1px var(--ih-line); white-space: nowrap; user-select: none; }
+
+/* ── Header: index numbers on nav items ── */
+.ih-nav-index { font-family: var(--ih-mono); font-size: 0.6875rem; color: var(--ih-molten); margin-right: 4px; vertical-align: super; }
+
+/* ───────────── Motion (opt-in via html.ih-motion; off under reduced motion) ───────────── */
+@media (prefers-reduced-motion: no-preference) {
+  /* Mask wipe: content is uncovered upward as it enters the screen */
+  /* Starts partly masked (never fully: a zero-area element is never seen
+     by IntersectionObserver) and faded, then wipes open upward */
+  html.ih-motion .ih-reveal {
+    clip-path: inset(0 0 35% 0); opacity: 0; transform: translateY(24px);
+    transition: clip-path 900ms var(--ease-entrance, ease-out), opacity 600ms ease-out, transform 900ms var(--ease-entrance, ease-out);
+    transition-delay: calc(var(--i, 0) * 90ms);
   }
-  .ih-focus-grid > * { transition: opacity var(--duration-medium, 410ms) var(--ease-standard, ease), filter var(--duration-medium, 410ms) var(--ease-standard, ease); }
+  html.ih-motion .ih-reveal.is-in { clip-path: inset(0 0 0 0); opacity: 1; transform: none; }
+
+  /* Headline lines rise out of a mask, one after another */
+  html.ih-motion .ih-line-mask { display: block; overflow: hidden; padding-bottom: 0.04em; }
+  html.ih-motion .ih-line-mask > span { display: block; animation: ih-up 1000ms var(--ease-entrance, ease-out) both; animation-delay: calc(var(--i, 0) * 120ms + 80ms); }
+  @keyframes ih-up { from { transform: translateY(105%); } to { transform: none; } }
+
+  /* Specimens settle in after the headline */
+  html.ih-motion .ih-settle { animation: ih-settle 1100ms var(--ease-entrance, ease-out) both; animation-delay: calc(var(--i, 0) * 110ms + 450ms); }
+  @keyframes ih-settle { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+
+  /* Ticker */
+  html.ih-motion .ih-ticker-track { animation: ih-ticker 60s linear infinite; }
+  html.ih-motion .ih-ticker:hover .ih-ticker-track { animation-play-state: paused; }
+  @keyframes ih-ticker { to { transform: translateX(-50%); } }
+
+  /* Blueprint drawing (same sequence as A, on the X-ray plate) */
+  html.ih-motion .ih-draw .ih-line { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1300ms var(--ease-move, ease-in-out); transition-delay: calc(var(--i, 0) * 260ms + 150ms); }
+  html.ih-motion .ih-draw.is-in .ih-line { stroke-dashoffset: 0; }
+  html.ih-motion .ih-draw .ih-fade { opacity: 0; transition: opacity 410ms ease-out; transition-delay: calc(var(--i, 0) * 260ms + 700ms); }
+  html.ih-motion .ih-draw.is-in .ih-fade { opacity: 1; }
+  html.ih-motion .ih-draw .ih-marker { opacity: 0; transform: scale(0.2); transform-box: fill-box; transform-origin: center;
+    transition: opacity 410ms ease-out, transform 410ms cubic-bezier(0.34, 1.56, 0.64, 1); transition-delay: calc(var(--i, 0) * 260ms + 900ms); }
+  html.ih-motion .ih-draw.is-in .ih-marker { opacity: 1; transform: none; }
+  html.ih-motion .ih-draw img { opacity: 0; transition: opacity 975ms ease-out; }
+  html.ih-motion .ih-draw.is-in img { opacity: 0.92; }
+
+  /* Product photo swap, enquiry bump */
+  html.ih-motion .ih-swap { animation: ih-fade 410ms ease-out both; }
+  @keyframes ih-fade { from { opacity: 0; } to { opacity: 1; } }
+  html.ih-motion .ih-bump { animation: ih-bump 550ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+  @keyframes ih-bump { 35% { transform: scale(1.16); } }
+
+  /* Page changes: a molten wipe */
+  ::view-transition-old(root) { animation: 180ms ease-in both ih-vt-out; }
+  ::view-transition-new(root) { animation: 420ms cubic-bezier(0.7, 0, 0.2, 1) both ih-vt-in; }
+  @keyframes ih-vt-out { to { opacity: 0; } }
+  @keyframes ih-vt-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ih-ticker { overflow-x: auto; mask-image: none; }
+  .ih-ticker-row[aria-hidden="true"] { display: none; }
 }
 
-/* Process line: a brass rule that draws across the steps on scroll */
-.ih-process { position: relative; }
-.ih-process-line { position: absolute; left: 0; right: 0; top: 22px; height: 2px; background: var(--ih-brass);
-  transform-origin: left center; z-index: 0; }
-@media (max-width: 767px) { .ih-process-line { display: none; } }
-@media (prefers-reduced-motion: no-preference) {
-  html.ih-motion .ih-process .ih-process-line { transform: scaleX(0); transition: transform 1400ms var(--ease-move, ease-in-out); }
-  html.ih-motion .ih-process.is-in .ih-process-line { transform: scaleX(1); }
-}
-.ih-step-dot { width: 44px; height: 44px; border-radius: 999px; background: var(--ih-brass); color: #fff;
-  display: grid; place-items: center; font-weight: 700; position: relative; z-index: 1;
-  box-shadow: 0 0 0 6px var(--ih-mist); }
+/* Poster-size hero headline */
+.ih-poster { font-size: clamp(3.4rem, 12vw, 11rem) !important; }
+.ih-index-row:hover .astryx-heading, .ih-index-row:focus-visible .astryx-heading { color: var(--ih-molten); }
 
-/* Industry tiles: photo with the name on a dark scrim */
-.ih-industry { position: relative; overflow: hidden; border-radius: var(--radius-container); }
-.ih-industry img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease-move, ease-out); }
-.ih-industry:hover img { transform: scale(1.06); }
-.ih-industry-caption { position: absolute; inset: auto 0 0 0; padding: 20px;
-  background: linear-gradient(transparent, rgb(18 21 25 / 0.82)); color: #fff; }
+/* Buttons on the Molten block: Ink buttons */
+.ih-molten-block .astryx-button { background-color: var(--ih-ink) !important; color: #EDEFF2 !important; border-color: var(--ih-ink) !important; }

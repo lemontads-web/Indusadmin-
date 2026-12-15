@@ -19,7 +19,7 @@ const Dot = ({ x, y, i }) => <circle cx={x} cy={y} r="9" fill={BRASS} className=
 const Marker = ({ x, y, n }) => (
   <g className="ih-marker" style={{ '--i': n - 1 }}>
     <circle cx={x} cy={y} r="38" fill={BRASS} />
-    <text x={x} y={y + 15} textAnchor="middle" fontSize="44" fontWeight="700" fill="#fff" fontFamily="inherit">{n}</text>
+    <text x={x} y={y + 15} textAnchor="middle" fontSize="44" fontWeight="700" fill="#0B0D10" fontFamily="inherit">{n}</text>
   </g>
 );
 

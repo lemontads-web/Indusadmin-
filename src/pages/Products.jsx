@@ -142,10 +142,10 @@ export default function Products() {
                 }
               />
             ) : (
-              <Grid columns={{ minWidth: 240, repeat: 'fill' }} gap={6} as="ul" className="ih-focus-grid">
+              <Grid columns={{ minWidth: 240, repeat: 'fill' }} gap={6} as="ul">
                 {results.map((p, i) => (
                   <Reveal as="li" key={p.id} index={i % 4}>
-                    <ProductCard product={p} showCategory={!active} headingLevel={2} />
+                    <ProductCard product={p} showCategory={!active} headingLevel={2} index={i} />
                   </Reveal>
                 ))}
               </Grid>

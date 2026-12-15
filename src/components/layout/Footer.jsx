@@ -30,10 +30,10 @@ export default function Footer() {
   const { categories } = useCatalogue();
   return (
     <VStack as="footer">
-      <Band tone="mist" padding={8} gap={8} label="Site footer">
+      <Band padding={10} gap={8} label="Site footer">
         <Grid columns={{ minWidth: 220, repeat: 'fit' }} gap={8}>
           <VStack gap={3}>
-            <img src={logo} alt="Indus Heaters" width="1460" height="202" loading="lazy" className="h-8 w-auto self-start" />
+            <img src={logo} alt="Indus Heaters" width="1460" height="202" loading="lazy" className="h-8 w-auto self-start brightness-0 invert" />
             <Text color="secondary">
               Industrial heating elements made to your drawing in Chennai and Mutlur, Tamil Nadu, since {COMPANY.foundedYear}.
             </Text>
@@ -80,6 +80,7 @@ export default function Footer() {
           </VStack>
         </Grid>
 
+        <span className="ih-wordmark" aria-hidden="true">Indus Heaters</span>
         <Divider />
         {/* paddingInlineEnd keeps this line clear of the floating WhatsApp button */}
         <HStack gap={4} justify="between" wrap="wrap" paddingInlineEnd={10} paddingBlockEnd={8}>

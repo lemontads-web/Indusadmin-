@@ -24,7 +24,7 @@ export default function MainLayout({ children }) {
   return (
     <Theme theme={themes[defaultThemeSlug]} mode={themeModes[defaultThemeSlug] ?? 'light'}>
       <LinkProvider component={RouterLink}>
-        <VStack minHeight="100dvh" className="overflow-x-clip">
+        <VStack minHeight="100dvh" className="overflow-x-clip ih-page">
           <a
             href="#main"
             className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:p-3"
