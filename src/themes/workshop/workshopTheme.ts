@@ -34,6 +34,9 @@ export const workshopTheme = defineTheme({
   localTokens: {
     '--ih-mist': '#EDF0F3',
     '--ih-brass': '#8A6122',
+    // Blueprint paper grid on the Home drawing: Blue at 10% (major) and 5% (minor)
+    '--ih-grid-major': 'rgb(19 111 168 / 0.10)',
+    '--ih-grid-minor': 'rgb(19 111 168 / 0.05)',
   },
   components: {
     // Expanded Archivo for every heading: the one typographic signature.

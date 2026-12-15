@@ -12,10 +12,10 @@
 .ih-blueprint {
   background-color: var(--ih-mist);
   background-image:
-    linear-gradient(rgb(19 111 168 / 0.10) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(19 111 168 / 0.10) 1px, transparent 1px),
-    linear-gradient(rgb(19 111 168 / 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(19 111 168 / 0.05) 1px, transparent 1px);
+    linear-gradient(var(--ih-grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ih-grid-major) 1px, transparent 1px),
+    linear-gradient(var(--ih-grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ih-grid-minor) 1px, transparent 1px);
   background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
   border-radius: var(--radius-container);
 }

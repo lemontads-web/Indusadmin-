@@ -226,12 +226,16 @@ export const workshopTheme = {
   localTokens: {
     "--astryx-theme-neutral-color-status-fill-accent": "light-dark(#0074e2, #6d9cfe)",
     "--ih-mist": "#EDF0F3",
-    "--ih-brass": "#8A6122"
+    "--ih-brass": "#8A6122",
+    "--ih-grid-major": "rgb(19 111 168 / 0.10)",
+    "--ih-grid-minor": "rgb(19 111 168 / 0.05)"
   },
   __localTokenOwners: {
     "--astryx-theme-neutral-color-status-fill-accent": "neutral",
     "--ih-mist": "workshop",
-    "--ih-brass": "workshop"
+    "--ih-brass": "workshop",
+    "--ih-grid-major": "workshop",
+    "--ih-grid-minor": "workshop"
   },
   __localTokenLineage: ["neutral","workshop"],
   components: {
