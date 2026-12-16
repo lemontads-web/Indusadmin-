@@ -7,6 +7,7 @@ import { TextInput } from '@astryxdesign/core/TextInput';
 import { TextArea } from '@astryxdesign/core/TextArea';
 import { Banner } from '@astryxdesign/core/Banner';
 import PageHeader from '../site/PageHeader';
+import Title from '../site/Title';
 import LocationsMap from '../components/LocationsMap';
 import Honeypot from '../site/Honeypot';
 import { isBot } from '../site/spamTrap';
@@ -153,7 +154,7 @@ export default function Contact() {
       </section>
 
       <section className="il-find" id="find-us" aria-label="Find us">
-        <h2 className="il-h2"><span>Two factories. </span><span className="il-blue-text">Two sales offices.</span></h2>
+        <Title><span>Two factories. </span><span className="il-blue-text">Two sales offices.</span></Title>
         <LocationsMap />
       </section>
     </>

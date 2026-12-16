@@ -1,3 +1,6 @@
+import Reveal from './Reveal';
+import Title from './Title';
+
 // Header of every inner page: a big title beside a real product photo, closed
 // by a blue line that steps down at 45 degrees.
 //   accent  the part of `title` set in blue (must appear in `title`)
@@ -22,10 +25,11 @@ export default function PageHeader({ eyebrow, title, accent, lead, art = 'serpen
         )}
       <div className="il-phead-text">
         {eyebrow && <p className="il-eyebrow">{eyebrow}</p>}
-        <h1 className="il-title">
+        {/* key: a new title (another product family) plays again */}
+        <Title key={title} as="h1" className="il-title">
           {at < 0 ? title : <>{title.slice(0, at)}<span className="il-blue-text">{accent}</span>{title.slice(at + accent.length)}</>}
-        </h1>
-        {lead && <p className="il-lead">{lead}</p>}
+        </Title>
+        {lead && <Reveal key={lead} as="p" index={4} className="il-lead">{lead}</Reveal>}
         {children}
       </div>
     </header>

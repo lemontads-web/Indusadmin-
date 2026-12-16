@@ -19,6 +19,7 @@ import Band from '../site/Band';
 import Photo from '../site/Photo';
 import ProductCard from '../site/ProductCard';
 import Reveal from '../site/Reveal';
+import Title from '../site/Title';
 import SaveButton from '../components/SaveButton';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 import { useCatalogue } from '../data/catalogueContext';
@@ -127,8 +128,8 @@ export default function ProductDetail() {
 
         <div className="il-product-main">
           <div className="il-product-name">
-            <h1 className="il-title">{product.name}</h1>
-            {product.shortDescription && <p className="il-lead">{product.shortDescription}</p>}
+            <Title key={product.slug} as="h1" className="il-title">{product.name}</Title>
+            {product.shortDescription && <Reveal as="p" index={4} className="il-lead">{product.shortDescription}</Reveal>}
           </div>
 
           {/* Photos */}
@@ -226,7 +227,7 @@ export default function ProductDetail() {
       <section className="il-datasheet" aria-label="Product details">
         {product.specs?.length > 0 && (
           <div className="il-on-blue">
-            <h2 className="il-h2">Specifications</h2>
+            <Title>Specifications</Title>
             <dl className="il-rows">
               {product.specs.map((s) => <div key={s.label}><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
             </dl>
@@ -253,7 +254,7 @@ export default function ProductDetail() {
 
       {related.length > 0 && (
         <section className="il-related" aria-label="Related products">
-          <h2 className="il-h2">Related products</h2>
+          <Title>Related products</Title>
           <Grid columns={{ minWidth: 240, repeat: 'fill' }} gap={6} as="ul">
             {related.map((p, i) => (
               <Reveal as="li" key={p.id} index={i}><ProductCard product={p} /></Reveal>

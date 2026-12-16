@@ -1,6 +1,8 @@
 import { Button } from '@astryxdesign/core/Button';
 import PageHeader from '../site/PageHeader';
 import Reveal from '../site/Reveal';
+import Title from '../site/Title';
+import ScrollText from '../site/ScrollText';
 import LocationsMap from '../components/LocationsMap';
 import pvtCert from '../assets/pvt-limited.jpg';
 import { COMPANY, yearsLabel } from '../data/company';
@@ -36,7 +38,7 @@ export default function About() {
       </PageHeader>
 
       <section className="il-steps-wrap" aria-label="Milestones">
-        <h2 className="il-h2"><span>From one workshop </span><span className="il-blue-text">to two factories</span></h2>
+        <Title><span>From one workshop </span><span className="il-blue-text">to two factories</span></Title>
         <ol className="il-steps">
           {MILESTONES.map((m, i) => (
             <Reveal key={m.year} as="li" index={i}>
@@ -51,16 +53,16 @@ export default function About() {
       <section className="il-split il-dark" aria-label="Private Limited">
         <img src={pvtCert} alt="Sign reading: A proud milestone, Indus Heaters is now Indus Heaters Private Limited" width="1600" height="900" loading="lazy" />
         <div>
-          <h2 className="il-h2">Now Private Limited</h2>
-          <p>
+          <Title>Now Private Limited</Title>
+          <ScrollText>
             The business is now formally incorporated as {COMPANY.legalName}, building on {yearsLabel()} years of making industrial heaters.
             The same team, factories and phone numbers serve you as before.
-          </p>
+          </ScrollText>
         </div>
       </section>
 
       <section className="il-steps-wrap il-on-blue" aria-label="How we work">
-        <h2 className="il-h2">How we work</h2>
+        <Title>How we work</Title>
         <ul className="il-steps">
           {VALUES.map((v, i) => (
             <Reveal key={v.title} as="li" index={i}>
@@ -72,7 +74,7 @@ export default function About() {
       </section>
 
       <section className="il-find" aria-label="Find us">
-        <h2 className="il-h2"><span>Two factories. </span><span className="il-blue-text">Two sales offices.</span></h2>
+        <Title><span>Two factories. </span><span className="il-blue-text">Two sales offices.</span></Title>
         <LocationsMap />
       </section>
     </>

@@ -20,8 +20,9 @@ const NotFound = lazy(() => import('./pages/NotFound'));
 const AdminApp = lazy(() => import('./admin/AdminApp'));
 
 // Public pages load inside the site frame, so the header and footer stay put.
+// Full height: the closing section stays below the fold and animates only when reached.
 const PageLoader = () => (
-  <HStack justify="center" vAlign="center" minHeight="60vh">
+  <HStack justify="center" vAlign="center" minHeight="100vh">
     <Spinner size="lg" aria-label="Loading page" />
   </HStack>
 );

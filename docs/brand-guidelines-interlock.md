@@ -26,5 +26,8 @@ No section numbers, card numbers, counts or statistics. The only numbered marker
 ## Shapes
 One 45-degree cut, sized by `--cut`. Inner pages open with a title, a product photo and a stepped blue line; every page closes with the blue wedge, except the enquiry pages.
 
+## Text motion
+Titles rise into place word by word (`Title.jsx`), leads fade up after them (`Reveal.jsx`), one About paragraph brightens as it is scrolled past (`ScrollText.jsx`), and link underlines draw left to right. The Home title shows size, wattage, then drawing, once. Forms, prices and phone numbers never move. Nothing moves for visitors who ask for reduced motion.
+
 ## Files
 Theme: `src/themes/interlock/interlockTheme.ts` (rebuild with `npx astryx theme build` after edits). Page shapes and layout: `src/site/site.css`.
