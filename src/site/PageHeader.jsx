@@ -1,35 +1,29 @@
-import Glow from './Glow';
-
-// Header of every inner page: a black panel with a glowing heater, a big title
-// whose last words are lit in flame, and a step cut into its bottom edge so the
-// page below slots into it.
-//   heat   the part of `title` to light up (must appear in `title`)
-//   art    a baked photo: "grid", "coil", "sleeves" or "loops" ("loops-steel" = cold)
-//   photo  or a catalogue photo: { src, category }
-//   edge   colour of the panel below, when it isn't the page's Paper
-export default function PageHeader({ eyebrow, title, heat, lead, art = 'grid', photo, edge, children }) {
-  const at = heat ? title.indexOf(heat) : -1;
-  const file = `/images/home/${art.includes('-') ? art : `${art}-hot`}`;
+// Header of every inner page: a big title beside a real product photo, closed
+// by a blue line that steps down at 45 degrees.
+//   accent  the part of `title` set in blue (must appear in `title`)
+//   art     a large site photo: "serpentine", "mica-bands", "loops" or "stamped"
+//   photo   or the address of a catalogue photo
+export default function PageHeader({ eyebrow, title, accent, lead, art = 'serpentine', photo, children }) {
+  const at = accent ? title.indexOf(accent) : -1;
   return (
-    <header className="il-phead il-dark" style={edge ? { '--edge': edge } : undefined}>
+    <header className="il-phead">
       {photo
-        ? <Glow key={photo.src} src={photo.src} category={photo.category} hot priority className="il-phead-photo" />
+        ? <img key={photo} className="il-phead-art" src={photo} alt="" width="898" height="500" fetchPriority="high" />
         : (
           <img
             className="il-phead-art"
-            src={`${file}-1500.webp`}
-            srcSet={`${file}-900.webp 900w, ${file}-1500.webp 1500w`}
-            sizes="(max-width: 767px) 130vw, 66vw"
+            src={`/images/home/${art}-1300.webp`}
+            srcSet={`/images/home/${art}-700.webp 700w, /images/home/${art}-1300.webp 1300w`}
+            sizes="(max-width: 767px) 90vw, 44vw"
             alt=""
-            width="1500"
-            height="844"
+            width="1300"
+            height="860"
           />
         )}
-      <span className="il-draft" aria-hidden="true" />
       <div className="il-phead-text">
-        {eyebrow && <p className="il-label">{`[ ${eyebrow} ]`}</p>}
+        {eyebrow && <p className="il-eyebrow">{eyebrow}</p>}
         <h1 className="il-title">
-          {at < 0 ? title : <>{title.slice(0, at)}<span className="il-flame">{heat}</span>{title.slice(at + heat.length)}</>}
+          {at < 0 ? title : <>{title.slice(0, at)}<span className="il-blue-text">{accent}</span>{title.slice(at + accent.length)}</>}
         </h1>
         {lead && <p className="il-lead">{lead}</p>}
         {children}

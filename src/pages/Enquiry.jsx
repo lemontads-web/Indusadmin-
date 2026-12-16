@@ -195,9 +195,8 @@ export default function Enquiry() {
   return (
     <>
       <PageHeader
-        eyebrow="Request a quote"
         title="Get a price within one working day"
-        heat="one working day"
+        accent="one working day"
         art="loops"
         lead="Check the products in your list, tell us how to reach you, and attach a drawing if you have one."
       />
@@ -243,7 +242,7 @@ export default function Enquiry() {
             </VStack>
 
             {/* Contact details */}
-            <div className="il-panel il-up">
+            <div className="il-panel">
               <VStack as="form" ref={formRef} gap={5} onSubmit={handleSubmit} noValidate aria-labelledby="reach-you">
                 <h2 id="reach-you" className="il-h3">How can we reach you?</h2>
                 <Honeypot />

@@ -99,15 +99,14 @@ export default function Contact() {
   return (
     <>
       <PageHeader
-        eyebrow="Contact us"
         title="Talk to the people who make your heaters"
-        heat="your heaters"
-        art="sleeves"
+        accent="your heaters"
+        art="mica-bands"
         lead="Ask about a product, a custom heater or anything else. Our team replies within one working day."
       />
 
       <section className="il-formpage" aria-label="Message and contacts">
-          <div className="il-panel il-up">
+          <div className="il-panel">
             {sent ? (
               <VStack gap={3} role="status" aria-live="polite">
                 <h2 className="il-h3">Message sent</h2>
@@ -134,16 +133,16 @@ export default function Contact() {
           <div className="il-callpanel il-on-blue">
             <h2 className="il-h3">Quicker by phone</h2>
             <div>
-              <p className="il-label">Sales</p>
+              <p>Sales</p>
               <a className="il-big-link" href={telHref(COMPANY.phone)}>{COMPANY.phone}</a>
             </div>
             <div>
-              <p className="il-label">WhatsApp</p>
+              <p>WhatsApp</p>
               <a className="il-big-link" href={whatsappLink('Hi Indus Heaters, I have an enquiry.')} target="_blank" rel="noopener noreferrer">{COMPANY.whatsappDisplay}</a>
             </div>
             <div>
-              <p className="il-label">Email</p>
-              <a className="il-big-link" style={{ fontSize: '1.25rem' }} href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+              <p>Email</p>
+              <a className="il-big-link is-small" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
             </div>
             <dl className="il-rows" aria-label="Business hours">
               {COMPANY.hours.map((h) => (

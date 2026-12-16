@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
-import { Check, ClipboardList, Flame, Maximize2 } from 'lucide-react';
+import { Check, ClipboardList, Maximize2 } from 'lucide-react';
 import { Grid } from '@astryxdesign/core/Grid';
 import { HStack, VStack } from '@astryxdesign/core/Layout';
 import { Text } from '@astryxdesign/core/Text';
 import { Breadcrumbs, BreadcrumbItem } from '@astryxdesign/core/Breadcrumbs';
 import { Button } from '@astryxdesign/core/Button';
-import { ToggleButton } from '@astryxdesign/core/ToggleButton';
 import { Icon } from '@astryxdesign/core/Icon';
 import { NumberInput } from '@astryxdesign/core/NumberInput';
 import { TextInput } from '@astryxdesign/core/TextInput';
@@ -18,7 +17,6 @@ import { Spinner } from '@astryxdesign/core/Spinner';
 import { EmptyState } from '@astryxdesign/core/EmptyState';
 import Band from '../site/Band';
 import Photo from '../site/Photo';
-import Glow from '../site/Glow';
 import ProductCard from '../site/ProductCard';
 import Reveal from '../site/Reveal';
 import SaveButton from '../components/SaveButton';
@@ -66,7 +64,6 @@ export default function ProductDetail() {
   const [added, setAdded] = useState(false);
   const [photo, setPhoto] = useState(0);
   const [viewerOpen, setViewerOpen] = useState(false);
-  const [heated, setHeated] = useState(false);
   const [shownSlug, setShownSlug] = useState(productSlug);
   if (shownSlug !== productSlug) {
     // Opening another product: start fresh
@@ -75,7 +72,6 @@ export default function ProductDetail() {
     setQuantity(1);
     setSizes({});
     setAdded(false);
-    setHeated(false);
   }
   useProductMeta(product);
 
@@ -114,7 +110,6 @@ export default function ProductDetail() {
     setSizes({});
   };
 
-  const canHeat = !['thermocouples', 'temperature-controllers'].includes(product.category);
   const related = (product.relatedProducts || [])
     .map((slug) => products.find((p) => p.slug === slug))
     .filter(Boolean)
@@ -124,7 +119,6 @@ export default function ProductDetail() {
   return (
     <>
       <section className="il-product" aria-label={product.name}>
-        <span className="il-ghost" aria-hidden="true">{product.categoryLabel.split(' ')[0]}</span>
         <Breadcrumbs variant="supporting">
           <BreadcrumbItem href="/products">Products</BreadcrumbItem>
           <BreadcrumbItem href={`/products?category=${product.category}`}>{product.categoryLabel}</BreadcrumbItem>
@@ -140,18 +134,12 @@ export default function ProductDetail() {
           {/* Photos */}
           <VStack gap={3}>
             {/* Click the photo to view it full screen (zoom, swipe between photos) */}
-            <div className={`il-view${heated ? ' is-hot' : ''}`}>
+            <div className="il-view">
               <ClickableCard label={`View ${alt(photo)} full screen`} onClick={() => setViewerOpen(true)} padding={0} variant="transparent">
                 {/* key: a new photo remounts and fades in (.ih-swap) */}
                 <Photo key={photo} className="ih-swap" src={product.images[photo] || product.images[0]} alt={alt(photo)} width={1400} height={933} ratio={4 / 3} priority vtName={photo === 0 ? `photo-${product.slug}` : undefined} />
-                <Glow src={product.images[photo] || product.images[0]} category={product.category} hot />
               </ClickableCard>
               <div className="il-view-bar">
-                {canHeat && (
-                  <ToggleButton label="See it hot" isPressed={heated} onPressedChange={setHeated} icon={<Icon icon={Flame} color="inherit" />}>
-                    {heated ? 'Back to steel' : 'See it hot'}
-                  </ToggleButton>
-                )}
                 <Button label="Full screen" variant="ghost" icon={<Icon icon={Maximize2} color="inherit" />} onClick={() => setViewerOpen(true)} />
               </div>
             </div>

@@ -32,22 +32,22 @@ export const interlockTheme = {
     "--font-size-4xl": "3.1875rem",
     "--font-size-5xl": "4rem",
     "--text-heading-1-size": "var(--font-size-2xl)",
-    "--text-heading-1-weight": "500",
-    "--text-heading-1-leading": "1.05",
+    "--text-heading-1-weight": "700",
+    "--text-heading-1-leading": "1.08",
     "--text-heading-2-size": "var(--font-size-xl)",
-    "--text-heading-2-weight": "500",
-    "--text-heading-2-leading": "1.1",
+    "--text-heading-2-weight": "700",
+    "--text-heading-2-leading": "1.12",
     "--text-heading-3-size": "var(--font-size-lg)",
-    "--text-heading-3-weight": "500",
+    "--text-heading-3-weight": "700",
     "--text-heading-3-leading": "1.4",
     "--text-heading-4-size": "var(--font-size-base)",
-    "--text-heading-4-weight": "500",
+    "--text-heading-4-weight": "700",
     "--text-heading-4-leading": "1.5",
     "--text-heading-5-size": "var(--font-size-sm)",
-    "--text-heading-5-weight": "500",
+    "--text-heading-5-weight": "700",
     "--text-heading-5-leading": "1.5385",
     "--text-heading-6-size": "var(--font-size-xs)",
-    "--text-heading-6-weight": "500",
+    "--text-heading-6-weight": "700",
     "--text-heading-6-leading": "1.6",
     "--text-body-size": "var(--font-size-base)",
     "--text-body-weight": "var(--font-weight-normal)",
@@ -66,13 +66,13 @@ export const interlockTheme = {
     "--text-supporting-leading": "1.5385",
     "--text-display-1-size": "var(--font-size-5xl)",
     "--text-display-1-weight": "var(--font-weight-normal)",
-    "--text-display-1-leading": "0.95",
+    "--text-display-1-leading": "1",
     "--text-display-2-size": "var(--font-size-4xl)",
     "--text-display-2-weight": "var(--font-weight-normal)",
-    "--text-display-2-leading": "1",
+    "--text-display-2-leading": "1.02",
     "--text-display-3-size": "var(--font-size-3xl)",
     "--text-display-3-weight": "var(--font-weight-normal)",
-    "--text-display-3-leading": "1",
+    "--text-display-3-leading": "1.05",
     "--duration-fast-min": "95ms",
     "--duration-fast": "125ms",
     "--duration-fast-max": "165ms",
@@ -92,8 +92,8 @@ export const interlockTheme = {
     "--_astryx-pre-tempo-duration-slow": "700ms",
     "--_astryx-pre-tempo-duration-slow-max": "935ms",
     "--_astryx-motion-tempo": "0.95",
-    "--font-family-body": "Switzer, Arial, sans-serif",
-    "--font-family-heading": "Switzer, Arial, sans-serif",
+    "--font-family-body": "Gilroy, Arial, sans-serif",
+    "--font-family-heading": "Gilroy, Arial, sans-serif",
     "--font-family-code": "ui-monospace, \"SF Mono\", Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
     "--color-syntax-keyword": "light-dark(#6b187c, #efa8ff)",
     "--color-syntax-string": "light-dark(#0b5615, #a4d6a3)",
@@ -156,7 +156,7 @@ export const interlockTheme = {
     "--color-success-muted": "light-dark(#bce0bb, #90ca903D)",
     "--color-error-muted": "light-dark(#ffc4be, #ff98903D)",
     "--color-warning-muted": "light-dark(#fae19e, #e2b6233D)",
-    "--color-border": "light-dark(#CFD0D3, #CFD0D3)",
+    "--color-border": "light-dark(#D3DCE4, #D3DCE4)",
     "--color-border-emphasized": "light-dark(#d3d4d8, #4f545a)",
     "--color-border-control": "light-dark(#80848b, #74787e)",
     "--color-skeleton": "light-dark(#d3d4d8, #4f545a)",
@@ -221,45 +221,29 @@ export const interlockTheme = {
     "--ease-move": "cubic-bezier(0, 0, 0.2, 1)",
     "--color-background-inverted": "light-dark(#1a1c1f, #f0f1f2)",
     "--focus-outline-color": "light-dark(#136fa8, #5fb4f3)",
-    "--color-background-page": "light-dark(#EDEDEE, #EDEDEE)",
+    "--color-background-page": "light-dark(#FFFFFF, #FFFFFF)",
     "--size-element-md": "44px",
     "--size-element-lg": "48px"
   },
   localTokens: {
     "--astryx-theme-neutral-color-status-fill-accent": "light-dark(#0074e2, #6d9cfe)",
-    "--ih-paper": "#EDEDEE",
+    "--ih-ice": "#EEF4F9",
     "--ih-ink": "#0D0E11",
-    "--ih-steel": "#4C5057",
-    "--ih-ash": "#A9ADB4",
-    "--ih-line": "#CFD0D3",
-    "--ih-line-dark": "#33363C",
-    "--ih-grey-type": "#7A7D82",
+    "--ih-line": "#D3DCE4",
     "--ih-blue": "#136FA8",
-    "--ih-flame": "#D93A0B",
-    "--ih-flame-deep": "#B92F06",
-    "--ih-flame-bright": "#FF5A1F",
+    "--ih-blue-dark": "#0E5784",
     "--ih-brass": "#136FA8",
-    "--ih-ember": "#D93A0B",
-    "--ih-mist": "#FFFFFF",
-    "--ih-label": "\"Barlow\", \"Arial Narrow\", Arial, sans-serif"
+    "--ih-mist": "#EEF4F9"
   },
   __localTokenOwners: {
     "--astryx-theme-neutral-color-status-fill-accent": "neutral",
-    "--ih-paper": "interlock",
+    "--ih-ice": "interlock",
     "--ih-ink": "interlock",
-    "--ih-steel": "interlock",
-    "--ih-ash": "interlock",
     "--ih-line": "interlock",
-    "--ih-line-dark": "interlock",
-    "--ih-grey-type": "interlock",
     "--ih-blue": "interlock",
-    "--ih-flame": "interlock",
-    "--ih-flame-deep": "interlock",
-    "--ih-flame-bright": "interlock",
+    "--ih-blue-dark": "interlock",
     "--ih-brass": "interlock",
-    "--ih-ember": "interlock",
-    "--ih-mist": "interlock",
-    "--ih-label": "interlock"
+    "--ih-mist": "interlock"
   },
   __localTokenLineage: ["neutral","interlock"],
   components: {
@@ -316,7 +300,7 @@ export const interlockTheme = {
         "lineHeight": "var(--text-display-3-leading)"
       },
       "base": {
-        "letterSpacing": "-0.025em"
+        "letterSpacing": "-0.015em"
       }
     },
     "text": {
@@ -411,7 +395,7 @@ export const interlockTheme = {
         "color": "var(--color-on-error-muted)"
       },
       "variant:primary": {
-        "backgroundColor": "var(--ih-flame)",
+        "backgroundColor": "var(--ih-blue)",
         "color": "#FFFFFF"
       },
       "variant:secondary": {
@@ -602,13 +586,13 @@ export const interlockTheme = {
         "padding": "var(--spacing-3)"
       },
       "variant:muted": {
-        "backgroundColor": "#FFFFFF"
+        "backgroundColor": "var(--ih-ice)"
       }
     },
     "top-nav": {
       "base": {
-        "backgroundColor": "var(--ih-ink)",
-        "borderBlockEnd": "1px solid var(--ih-line-dark)"
+        "backgroundColor": "#FFFFFF",
+        "borderBlockEnd": "1px solid var(--ih-line)"
       }
     }
   },
@@ -662,13 +646,13 @@ export const interlockTheme = {
         "ratio": 1.26
       },
       "body": {
-        "family": "Switzer",
+        "family": "Gilroy",
         "fallbacks": "Arial, sans-serif"
       },
       "heading": {
-        "family": "Switzer",
+        "family": "Gilroy",
         "fallbacks": "Arial, sans-serif",
-        "weight": "500"
+        "weight": "700"
       },
       "code": {
         "family": "ui-monospace",

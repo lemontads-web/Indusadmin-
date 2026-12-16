@@ -8,11 +8,10 @@ export default function NotFound() {
   usePageTitle('Page Not Found', 'This page does not exist.', { noindex: true });
   return (
     <PageHeader
-      edge="var(--ih-ink)"
-      eyebrow="Page not found"
-      title="This page has gone cold"
-      lead="The page you opened doesn't exist or has moved. Try the product catalogue, or go back to the home page."
-      art="loops-steel"
+      title="We can't find that page"
+      accent="that page"
+      lead="It may have moved or been renamed. Try the product catalogue, or go back to the home page."
+      art="loops"
     >
       <div className="il-actions">
         <Button label="View products" variant="primary" size="lg" href="/products" />

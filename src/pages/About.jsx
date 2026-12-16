@@ -3,7 +3,6 @@ import PageHeader from '../site/PageHeader';
 import Reveal from '../site/Reveal';
 import LocationsMap from '../components/LocationsMap';
 import pvtCert from '../assets/pvt-limited.jpg';
-import { useCatalogue } from '../data/catalogueContext';
 import { COMPANY, yearsLabel } from '../data/company';
 import usePageTitle from '../hooks/usePageTitle';
 
@@ -22,16 +21,13 @@ const VALUES = [
 
 export default function About() {
   usePageTitle('About Us', 'Indus Heaters Private Limited: industrial heater manufacturer in Chennai since 2002, with factories in Chennai and Mutlur and sales offices in Chennai and Coimbatore.');
-  const { products } = useCatalogue();
-  const families = new Set(products.map((p) => p.category)).size;
   return (
     <>
       <PageHeader
-        eyebrow="About us"
-        title={`Making heat in Chennai since ${COMPANY.foundedYear}`}
-        heat={`since ${COMPANY.foundedYear}`}
+        title={`Making heaters in Chennai since ${COMPANY.foundedYear}`}
+        accent={`since ${COMPANY.foundedYear}`}
         lead="Indus Heaters makes heating elements that keep production lines running, for plastics, packaging, rubber and chemical plants across India."
-        art="coil"
+        art="stamped"
       >
         <div className="il-actions">
           <Button label="See our products" variant="primary" size="lg" href="/products" />
@@ -39,21 +35,12 @@ export default function About() {
         </div>
       </PageHeader>
 
-      <dl className="il-strip" aria-label="Indus Heaters in numbers">
-        {[
-          [yearsLabel(), 'Years making heaters'],
-          [families, 'Product families'],
-          [products.length, 'Products in the range'],
-          [COMPANY.locations.length, 'Factories and sales offices'],
-        ].map(([n, label]) => <div key={label}><dt>{label}</dt><dd>{n}</dd></div>)}
-      </dl>
-
-      <section className="il-story il-dark il-cut-right" aria-label="Milestones">
-        <h2 className="il-h2"><span>One workshop </span><span className="il-flame">to two factories</span></h2>
+      <section className="il-steps-wrap" aria-label="Milestones">
+        <h2 className="il-h2"><span>From one workshop </span><span className="il-blue-text">to two factories</span></h2>
         <ol className="il-steps">
           {MILESTONES.map((m, i) => (
             <Reveal key={m.year} as="li" index={i}>
-              <span className="il-step-n">{m.year}</span>
+              <span className="il-year">{m.year}</span>
               <h3>{m.title}</h3>
               <p>{m.text}</p>
             </Reveal>
@@ -61,7 +48,7 @@ export default function About() {
         </ol>
       </section>
 
-      <section className="il-split" aria-label="Private Limited">
+      <section className="il-split il-dark" aria-label="Private Limited">
         <img src={pvtCert} alt="Sign reading: A proud milestone, Indus Heaters is now Indus Heaters Private Limited" width="1600" height="900" loading="lazy" />
         <div>
           <h2 className="il-h2">Now Private Limited</h2>
@@ -72,7 +59,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="il-steps-wrap" aria-label="How we work">
+      <section className="il-steps-wrap il-on-blue" aria-label="How we work">
         <h2 className="il-h2">How we work</h2>
         <ul className="il-steps">
           {VALUES.map((v, i) => (

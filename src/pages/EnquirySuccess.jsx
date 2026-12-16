@@ -13,12 +13,11 @@ export default function EnquirySuccess() {
 
   return (
     <PageHeader
-      edge="var(--ih-ink)"
       eyebrow="Thank you"
       title="Quote request sent"
-      heat="sent"
+      accent="sent"
       lead="Our engineers have your list and will check your requirements. We reply within one working day, on the phone number or WhatsApp you gave."
-      art="coil"
+      art="stamped"
     >
       <div className="il-actions">
         <Button label="Browse products" variant="primary" size="lg" href="/products" />

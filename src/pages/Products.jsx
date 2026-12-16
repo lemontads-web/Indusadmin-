@@ -49,20 +49,18 @@ export default function Products() {
   };
 
   const results = searchProducts(products.filter((p) => !active || p.category === active.slug), query);
-  const countFor = (s) => products.filter((p) => p.category === s).length;
   const links = [
-    { slug: '', label: 'All products', count: products.length },
-    ...families.map((c) => ({ slug: c.slug, label: c.label, count: countFor(c.slug) })),
+    { slug: '', label: 'All products' },
+    ...families.map((c) => ({ slug: c.slug, label: c.label })),
   ];
 
   return (
     <>
       <PageHeader
-        eyebrow={active ? 'Product family' : 'Catalogue'}
         title={active ? active.label : 'Heaters built to your size'}
-        heat={active ? active.label.split(' ').pop() : 'your size'}
-        photo={active ? { src: active.image, category: active.slug } : undefined}
-        lead={active?.desc || `${products.length} products in ${families.length} families. Choose a family or search by name; every one can be built to your size, wattage and voltage.`}
+        accent={active ? active.label.split(' ').pop() : 'your size'}
+        photo={active?.image}
+        lead={active?.desc || 'Choose a family or search by name. Every heater can be built to your size, wattage and voltage.'}
       >
         <VStack width={480} maxWidth="100%" role="search" paddingBlockStart={2}>
           <TextInput
@@ -90,7 +88,7 @@ export default function Products() {
                 return (
                   <li key={l.slug || 'all'}>
                     <RouterLink href={familyHref(l.slug)} aria-current={current ? 'page' : undefined}>
-                      {l.label} <span className="il-label is-plain">{l.count}</span>
+                      {l.label}
                     </RouterLink>
                   </li>
                 );
@@ -99,10 +97,10 @@ export default function Products() {
           </nav>
 
           <VStack gap={5} width="100%">
-            <Text color="secondary" aria-live="polite">
-              {results.length} {results.length === 1 ? 'product' : 'products'}
-              {query && <> matching “{query}”</>}
-            </Text>
+            {/* Shown when searching; always announced to screen readers */}
+            <div aria-live="polite" className={query ? undefined : 'sr-only'}>
+              <Text color="secondary">{results.length} {results.length === 1 ? 'product' : 'products'}{query && <> matching “{query}”</>}</Text>
+            </div>
 
             {results.length === 0 ? (
               <EmptyState
@@ -126,7 +124,7 @@ export default function Products() {
               <Grid columns={{ minWidth: 260, repeat: 'fill' }} gap={4} as="ul">
                 {results.map((p, i) => (
                   <Reveal as="li" key={p.id} index={i % 4}>
-                    <ProductCard product={p} showCategory={!active} headingLevel={2} index={i} />
+                    <ProductCard product={p} showCategory={!active} headingLevel={2} />
                   </Reveal>
                 ))}
               </Grid>
