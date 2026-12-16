@@ -1,5 +1,5 @@
 import { useLocation } from 'react-router-dom';
-import { Button } from '@astryxdesign/core/Button';
+import { IconButton } from '@astryxdesign/core/IconButton';
 import { HStack } from '@astryxdesign/core/Layout';
 import { Icon } from '@astryxdesign/core/Icon';
 import WhatsAppIcon from './WhatsAppIcon';
@@ -14,12 +14,12 @@ export default function WhatsAppFloat() {
     : 'Hi Indus Heaters, I have an enquiry.';
 
   return (
-    <HStack className="fixed bottom-5 right-5 z-40">
-    <Button
-      label="WhatsApp"
+    <HStack className="il-wa fixed bottom-4 right-4 z-40">
+    <IconButton
+      label="Chat on WhatsApp"
+      tooltip="Chat on WhatsApp"
       variant="secondary"
       size="lg"
-      elevation="med"
       href={whatsappLink(message)}
       target="_blank"
       rel="noopener noreferrer"

@@ -1,3 +1,5 @@
+import '@fontsource/barlow/latin-500.css';
+import '@fontsource/barlow/latin-600.css';
 import '../../site/site.css';
 import { Theme } from '@astryxdesign/core/theme';
 import { LinkProvider } from '@astryxdesign/core/Link';
@@ -14,7 +16,7 @@ import StructuredData from '../StructuredData';
 import { useTopStrip } from '../../hooks/useTopStrip';
 import { useCatalogue } from '../../data/catalogueContext';
 
-// Public website frame: Workshop theme, router-aware links, header, footer.
+// Public website frame: Interlock theme, router-aware links, header, footer.
 // /admin is rendered outside this layout and keeps its own styling.
 export default function MainLayout({ children }) {
   const { banners } = useCatalogue();

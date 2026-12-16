@@ -29,7 +29,7 @@ const Column = ({ title, children }) => (
 export default function Footer() {
   const { categories } = useCatalogue();
   return (
-    <VStack as="footer">
+    <VStack as="footer" className="il-dark">
       <Band padding={10} gap={8} label="Site footer">
         <Grid columns={{ minWidth: 220, repeat: 'fit' }} gap={8}>
           <VStack gap={3}>
@@ -80,7 +80,6 @@ export default function Footer() {
           </VStack>
         </Grid>
 
-        <span className="ih-wordmark" aria-hidden="true">Indus Heaters</span>
         <Divider />
         {/* paddingInlineEnd keeps this line clear of the floating WhatsApp button */}
         <HStack gap={4} justify="between" wrap="wrap" paddingInlineEnd={10} paddingBlockEnd={8}>

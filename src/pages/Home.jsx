@@ -1,34 +1,21 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { Grid } from '@astryxdesign/core/Grid';
-import { HStack, VStack } from '@astryxdesign/core/Layout';
-import { Heading, Text } from '@astryxdesign/core/Text';
 import { Button } from '@astryxdesign/core/Button';
 import { Icon } from '@astryxdesign/core/Icon';
 import { TextInput } from '@astryxdesign/core/TextInput';
-import { AspectRatio } from '@astryxdesign/core/AspectRatio';
-import Band from '../site/Band';
-import Photo from '../site/Photo';
 import RouterLink from '../site/RouterLink';
 import HomeBanners from '../site/HomeBanners';
 import Drawing from '../site/Drawing';
 import Reveal from '../site/Reveal';
-import CountUp from '../site/CountUp';
-import SpecTicker from '../site/SpecTicker';
-import FamilyIndex from '../site/FamilyIndex';
-import useInView from '../site/useInView';
 import { CALLOUTS } from '../site/drawingCallouts';
 import { useCatalogue } from '../data/catalogueContext';
-import { COMPANY, yearsLabel } from '../data/company';
+import { COMPANY } from '../data/company';
 import { whatsappLink } from '../utils/whatsapp';
-import { specLine } from '../utils/specSummary';
 import usePageTitle from '../hooks/usePageTitle';
 
-// Option B "Forge" home. Editorial, dark, numbered sections.
-const SPECIMENS = ['ceramic-band-heaters', 'high-density-cartridge-heaters', 'spring-coil-heaters', 'u-shaped-tubular-heaters'];
-const HEADLINE_LINES = [['Heat,'], ['made to'], ['measure.', true]];
-
+// Option C "Interlock" home: paper and black panels that slot together
+// (shapes and layout in site/site.css, classes starting il-).
 const STEPS = [
   { title: 'Send the drawing', text: 'Or a photo of the old heater, or just the size, voltage and wattage.' },
   { title: 'We check the spec', text: 'An engineer confirms the details and the right watt density with you.' },
@@ -36,50 +23,10 @@ const STEPS = [
   { title: 'Made and shipped', text: 'Built in Chennai or Mutlur and dispatched anywhere in India.' },
 ];
 
-// [name, what they heat, family, photo]
-const INDUSTRIES = [
-  ['Plastics and packaging', 'Barrels, nozzles, moulds and sealing jaws.', 'band-heaters', '/images/products/main-image9.jpg'],
-  ['Process and fluids', 'Water, oil and chemicals, coating and curing.', 'tubular-heaters', '/images/products/main-image7.jpg'],
-  ['Engineering and dies', 'Dies, platens, tooling and hot runners.', 'cartridge-heaters', '/images/products/main-image3.jpg'],
-  ['HVAC and air', 'Air heating, defrost and appliance elements.', 'tubular-heaters', '/images/products/main-image10.jpg'],
-];
-
-// Mono section label: "01 / The range"
-const SectionLabel = ({ n, children }) => (
-  <span className="ih-mono"><span className="ih-mono-molten">{String(n).padStart(2, '0')}</span>{` / ${children}`}</span>
-);
-
-// Four steps with big outlined Molten numerals
-function Process() {
-  return (
-    <Grid columns={{ minWidth: 220, repeat: 'fit' }} gap={8} as="ol">
-      {STEPS.map((s, i) => (
-        <Reveal key={s.title} gap={3} as="li" index={i} className="ih-rule" paddingBlockStart={4}>
-          <span className="ih-numeral" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-          <Heading level={3}>{s.title}</Heading>
-          <Text color="secondary">{s.text}</Text>
-        </Reveal>
-      ))}
-    </Grid>
-  );
-}
-
-// Big numbers that count once when they scroll into view
-function Numbers({ products }) {
-  const ref = useRef(null);
-  useInView(ref);
-  const rows = [[`${yearsLabel()}`, 'Years making heaters'], ['500+', 'Custom configurations'], [String(products), 'Products in the range'], [String(COMPANY.locations.length), 'Sites in Tamil Nadu']];
-  return (
-    <Grid ref={ref} columns={{ minWidth: 200, repeat: 'fit' }} gap={6}>
-      {rows.map(([n, l]) => (
-        <VStack key={l} gap={2} className="ih-rule" paddingBlockStart={4}>
-          <CountUp value={n} size="4xl" weight="bold" />
-          <span className="ih-mono">{l}</span>
-        </VStack>
-      ))}
-    </Grid>
-  );
-}
+const pad = (n) => String(n).padStart(2, '0');
+const plural = (n) => `${n} ${n === 1 ? 'product' : 'products'}`;
+// Section label: "/ 02  Our factories"
+const Label = ({ n, children }) => <p className="il-label"><b>/ {pad(n)}</b>{children}</p>;
 
 export default function Home() {
   usePageTitle(
@@ -90,141 +37,147 @@ export default function Home() {
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const homeBanners = banners.filter((b) => b.placement === 'home_hero');
-  const families = categories.filter((c) => products.some((p) => p.category === c.slug));
-  const specimens = SPECIMENS.map((slug) => products.find((p) => p.slug === slug)).filter((p) => p?.images?.[0]);
   const countIn = (slug) => products.filter((p) => p.category === slug).length;
-  const headline = HEADLINE_LINES.map(([t]) => t).join(' ');
+  const families = categories.filter((c) => countIn(c.slug) > 0);
+  const stats = [
+    [COMPANY.foundedYear, 'Making heaters since'],
+    [families.length, 'Product families'],
+    [products.length, 'Products in the range'],
+    [COMPANY.locations.length, 'Locations in Tamil Nadu'],
+  ];
+
+  const search = (e) => {
+    e.preventDefault();
+    const q = query.trim();
+    navigate(`/products${q ? `?q=${encodeURIComponent(q)}` : ''}`);
+  };
 
   return (
     <>
-      {/* Hero: a poster-size headline, then numbered specimens on a heat glow */}
-      <Band padding={8} gap={8} label="Introduction">
-        <span className="ih-mono">
-          <span className="ih-mono-molten">//</span> Industrial heating elements · Chennai and Mutlur · Est. {COMPANY.foundedYear}
-        </span>
-        <Heading level={1} type="display-1" aria-label={headline} className="ih-poster">
-          {HEADLINE_LINES.map(([t, hot], i) => (
-            <span key={t} className="ih-line-mask"><span style={{ '--i': i }} className={hot ? 'ih-molten' : undefined}>{t}</span></span>
-          ))}
-        </Heading>
-        <Grid columns={{ minWidth: 320, repeat: 'fit' }} gap={8} align="end" className="ih-rule" paddingBlockStart={6}>
-          <VStack gap={4} maxWidth={560}>
-            <Text type="large" color="secondary" textWrap="pretty">
-              Tubular, cartridge, band, coil and hot runner heaters, built to your drawing in our own two factories. A price within one working day.
-            </Text>
-            <HStack gap={3} wrap="wrap">
-              <Button label="Request a quote" variant="primary" size="lg" href="/enquiry" endContent={<Icon icon={ArrowRight} color="inherit" size="sm" />} />
-              <Button label="Browse the range" variant="secondary" size="lg" href="/products" />
-            </HStack>
-          </VStack>
-          <VStack as="form" role="search" gap={2} onSubmit={(e) => { e.preventDefault(); navigate(`/products${query.trim() ? `?q=${encodeURIComponent(query.trim())}` : ''}`); }}>
-            <TextInput type="search" label="Search the catalogue" placeholder="Immersion, 450 °C, thermocouple…" startIcon="search" value={query} onChange={setQuery} size="lg" width="100%" autoComplete="off" />
-            <HStack><Button label="Search" type="submit" variant="secondary" /></HStack>
-          </VStack>
-        </Grid>
+      {/* 1. Hero: the coil's lead runs off the page edge; the black panel below cuts into it */}
+      <section className="il-hero" aria-label="Introduction">
+        <p className="il-label il-hero-top">Industrial heating elements</p>
+        <h1 className="il-h1">
+          <span>Heaters </span><span>made to </span><span>your </span><span className="il-grey">drawing</span>
+        </h1>
+        <p className="il-lead">
+          Tubular, cartridge, band, coil and hot runner heaters, built in our own two factories. A price within one working day.
+        </p>
+        <div className="il-actions">
+          <Button label="Request a quote" variant="primary" size="lg" href="/enquiry" endContent={<Icon icon={ArrowRight} color="inherit" size="sm" />} />
+          <Button label="Browse the range" variant="secondary" size="lg" href="/products" />
+        </div>
+        <div className="il-side il-label" aria-hidden="true">
+          <span>Chennai<br />Mutlur<br />Coimbatore</span>
+        </div>
+        <figure className="il-hero-photo">
+          <img
+            src="/images/home/hero-coil-1400.webp"
+            srcSet="/images/home/hero-coil-800.webp 800w, /images/home/hero-coil-1400.webp 1400w, /images/home/hero-coil-2200.webp 2200w"
+            sizes="(max-width: 767px) 150vw, 80vw"
+            alt="Two steel coil heaters, one with a long straight lead"
+            width="2200"
+            height="1238"
+            fetchPriority="high"
+          />
+        </figure>
+      </section>
 
-        {specimens.length > 0 && (
-          <Grid columns={{ minWidth: 220, repeat: 'fit' }} gap={4} className="ih-heat" as="ul" aria-label="Featured products">
-            {specimens.map((p, i) => (
-              <VStack as="li" key={p.slug} gap={2} className="ih-settle" style={{ '--i': i }}>
-                <HStack justify="between">
-                  <span className="ih-mono ih-mono-molten">{`S-${String(i + 1).padStart(2, '0')}`}</span>
-                  <span className="ih-mono">{p.categoryLabel}</span>
-                </HStack>
-                <RouterLink href={`/products/${p.category}/${p.slug}`} aria-label={p.name} className="block">
-                  <Photo src={p.images[0]} alt={p.imageAlts?.[0] || p.name} width={1400} height={933} ratio={1} priority={i < 2} vtName={`photo-${p.slug}`} />
-                </RouterLink>
-                <Text weight="semibold" maxLines={1}>{p.name}</Text>
-                <span className="ih-mono">{specLine(p.specs || [], { maxFacts: 1, maxLength: 34 }) || 'Made to order'}</span>
-              </VStack>
-            ))}
-          </Grid>
-        )}
-        <HomeBanners banners={homeBanners} />
-      </Band>
+      {/* 2. Factories */}
+      <section className="il-notch il-works il-dark" aria-label="Our factories">
+        <div className="il-works-text">
+          <Label n={2}>Our factories</Label>
+          <h2 className="il-h2"><span>Made in </span><span>our own </span><span>two </span><span className="il-flame">factories</span></h2>
+          <p className="il-lead">We have made heating elements in our own factories, in Chennai and Mutlur, since {COMPANY.foundedYear}.</p>
+          <RouterLink href="/about" className="il-link">About Indus Heaters <ArrowRight size={18} aria-hidden="true" /></RouterLink>
+        </div>
+        <figure className="il-works-photo">
+          <img src="/images/home/stamped-band.webp" alt="Ceramic band heater stamped Indus Heaters, with its size, wattage and voltage" width="720" height="560" loading="lazy" decoding="async" />
+          <figcaption className="il-label">Our name, the size and the rating, stamped in the steel</figcaption>
+        </figure>
+        <dl className="il-stats">
+          {stats.map(([n, label]) => <div key={label}><dt>{label}</dt><dd>{n}</dd></div>)}
+        </dl>
+      </section>
 
-      <SpecTicker />
+      {homeBanners.length > 0 && <div className="il-banners"><HomeBanners banners={homeBanners} /></div>}
 
-      {/* 01 The range: numbered family index with a photo that follows the pointer */}
-      <Band padding={10} gap={6} label="The range">
-        <HStack justify="between" vAlign="end" wrap="wrap" gap={4}>
-          <Reveal gap={3}>
-            <SectionLabel n={1}>The range</SectionLabel>
-            <Heading level={2} type="display-2">{families.length} families. {products.length} parts.</Heading>
-          </Reveal>
-          <Button label="See every product" variant="secondary" href="/products" />
-        </HStack>
-        <FamilyIndex families={families} countIn={countIn} />
-      </Band>
-
-      {/* 02 Made to your drawing: the X-ray blueprint */}
-      <Band tone="mist" padding={10} gap={8} label="Made to your drawing">
-        <Grid columns={{ minWidth: 340, repeat: 'fit' }} gap={10} align="center">
-          <Drawing />
-          <VStack gap={5}>
-            <Reveal gap={3}>
-              <SectionLabel n={2}>Made to your drawing</SectionLabel>
-              <Heading level={2} type="display-2">Four numbers. <span className="ih-molten">One heater.</span></Heading>
-              <Text color="secondary">No catalogue number needed. Send a drawing, a photo of the old part, or just these four details.</Text>
-            </Reveal>
-            <VStack as="ol" gap={0}>
-              {CALLOUTS.map((c, i) => (
-                <Reveal key={c.n} as="li" index={i + 1} className="ih-rule" paddingBlock={3}>
-                  <HStack gap={4} vAlign="start">
-                    <span className="ih-mono ih-mono-molten">{String(c.n).padStart(2, '0')}</span>
-                    <VStack gap={0.5}>
-                      <Text weight="semibold">{c.title}</Text>
-                      <Text color="secondary">{c.text}</Text>
-                    </VStack>
-                  </HStack>
-                </Reveal>
-              ))}
-            </VStack>
-            <HStack gap={3} wrap="wrap">
-              <Button label="Send your drawing" variant="primary" href="/enquiry" />
-              <Button label="WhatsApp a photo" variant="secondary" href={whatsappLink('Hi Indus Heaters, I have a drawing for a heater.')} target="_blank" rel="noopener noreferrer" />
-            </HStack>
-          </VStack>
-        </Grid>
-      </Band>
-
-      {/* 03 Process */}
-      <Band padding={10} gap={8} label="Process">
-        <Reveal gap={3} maxWidth={760}>
-          <SectionLabel n={3}>Process</SectionLabel>
-          <Heading level={2} type="display-2">Drawing to dispatch.</Heading>
+      {/* 3. The range: three families as tall cards, the rest in one row */}
+      <section className="il-range" aria-label="The range">
+        <Reveal className="il-range-text">
+          <Label n={3}>The range</Label>
+          <h2 className="il-h2"><span>One for </span><span>every </span><span className="il-grey">machine</span></h2>
+          <p className="il-lead">Barrels, nozzles, moulds, tanks and air. Pick a family, or search by name or use.</p>
+          <form role="search" onSubmit={search} className="il-search">
+            <TextInput type="search" label="Search products" placeholder="Immersion, nozzle, thermocouple…" startIcon="search" value={query} onChange={setQuery} size="lg" width="100%" autoComplete="off" />
+          </form>
+          <Button label={`See all ${plural(products.length)}`} variant="secondary" size="lg" href="/products" endContent={<Icon icon={ArrowRight} color="inherit" size="sm" />} />
         </Reveal>
-        <Process />
-      </Band>
-
-      {/* 04 Industries: duotone tiles that warm up on hover */}
-      <Band tone="mist" padding={10} gap={8} label="Industries">
-        <Reveal gap={3} maxWidth={760}>
-          <SectionLabel n={4}>Industries</SectionLabel>
-          <Heading level={2} type="display-2">Where our heat goes.</Heading>
-        </Reveal>
-        <Grid columns={{ minWidth: 240, repeat: 'fit' }} gap={4}>
-          {INDUSTRIES.map(([name, text, slug, img], i) => (
-            <Reveal key={name} index={i}>
-              <RouterLink href={`/products?category=${slug}`} className="ih-industry" aria-label={`${name}: ${text}`}>
-                <AspectRatio ratio={3 / 4}>
-                  <img src={img} alt="" width="898" height="500" loading="lazy" decoding="async" />
-                </AspectRatio>
-                <VStack gap={1} className="ih-industry-caption">
-                  <Text weight="bold" color="inherit">{name}</Text>
-                  <Text type="supporting" color="inherit">{text}</Text>
-                </VStack>
+        <ul className="il-cards">
+          {families.slice(0, 3).map((c, i) => (
+            <Reveal as="li" key={c.slug} index={i}>
+              <RouterLink href={`/products?category=${c.slug}`} className="il-card">
+                <span className="il-card-top il-label" aria-hidden="true"><span>{pad(i + 1)}</span><span className="il-plus" /></span>
+                <h3>{c.label}</h3>
+                <p>{c.desc}</p>
+                <span className="il-round" aria-hidden="true"><ArrowRight size={18} /></span>
+                <img className="il-card-photo" src={c.image} alt="" width="898" height="500" loading="lazy" decoding="async" />
               </RouterLink>
             </Reveal>
           ))}
-        </Grid>
-      </Band>
+        </ul>
+        {families.length > 3 && (
+          <ul className="il-more">
+            {families.slice(3).map((c) => (
+              <li key={c.slug}>
+                <RouterLink href={`/products?category=${c.slug}`}>
+                  <img src={c.image} alt="" width="898" height="500" loading="lazy" decoding="async" />
+                  <h3>{c.label}</h3>
+                  <span className="il-label is-plain">{plural(countIn(c.slug))}</span>
+                </RouterLink>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
 
-      {/* 05 Numbers */}
-      <Band padding={10} gap={8} label="In numbers">
-        <SectionLabel n={5}>In numbers</SectionLabel>
-        <Numbers products={products.length} />
-      </Band>
+      {/* 4. What to send: spec sheet beside a marked-up heater */}
+      <section className="il-spec" aria-label="What to send us">
+        <span className="il-ghost" aria-hidden="true">{'Built\nto fit'}</span>
+        <Reveal className="il-spec-text">
+          <Label n={4}>What to send us</Label>
+          <h2 className="il-h2"><span>Four details. </span><span className="il-blue">One heater.</span></h2>
+          <p className="il-lead">No part number needed. Send a drawing, a photo of the old heater, or just these four details.</p>
+          <ol className="il-sheet">
+            {CALLOUTS.map((c) => (
+              <li key={c.n}>
+                <span className="il-label" aria-hidden="true">{pad(c.n)}</span>
+                <strong>{c.title}</strong>
+                <p>{c.text}</p>
+              </li>
+            ))}
+          </ol>
+          <Button label="WhatsApp a photo" variant="secondary" size="lg" href={whatsappLink('Hi Indus Heaters, I have a drawing or photo of a heater.')} target="_blank" rel="noopener noreferrer" />
+        </Reveal>
+        <Drawing />
+      </section>
+
+      {/* 5. Steps */}
+      <section className="il-steps-wrap" aria-label="How it works">
+        <Reveal gap={6}>
+          <Label n={5}>How it works</Label>
+          <h2 className="il-h2"><span>From drawing </span><span className="il-grey">to dispatch</span></h2>
+        </Reveal>
+        <ol className="il-steps">
+          {STEPS.map((s, i) => (
+            <Reveal as="li" key={s.title} index={i}>
+              <span className="il-label" aria-hidden="true">{pad(i + 1)}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </Reveal>
+          ))}
+        </ol>
+      </section>
     </>
   );
 }

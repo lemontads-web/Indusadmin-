@@ -1,30 +1,28 @@
 import { useLocation } from 'react-router-dom';
-import { HStack, VStack } from '@astryxdesign/core/Layout';
-import { Heading, Text } from '@astryxdesign/core/Text';
+import { ArrowRight } from 'lucide-react';
 import { Button } from '@astryxdesign/core/Button';
-import { Section } from '@astryxdesign/core/Section';
+import RouterLink from './RouterLink';
 import { COMPANY, telHref } from '../data/company';
 
-// Option B closing call to action: a full-bleed Molten block on every page
-// except the enquiry pages. Ink text on Molten is 6.9:1.
+// Option C closing section, on every page except the enquiry pages: help by
+// phone on the left, and one big flame wedge that links to the quote form.
 export default function QuoteBand() {
   const { pathname } = useLocation();
   if (pathname.startsWith('/enquiry')) return null;
   return (
-    <Section variant="transparent" paddingBlock={10} paddingInline={5} className="ih-molten-block">
-      <HStack justify="center">
-        <HStack justify="between" vAlign="end" wrap="wrap" gap={8} width="100%" maxWidth={1200}>
-          <VStack gap={3} maxWidth={760}>
-            <span className="ih-mono" style={{ color: 'var(--ih-ink)' }}>// Request a quote</span>
-            <Heading level={2} type="display-2" textWrap="balance">Send the drawing. Get the price tomorrow.</Heading>
-            <Text>A price within one working day, by phone or WhatsApp. Made in our own factories in Chennai and Mutlur.</Text>
-          </VStack>
-          <HStack gap={3} wrap="wrap">
-            <Button label="Request a quote" variant="secondary" size="lg" href="/enquiry" />
-            <Button label={`Call ${COMPANY.phone}`} variant="ghost" size="lg" href={telHref(COMPANY.phone)} />
-          </HStack>
-        </HStack>
-      </HStack>
-    </Section>
+    <section className="il-close" aria-label="Get a quote">
+      <div className="il-close-help">
+        <h2 className="il-h2"><span>Not sure </span><span className="il-grey">what you need?</span></h2>
+        <p className="il-lead">Tell us the machine and what it has to heat. Our engineers will suggest the right heater.</p>
+        <Button label={`Call ${COMPANY.phone}`} variant="secondary" size="lg" href={telHref(COMPANY.phone)} />
+      </div>
+      <RouterLink href="/enquiry" className="il-wedge">
+        <span className="il-h2"><span>Send us </span><span>your drawing</span></span>
+        <span className="il-wedge-foot">
+          <span>Request a quote. You get a price within one working day.</span>
+          <span className="il-round" aria-hidden="true"><ArrowRight size={24} /></span>
+        </span>
+      </RouterLink>
+    </section>
   );
 }

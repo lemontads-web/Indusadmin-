@@ -3,10 +3,10 @@ import { AspectRatio } from '@astryxdesign/core/AspectRatio';
 import { VStack } from '@astryxdesign/core/Layout';
 import useInView from './useInView';
 
-// "Made to your drawing": a real heater on blueprint paper with numbered
+// "Made to your drawing": a real heater with numbered
 // callouts (1-4) for the four things a buyer specifies (drawingCallouts.js).
 // Drawn in the photo's own 1400 x 933 coordinates. When it scrolls into view
-// the part fades in, the brass lines draw themselves in order and the
+// the part fades in, the blue lines draw themselves in order and the
 // markers pop in 1 to 4 (all instant under reduced motion; see site.css).
 const BRASS = 'var(--ih-brass)';
 const line = { stroke: BRASS, strokeWidth: 3, fill: 'none' };
@@ -19,7 +19,7 @@ const Dot = ({ x, y, i }) => <circle cx={x} cy={y} r="9" fill={BRASS} className=
 const Marker = ({ x, y, n }) => (
   <g className="ih-marker" style={{ '--i': n - 1 }}>
     <circle cx={x} cy={y} r="38" fill={BRASS} />
-    <text x={x} y={y + 15} textAnchor="middle" fontSize="44" fontWeight="700" fill="#0B0D10" fontFamily="inherit">{n}</text>
+    <text x={x} y={y + 15} textAnchor="middle" fontSize="44" fontWeight="700" fill="#fff" fontFamily="inherit">{n}</text>
   </g>
 );
 

@@ -7,7 +7,7 @@ import AddToEnquiryButton from './AddToEnquiryButton';
 import SaveButton from '../components/SaveButton';
 import { specLine } from '../utils/specSummary';
 
-// Option B product "specimen": index number and family in mono, the part on
+// Product card: index number and family in mono, the part on
 // its plate, name in caps, one mono spec line, then the two actions.
 export default function ProductCard({ product, showCategory = true, headingLevel = 3, index }) {
   const href = `/products/${product.category}/${product.slug}`;

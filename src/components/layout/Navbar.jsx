@@ -21,10 +21,10 @@ const PAGES = [
   ['/contact', 'Contact'],
 ];
 
-// Logo: 1460 x 202 source, shown 28-36 px tall. Full colour on white (brand guide).
+// Logo: 1460 x 202 source, sized in site.css (.il-logo). Full colour on white (brand guide).
 const Logo = () => (
   <Link href="/" label="Indus Heaters, home">
-    <img src={logo} alt="Indus Heaters" width="1460" height="202" className="h-6 sm:h-7 w-auto max-w-[200px] sm:max-w-none brightness-0 invert" />
+    <img src={logo} alt="Indus Heaters" width="1460" height="202" className="il-logo" />
   </Link>
 );
 
@@ -80,15 +80,14 @@ export default function Navbar({ strip = null }) {
           // Desktop links from 1024 px; below that the menu button takes over,
           // so the logo never runs into the links on tablets.
           <HStack gap={1} className="hidden lg:flex">
-            {/* Option B: mono index numbers on the links (datasheet voice) */}
-            <TopNavItem label="Home" href="/" isSelected={isCurrent('/') && pathname === '/'}><span className="ih-nav-index">01</span>Home</TopNavItem>
+            <TopNavItem label="Home" href="/" isSelected={isCurrent('/') && pathname === '/'}>Home</TopNavItem>
             <TopNavMenu label="Products" items={productItems} />
-            <TopNavItem label="About" href="/about" isSelected={isCurrent('/about')}><span className="ih-nav-index">03</span>About</TopNavItem>
-            <TopNavItem label="Contact" href="/contact" isSelected={isCurrent('/contact')}><span className="ih-nav-index">04</span>Contact</TopNavItem>
+            <TopNavItem label="About" href="/about" isSelected={isCurrent('/about')}>About</TopNavItem>
+            <TopNavItem label="Contact" href="/contact" isSelected={isCurrent('/contact')}>Contact</TopNavItem>
           </HStack>
         }
         endContent={
-          <HStack gap={2} vAlign="center">
+          <HStack gap={1} vAlign="center">
             <IconButton
               label={savedLabel}
               tooltip="Saved products"
