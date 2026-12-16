@@ -65,7 +65,7 @@ export const interlockTheme = defineTheme({
       'variant:secondary': {backgroundColor: 'transparent', border: '1px solid var(--color-text-primary)'},
     },
     section: {'variant:muted': {backgroundColor: '#FFFFFF'}},
-    'top-nav': {base: {backgroundColor: 'var(--ih-paper)', borderBlockEnd: '1px solid var(--ih-line)'}},
+    'top-nav': {base: {backgroundColor: 'var(--ih-ink)', borderBlockEnd: '1px solid var(--ih-line-dark)'}},
   },
 });
 

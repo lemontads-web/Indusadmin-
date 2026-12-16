@@ -1545,8 +1545,8 @@
   }
 
   .astryx-top-nav {
-    background-color: var(--ih-paper);
-    border-block-end: 1px solid var(--ih-line);
+    background-color: var(--ih-ink);
+    border-block-end: 1px solid var(--ih-line-dark);
   }
 
   .astryx-text[data-color="primary"] { color: var(--color-text-primary); }

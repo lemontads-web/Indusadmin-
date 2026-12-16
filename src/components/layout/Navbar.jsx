@@ -21,10 +21,10 @@ const PAGES = [
   ['/contact', 'Contact'],
 ];
 
-// Logo: 1460 x 202 source, sized in site.css (.il-logo). Full colour on white (brand guide).
+// Logo: 1460 x 202 source, sized in site.css (.il-logo). White on the black header.
 const Logo = () => (
   <Link href="/" label="Indus Heaters, home">
-    <img src={logo} alt="Indus Heaters" width="1460" height="202" className="il-logo" />
+    <img src={logo} alt="Indus Heaters" width="1460" height="202" className="il-logo brightness-0 invert" />
   </Link>
 );
 
@@ -71,7 +71,7 @@ export default function Navbar({ strip = null }) {
   ];
 
   return (
-    <VStack as="header" className="sticky top-0 z-50">
+    <VStack as="header" className="il-dark sticky top-0 z-50">
       {strip}
       <TopNav
         label="Main"

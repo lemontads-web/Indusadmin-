@@ -60,8 +60,8 @@ export default function Privacy() {
   usePageTitle('Privacy Policy', 'How Indus Heaters uses the details you send through the website.');
   return (
     <>
-    <PageHeader eyebrow="Your data" title="Privacy policy" lead="What we collect when you contact us, why, and how to have it removed." />
-    <Band padding={4} label="Privacy policy text">
+    <PageHeader eyebrow="Your data" title="Privacy policy" heat="policy" art="sleeves" lead="What we collect when you contact us, why, and how to have it removed." />
+    <Band padding={10} label="Privacy policy text">
       <HStack justify="center">
         <VStack gap={8} maxWidth={720} width="100%">
           {sections.map((s) => (

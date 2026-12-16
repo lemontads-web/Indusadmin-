@@ -13,8 +13,11 @@ export default function WhatsAppFloat() {
     ? `Hi Indus Heaters, I have a question about this product: ${window.location.href}`
     : 'Hi Indus Heaters, I have an enquiry.';
 
+  // Contact and Enquiry have their own WhatsApp buttons, and on a phone this one would cover form fields
+  const onForm = /^\/(contact|enquiry)/.test(pathname);
+
   return (
-    <HStack className="il-wa fixed bottom-4 right-4 z-40">
+    <HStack className={`il-wa fixed bottom-4 right-4 z-40${onForm ? ' max-lg:hidden' : ''}`}>
     <IconButton
       label="Chat on WhatsApp"
       tooltip="Chat on WhatsApp"

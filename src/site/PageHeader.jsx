@@ -1,25 +1,39 @@
-import { HStack, VStack } from '@astryxdesign/core/Layout';
-import { Heading, Text } from '@astryxdesign/core/Text';
-import Band from './Band';
+import Glow from './Glow';
 
-// Page header: bracketed label, large title with one flame "heat" word, a rule, then the lead beside any actions.
-// `heat` must be a word that appears in `title`.
-export default function PageHeader({ eyebrow, title, heat, lead, children }) {
-  const parts = heat && title.includes(heat) ? title.split(heat) : [title];
+// Header of every inner page: a black panel with a glowing heater, a big title
+// whose last words are lit in flame, and a step cut into its bottom edge so the
+// page below slots into it.
+//   heat   the part of `title` to light up (must appear in `title`)
+//   art    a baked photo: "grid", "coil", "sleeves" or "loops" ("loops-steel" = cold)
+//   photo  or a catalogue photo: { src, category }
+//   edge   colour of the panel below, when it isn't the page's Paper
+export default function PageHeader({ eyebrow, title, heat, lead, art = 'grid', photo, edge, children }) {
+  const at = heat ? title.indexOf(heat) : -1;
+  const file = `/images/home/${art.includes('-') ? art : `${art}-hot`}`;
   return (
-    <Band padding={10} gap={6} label={title}>
-      <VStack gap={5}>
-        {eyebrow && <span className="ih-mono ih-mono-molten">{`[ ${eyebrow} ]`}</span>}
-        <Heading level={1} type="display-1" textWrap="balance">
-          <span className="ih-line-mask"><span style={{ '--i': 0 }}>
-            {parts.length > 1 ? <>{parts[0]}<span className="ih-molten">{heat}</span>{parts[1]}</> : title}
-          </span></span>
-        </Heading>
-        <HStack justify="between" vAlign="end" wrap="wrap" gap={6} className="ih-rule" paddingBlockStart={5}>
-          {lead && <VStack maxWidth={620}><Text type="large" color="secondary" textWrap="pretty">{lead}</Text></VStack>}
-          {children}
-        </HStack>
-      </VStack>
-    </Band>
+    <header className="il-phead il-dark" style={edge ? { '--edge': edge } : undefined}>
+      {photo
+        ? <Glow key={photo.src} src={photo.src} category={photo.category} hot priority className="il-phead-photo" />
+        : (
+          <img
+            className="il-phead-art"
+            src={`${file}-1500.webp`}
+            srcSet={`${file}-900.webp 900w, ${file}-1500.webp 1500w`}
+            sizes="(max-width: 767px) 130vw, 66vw"
+            alt=""
+            width="1500"
+            height="844"
+          />
+        )}
+      <span className="il-draft" aria-hidden="true" />
+      <div className="il-phead-text">
+        {eyebrow && <p className="il-label">{`[ ${eyebrow} ]`}</p>}
+        <h1 className="il-title">
+          {at < 0 ? title : <>{title.slice(0, at)}<span className="il-flame">{heat}</span>{title.slice(at + heat.length)}</>}
+        </h1>
+        {lead && <p className="il-lead">{lead}</p>}
+        {children}
+      </div>
+    </header>
   );
 }

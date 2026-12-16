@@ -9,6 +9,7 @@ import RouterLink from '../../site/RouterLink';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import QuoteBand from '../../site/QuoteBand';
+import { GlowFilters } from '../../site/Glow';
 import useCanonical from '../../site/useCanonical';
 import WhatsAppFloat from '../WhatsAppFloat';
 import AnnouncementStrip from '../AnnouncementStrip';
@@ -27,6 +28,7 @@ export default function MainLayout({ children }) {
     <Theme theme={themes[defaultThemeSlug]} mode={themeModes[defaultThemeSlug] ?? 'light'}>
       <LinkProvider component={RouterLink}>
         <VStack minHeight="100dvh" className="overflow-x-clip ih-page">
+          <GlowFilters />
           <a
             href="#main"
             className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:p-3"

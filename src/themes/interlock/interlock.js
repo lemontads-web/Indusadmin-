@@ -607,8 +607,8 @@ export const interlockTheme = {
     },
     "top-nav": {
       "base": {
-        "backgroundColor": "var(--ih-paper)",
-        "borderBlockEnd": "1px solid var(--ih-line)"
+        "backgroundColor": "var(--ih-ink)",
+        "borderBlockEnd": "1px solid var(--ih-line-dark)"
       }
     }
   },

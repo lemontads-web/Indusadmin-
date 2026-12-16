@@ -3,11 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Send, Trash2 } from 'lucide-react';
 import { Grid } from '@astryxdesign/core/Grid';
 import { HStack, VStack } from '@astryxdesign/core/Layout';
-import { Heading, Text } from '@astryxdesign/core/Text';
+import { Text } from '@astryxdesign/core/Text';
 import { Button } from '@astryxdesign/core/Button';
 import { IconButton } from '@astryxdesign/core/IconButton';
 import { Icon } from '@astryxdesign/core/Icon';
-import { Card } from '@astryxdesign/core/Card';
 import { NumberInput } from '@astryxdesign/core/NumberInput';
 import { TextInput } from '@astryxdesign/core/TextInput';
 import { TextArea } from '@astryxdesign/core/TextArea';
@@ -60,7 +59,7 @@ function ListLine({ item }) {
     <VStack as="li" gap={3} paddingBlock={4}>
       <HStack gap={3} vAlign="start">
         <VStack width={72}>
-          <Photo src={item.image} alt="" width={1400} height={933} ratio={1} />
+          <Photo className="is-thumb" src={item.image} alt="" width={1400} height={933} ratio={1} />
         </VStack>
         <VStack gap={0.5} width="100%">
           <Text type="supporting" color="secondary">{item.category}</Text>
@@ -69,8 +68,8 @@ function ListLine({ item }) {
         <IconButton label={`Remove ${item.name}`} variant="ghost" icon={<Icon icon={Trash2} />} onClick={() => removeItem(item.id)} />
       </HStack>
       <NumberInput
-        label={`Quantity of ${item.name}`}
-        isLabelHidden={false}
+        label="Quantity"
+        aria-label={`Quantity of ${item.name}`}
         value={item.quantity}
         onChange={(n) => updateQuantity(item.id, Math.max(1, Number(n) || 1))}
         min={1}
@@ -78,15 +77,13 @@ function ListLine({ item }) {
         hasNumberSteppers
         width={180}
       />
-      <Grid columns={3} gap={2}>
+      <Grid columns={{ minWidth: 104, repeat: 'fit' }} gap={2}>
         {SIZE_FIELDS.map((f) => (
           <TextInput
             key={f.key}
-            size="sm"
             label={`${f.label} (${f.unit})`}
             value={item.measurements?.[f.key] || ''}
             onChange={(v) => updateMeasurement(item.id, f.key, v)}
-            isOptional
           />
         ))}
       </Grid>
@@ -201,11 +198,12 @@ export default function Enquiry() {
         eyebrow="Request a quote"
         title="Get a price within one working day"
         heat="one working day"
+        art="loops"
         lead="Check the products in your list, tell us how to reach you, and attach a drawing if you have one."
       />
 
       {items.length === 0 ? (
-        <Band padding={8} label="Empty list">
+        <Band padding={10} label="Empty list">
           <VStack aria-live="polite">
             <EmptyState
               headingLevel={2}
@@ -228,12 +226,11 @@ export default function Enquiry() {
           </VStack>
         </Band>
       ) : (
-        <Band padding={4} label="Your list and details">
-          <Grid columns={{ minWidth: 340, repeat: 'fit' }} gap={10} align="start">
+        <section className="il-formpage is-list" aria-label="Your list and details">
             {/* The list */}
             <VStack gap={2} as="section" aria-labelledby="enquiry-list">
               <HStack justify="between" vAlign="center">
-                <Heading level={2} id="enquiry-list">Products in your list</Heading>
+                <h2 id="enquiry-list" className="il-h3">Products in your list</h2>
                 <Text color="secondary">{items.length} {items.length === 1 ? 'product' : 'products'}</Text>
               </HStack>
               <VStack as="ul">
@@ -246,9 +243,9 @@ export default function Enquiry() {
             </VStack>
 
             {/* Contact details */}
-            <Card variant="muted" padding={6}>
+            <div className="il-panel il-up">
               <VStack as="form" ref={formRef} gap={5} onSubmit={handleSubmit} noValidate aria-labelledby="reach-you">
-                <Heading level={2} id="reach-you">How can we reach you?</Heading>
+                <h2 id="reach-you" className="il-h3">How can we reach you?</h2>
                 <Honeypot />
                 <Grid columns={{ minWidth: 220, repeat: 'fit' }} gap={4}>
                   <TextInput label="Your name" htmlName="buyerName" autoComplete="name" {...field('buyerName')} status={status('buyerName')} />
@@ -285,9 +282,8 @@ export default function Enquiry() {
                   <Button label="Send this list on WhatsApp instead" variant="secondary" size="lg" width="100%" href={whatsappLink(listEnquiryMessage(items))} target="_blank" rel="noopener noreferrer" icon={<Icon icon={WhatsAppIcon} color="inherit" />} />
                 </VStack>
               </VStack>
-            </Card>
-          </Grid>
-        </Band>
+            </div>
+        </section>
       )}
     </>
   );

@@ -1,19 +1,12 @@
 import { useRef, useState } from 'react';
-import { Mail, MapPin, Phone } from 'lucide-react';
 import { Grid } from '@astryxdesign/core/Grid';
 import { HStack, VStack } from '@astryxdesign/core/Layout';
-import { Heading, Text } from '@astryxdesign/core/Text';
+import { Text } from '@astryxdesign/core/Text';
 import { Button } from '@astryxdesign/core/Button';
-import { Card } from '@astryxdesign/core/Card';
-import { Icon } from '@astryxdesign/core/Icon';
-import { Link } from '@astryxdesign/core/Link';
 import { TextInput } from '@astryxdesign/core/TextInput';
 import { TextArea } from '@astryxdesign/core/TextArea';
 import { Banner } from '@astryxdesign/core/Banner';
-import { MetadataList, MetadataListItem } from '@astryxdesign/core/MetadataList';
-import Band from '../site/Band';
 import PageHeader from '../site/PageHeader';
-import WhatsAppIcon from '../components/WhatsAppIcon';
 import LocationsMap from '../components/LocationsMap';
 import Honeypot from '../site/Honeypot';
 import { isBot } from '../site/spamTrap';
@@ -108,22 +101,22 @@ export default function Contact() {
       <PageHeader
         eyebrow="Contact us"
         title="Talk to the people who make your heaters"
-        heat="make"
+        heat="your heaters"
+        art="sleeves"
         lead="Ask about a product, a custom heater or anything else. Our team replies within one working day."
       />
 
-      <Band padding={4} label="Message and contacts">
-        <Grid columns={{ minWidth: 320, repeat: 'fit' }} gap={10} align="start">
-          <Card variant="muted" padding={6}>
+      <section className="il-formpage" aria-label="Message and contacts">
+          <div className="il-panel il-up">
             {sent ? (
               <VStack gap={3} role="status" aria-live="polite">
-                <Heading level={2}>Message sent</Heading>
+                <h2 className="il-h3">Message sent</h2>
                 <Text>Thank you. We'll reply within one working day.</Text>
                 <HStack><Button label="Send another message" variant="secondary" onClick={() => setSent(false)} /></HStack>
               </VStack>
             ) : (
               <VStack as="form" ref={formRef} gap={4} onSubmit={handleSubmit} noValidate aria-labelledby="send-message">
-                <Heading level={2} id="send-message">Send a message</Heading>
+                <h2 id="send-message" className="il-h3">Send a message</h2>
                 <Honeypot />
                 <Grid columns={{ minWidth: 220, repeat: 'fit' }} gap={4}>
                   <TextInput label="Full name" autoComplete="name" {...field('name')} />
@@ -136,51 +129,34 @@ export default function Contact() {
                 <Button label={loading ? 'Sending…' : 'Send message'} type="submit" variant="primary" size="lg" width="100%" isLoading={loading} />
               </VStack>
             )}
-          </Card>
+          </div>
 
-          <VStack gap={8}>
-            <VStack gap={4}>
-              <Heading level={2}>Talk to us</Heading>
-              <VStack gap={3}>
-                <HStack gap={3} vAlign="center">
-                  <Icon icon={Phone} color="secondary" />
-                  <VStack gap={0}><Text type="supporting" color="secondary">Sales</Text><Link href={telHref(COMPANY.phone)}>{COMPANY.phone}</Link></VStack>
-                </HStack>
-                <HStack gap={3} vAlign="center">
-                  <Icon icon={WhatsAppIcon} color="secondary" />
-                  <VStack gap={0}><Text type="supporting" color="secondary">WhatsApp</Text><Link href={whatsappLink('Hi Indus Heaters, I have an enquiry.')} isExternalLink>{COMPANY.whatsappDisplay}</Link></VStack>
-                </HStack>
-                <HStack gap={3} vAlign="center">
-                  <Icon icon={Mail} color="secondary" />
-                  <VStack gap={0}><Text type="supporting" color="secondary">Email</Text><Link href={`mailto:${COMPANY.email}`}>{COMPANY.email}</Link></VStack>
-                </HStack>
-                <HStack gap={3} vAlign="center">
-                  <Icon icon={MapPin} color="secondary" />
-                  <VStack gap={0}><Text type="supporting" color="secondary">Visit</Text><Link href="#find-us">{COMPANY.locations.length} locations in Tamil Nadu, see the map</Link></VStack>
-                </HStack>
-              </VStack>
-            </VStack>
-            <VStack gap={3}>
-              <Heading level={2}>Business hours</Heading>
-              <MetadataList label={{ position: 'start', width: '50%' }}>
-                {COMPANY.hours.map((h) => (
-                  <MetadataListItem key={h.label} label={h.label}>
-                    <Text hasTabularNumbers>{h.opens ? `${h.opens} – ${h.closes}` : 'Closed'}</Text>
-                  </MetadataListItem>
-                ))}
-              </MetadataList>
-            </VStack>
-          </VStack>
-        </Grid>
-      </Band>
+          <div className="il-callpanel il-on-blue">
+            <h2 className="il-h3">Quicker by phone</h2>
+            <div>
+              <p className="il-label">Sales</p>
+              <a className="il-big-link" href={telHref(COMPANY.phone)}>{COMPANY.phone}</a>
+            </div>
+            <div>
+              <p className="il-label">WhatsApp</p>
+              <a className="il-big-link" href={whatsappLink('Hi Indus Heaters, I have an enquiry.')} target="_blank" rel="noopener noreferrer">{COMPANY.whatsappDisplay}</a>
+            </div>
+            <div>
+              <p className="il-label">Email</p>
+              <a className="il-big-link" style={{ fontSize: '1.25rem' }} href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+            </div>
+            <dl className="il-rows" aria-label="Business hours">
+              {COMPANY.hours.map((h) => (
+                <div key={h.label}><dt>{h.label}</dt><dd>{h.opens ? `${h.opens} – ${h.closes}` : 'Closed'}</dd></div>
+              ))}
+            </dl>
+          </div>
+      </section>
 
-      <Band tone="mist" padding={10} id="find-us" label="Find us">
-        <VStack gap={2}>
-          <Heading level={2}>Find us</Heading>
-          <Text color="secondary">Two factories and two sales offices. Choose a location to see it on the map, or use Directions to open Google Maps.</Text>
-        </VStack>
+      <section className="il-find" id="find-us" aria-label="Find us">
+        <h2 className="il-h2"><span>Two factories. </span><span className="il-blue-text">Two sales offices.</span></h2>
         <LocationsMap />
-      </Band>
+      </section>
     </>
   );
 }

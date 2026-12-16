@@ -34,7 +34,7 @@ export default function Saved() {
 
   return (
     <>
-      <PageHeader eyebrow="Your shortlist" title="Saved products" lead="Products you saved with the heart. They stay in this browser until you remove them.">
+      <PageHeader eyebrow="Your shortlist" title="Saved products" heat="products" art="grid" lead="Products you saved with the heart. They stay in this browser until you remove them.">
         {notInList.length > 0 && (
           <HStack paddingBlockStart={2}>
             <Button label={`Add all ${notInList.length} to enquiry`} variant="primary" size="lg" onClick={addAll} />
@@ -42,7 +42,7 @@ export default function Saved() {
         )}
       </PageHeader>
 
-      <Band padding={4} label="Saved list">
+      <Band padding={8} label="Saved list">
         {rows.length === 0 ? (
           <EmptyState
             headingLevel={2}

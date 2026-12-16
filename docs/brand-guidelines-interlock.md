@@ -23,13 +23,21 @@ Switzer (Fontshare, free licence) for headings and text; Barlow (bundled) for sm
 ## Shapes
 One 45-degree cut, sized by `--cut` (24 to 60 px). `.il-notch` is the stepped panel. Corners soften in browsers that support CSS `shape()`, and stay sharp in others.
 
-## Photos
-Real product photos only. They sit on Paper or White with `mix-blend-mode: multiply`, never cut out onto black. Greyscale on Home, in colour on hover and on product pages. Home exports live in `public/images/home/`; the large originals stay in git history and are never shipped.
+## Signature idea: cold steel to red-hot
+On black, product photos are recoloured to look like lit steel, and turn red-hot on hover (on touch screens, as they scroll into view). Thermocouples and controllers turn blue instead, because they don't heat. It is done with SVG filters in `src/site/Glow.jsx`, so photos added in the admin panel work without any editing. The large hero versions are pre-made in `public/images/home/`.
 
-No stock people. A real team or factory photo can replace `stamped-band.webp` in the factories panel, or be added to About.
+- On Home, the hot spot follows the mouse and a gauge climbs to 450 °C, the highest rating in the catalogue (coil heaters).
+- The real photo on white is always what buyers see first on product cards and product pages. "See it hot" is optional there.
+- The glow is a colour effect, not a photo of a heater at temperature. Don't describe it as one.
+
+## Photos
+Real product photos only. No stock people and no AI images. A real team or factory photo can be added to the factories panel or About.
+
+## Page pattern
+Inner pages open with `PageHeader`: black, a glowing heater, a big title with its last words in flame, and a step cut into the bottom edge. Specs and contact details sit on solid blue. Every page closes with the flame wedge, except the enquiry pages.
 
 ## Motion
-On load, the coil slides in along its lead while the black panel rises to meet it. Elsewhere: short fades and arrows that shift on hover. All off under reduced motion.
+One main moment (the hero heating up). Elsewhere: short fades and hover heat. All off under reduced motion.
 
 ## Files
 Theme: `src/themes/interlock/interlockTheme.ts` (rebuild with `npx astryx theme build` after edits). Page shapes and layout: `src/site/site.css`.

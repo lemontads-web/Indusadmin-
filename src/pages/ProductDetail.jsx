@@ -1,28 +1,24 @@
 import { useEffect, useState } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
-import { Check, ClipboardList } from 'lucide-react';
+import { Check, ClipboardList, Flame, Maximize2 } from 'lucide-react';
 import { Grid } from '@astryxdesign/core/Grid';
 import { HStack, VStack } from '@astryxdesign/core/Layout';
-import { Heading, Text } from '@astryxdesign/core/Text';
+import { Text } from '@astryxdesign/core/Text';
 import { Breadcrumbs, BreadcrumbItem } from '@astryxdesign/core/Breadcrumbs';
 import { Button } from '@astryxdesign/core/Button';
-import { Card } from '@astryxdesign/core/Card';
+import { ToggleButton } from '@astryxdesign/core/ToggleButton';
 import { Icon } from '@astryxdesign/core/Icon';
 import { NumberInput } from '@astryxdesign/core/NumberInput';
 import { TextInput } from '@astryxdesign/core/TextInput';
 import { Thumbnail } from '@astryxdesign/core/Thumbnail';
 import { Lightbox } from '@astryxdesign/core/Lightbox';
 import { ClickableCard } from '@astryxdesign/core/ClickableCard';
-import { Maximize2 } from 'lucide-react';
-import { MetadataList, MetadataListItem } from '@astryxdesign/core/MetadataList';
-import { List } from '@astryxdesign/core/List';
-import { Item } from '@astryxdesign/core/Item';
 import { Banner } from '@astryxdesign/core/Banner';
 import { Spinner } from '@astryxdesign/core/Spinner';
 import { EmptyState } from '@astryxdesign/core/EmptyState';
-import { Divider } from '@astryxdesign/core/Divider';
 import Band from '../site/Band';
 import Photo from '../site/Photo';
+import Glow from '../site/Glow';
 import ProductCard from '../site/ProductCard';
 import Reveal from '../site/Reveal';
 import SaveButton from '../components/SaveButton';
@@ -70,6 +66,7 @@ export default function ProductDetail() {
   const [added, setAdded] = useState(false);
   const [photo, setPhoto] = useState(0);
   const [viewerOpen, setViewerOpen] = useState(false);
+  const [heated, setHeated] = useState(false);
   const [shownSlug, setShownSlug] = useState(productSlug);
   if (shownSlug !== productSlug) {
     // Opening another product: start fresh
@@ -78,6 +75,7 @@ export default function ProductDetail() {
     setQuantity(1);
     setSizes({});
     setAdded(false);
+    setHeated(false);
   }
   useProductMeta(product);
 
@@ -116,6 +114,7 @@ export default function ProductDetail() {
     setSizes({});
   };
 
+  const canHeat = !['thermocouples', 'temperature-controllers'].includes(product.category);
   const related = (product.relatedProducts || [])
     .map((slug) => products.find((p) => p.slug === slug))
     .filter(Boolean)
@@ -124,27 +123,38 @@ export default function ProductDetail() {
 
   return (
     <>
-      <Band padding={6} gap={6} label={product.name}>
+      <section className="il-product" aria-label={product.name}>
+        <span className="il-ghost" aria-hidden="true">{product.categoryLabel.split(' ')[0]}</span>
         <Breadcrumbs variant="supporting">
           <BreadcrumbItem href="/products">Products</BreadcrumbItem>
           <BreadcrumbItem href={`/products?category=${product.category}`}>{product.categoryLabel}</BreadcrumbItem>
           <BreadcrumbItem isCurrent>{product.name}</BreadcrumbItem>
         </Breadcrumbs>
 
-        <Grid columns={{ minWidth: 340, repeat: 'fit' }} gap={10} align="start">
+        <div className="il-product-main">
+          <div className="il-product-name">
+            <h1 className="il-title">{product.name}</h1>
+            {product.shortDescription && <p className="il-lead">{product.shortDescription}</p>}
+          </div>
+
           {/* Photos */}
           <VStack gap={3}>
             {/* Click the photo to view it full screen (zoom, swipe between photos) */}
-            <ClickableCard label={`View ${alt(photo)} full screen`} onClick={() => setViewerOpen(true)} padding={0} variant="transparent">
-              <VStack className="relative">
+            <div className={`il-view${heated ? ' is-hot' : ''}`}>
+              <ClickableCard label={`View ${alt(photo)} full screen`} onClick={() => setViewerOpen(true)} padding={0} variant="transparent">
                 {/* key: a new photo remounts and fades in (.ih-swap) */}
                 <Photo key={photo} className="ih-swap" src={product.images[photo] || product.images[0]} alt={alt(photo)} width={1400} height={933} ratio={4 / 3} priority vtName={photo === 0 ? `photo-${product.slug}` : undefined} />
-                <HStack gap={1} vAlign="center" className="absolute bottom-3 right-3 rounded-full bg-white/90 px-3 py-1.5 shadow-sm">
-                  <Icon icon={Maximize2} size="sm" color="secondary" />
-                  <Text type="supporting" color="secondary">Full screen</Text>
-                </HStack>
-              </VStack>
-            </ClickableCard>
+                <Glow src={product.images[photo] || product.images[0]} category={product.category} hot />
+              </ClickableCard>
+              <div className="il-view-bar">
+                {canHeat && (
+                  <ToggleButton label="See it hot" isPressed={heated} onPressedChange={setHeated} icon={<Icon icon={Flame} color="inherit" />}>
+                    {heated ? 'Back to steel' : 'See it hot'}
+                  </ToggleButton>
+                )}
+                <Button label="Full screen" variant="ghost" icon={<Icon icon={Maximize2} color="inherit" />} onClick={() => setViewerOpen(true)} />
+              </div>
+            </div>
             <Lightbox
               isOpen={viewerOpen}
               onOpenChange={setViewerOpen}
@@ -169,21 +179,13 @@ export default function ProductDetail() {
             )}
           </VStack>
 
-          {/* Name, summary and the requirements form */}
+          {/* Requirements form: sizes first, then quantity, then add */}
           <VStack gap={5}>
-            <VStack gap={2}>
-              <Text color="secondary">{product.categoryLabel}</Text>
-              <Heading level={1} type="display-3" textWrap="balance">{product.name}</Heading>
-              {product.shortDescription && <Text type="large" color="secondary">{product.shortDescription}</Text>}
-            </VStack>
-
-            <Card variant="muted" padding={5}>
-              <VStack gap={4} as="form" aria-labelledby="your-requirements" onSubmit={(e) => { e.preventDefault(); handleAdd(); }}>
-                <Heading level={2} id="your-requirements">Your requirements</Heading>
-                <NumberInput label="Quantity" value={qty} onChange={setQuantity} min={1} isIntegerOnly hasNumberSteppers width={160} />
+            <form className="il-panel" aria-labelledby="your-requirements" onSubmit={(e) => { e.preventDefault(); handleAdd(); }}>
+              <VStack gap={5}>
                 <VStack gap={1}>
-                  <Text weight="semibold">Custom size</Text>
-                  <Text type="supporting" color="secondary">Optional. Leave blank if you're not sure; we'll ask.</Text>
+                  <h2 id="your-requirements" className="il-h3">Your requirements</h2>
+                  <Text color="secondary">Sizes are optional. If you're not sure, leave them blank and we'll ask.</Text>
                 </VStack>
                 <Grid columns={{ minWidth: 120, repeat: 'fit' }} gap={3}>
                   {SIZE_FIELDS.map((f) => (
@@ -194,26 +196,29 @@ export default function ProductDetail() {
                       autoComplete="off"
                       value={sizes[f.key] || ''}
                       onChange={(v) => setSizes((s) => ({ ...s, [f.key]: v }))}
-                      isOptional
                     />
                   ))}
                 </Grid>
-                <HStack gap={2} wrap="wrap" vAlign="center">
-                  <Button label="Add to enquiry" type="submit" variant="primary" size="lg" icon={<Icon icon={ClipboardList} color="inherit" />} />
-                  <SaveButton product={product} withLabel size="lg" />
+                <NumberInput label="Quantity" value={qty} onChange={setQuantity} min={1} isIntegerOnly hasNumberSteppers width={160} />
+                <VStack gap={2}>
+                  <Button label="Add to enquiry" type="submit" variant="primary" size="lg" width="100%" icon={<Icon icon={ClipboardList} color="inherit" />} />
                   <Button
                     label="Ask on WhatsApp"
                     variant="secondary"
                     size="lg"
+                    width="100%"
                     href={whatsappLink(productEnquiryMessage({ product, quantity: qty, measurements: filled, url: window.location.href }))}
                     target="_blank"
                     rel="noopener noreferrer"
                     icon={<Icon icon={WhatsAppIcon} color="inherit" />}
                   />
+                </VStack>
+                <HStack justify="between" vAlign="center" gap={3} wrap="wrap">
+                  <SaveButton product={product} withLabel />
+                  <Text type="supporting" color="secondary">You can attach drawings when you send the enquiry.</Text>
                 </HStack>
-                <Text type="supporting" color="secondary">You can attach drawings or photos when you send the enquiry.</Text>
               </VStack>
-            </Card>
+            </form>
 
             {added && (
               <Banner
@@ -226,60 +231,47 @@ export default function ProductDetail() {
               />
             )}
           </VStack>
-        </Grid>
-      </Band>
+        </div>
+      </section>
 
-      <Band padding={8} gap={8} label="Product details">
-        <Divider />
-        <Grid columns={{ minWidth: 340, repeat: 'fit' }} gap={10} align="start">
-          <VStack gap={8}>
-            {product.fullDescription && (
-              <VStack gap={3}>
-                <Heading level={2}>About this product</Heading>
-                <Text as="p" display="block">{product.fullDescription}</Text>
-              </VStack>
-            )}
-            {product.features?.length > 0 && (
-              <VStack gap={3}>
-                <Heading level={2}>Features</Heading>
-                <List density="compact">
-                  {product.features.map((f) => <Item key={f} as="li" label={f} labelLines={4} align="first-line" startContent={<Icon icon={Check} size="sm" color="accent" />} />)}
-                </List>
-              </VStack>
-            )}
-          </VStack>
-          <VStack gap={8}>
-            {product.specs?.length > 0 && (
-              <VStack gap={3}>
-                <Heading level={2}>Specifications</Heading>
-                <MetadataList label={{ position: 'start', width: '40%' }}>
-                  {product.specs.map((s) => (
-                    <MetadataListItem key={s.label} label={s.label}><Text hasTabularNumbers>{s.value}</Text></MetadataListItem>
-                  ))}
-                </MetadataList>
-              </VStack>
-            )}
+      {/* Blue spec sheet cut against the description */}
+      <section className="il-datasheet" aria-label="Product details">
+        {product.specs?.length > 0 && (
+          <div className="il-on-blue">
+            <h2 className="il-h2">Specifications</h2>
+            <dl className="il-rows">
+              {product.specs.map((s) => <div key={s.label}><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
+            </dl>
             {product.applications?.length > 0 && (
-              <VStack gap={3}>
-                <Heading level={2}>Used in</Heading>
-                <List density="compact">
-                  {product.applications.map((a) => <Item key={a} as="li" label={a} labelLines={3} />)}
-                </List>
-              </VStack>
+              <>
+                <h2 className="il-h3">Used in</h2>
+                <ul className="il-chips">{product.applications.map((a) => <li key={a}>{a}</li>)}</ul>
+              </>
             )}
-          </VStack>
-        </Grid>
-      </Band>
+          </div>
+        )}
+        <div>
+          {product.fullDescription && (
+            <div className="il-copy"><h2 className="il-h3">About this product</h2><p>{product.fullDescription}</p></div>
+          )}
+          {product.features?.length > 0 && (
+            <div className="il-copy"><h2 className="il-h3">Features</h2><ul className="il-list">{product.features.map((f) => <li key={f}>{f}</li>)}</ul></div>
+          )}
+          {!product.specs?.length && product.applications?.length > 0 && (
+            <div className="il-copy"><h2 className="il-h3">Used in</h2><ul className="il-list">{product.applications.map((a) => <li key={a}>{a}</li>)}</ul></div>
+          )}
+        </div>
+      </section>
 
       {related.length > 0 && (
-        <Band tone="mist" padding={10} label="Related products">
-          <Heading level={2}>Related products</Heading>
+        <section className="il-related" aria-label="Related products">
+          <h2 className="il-h2">Related products</h2>
           <Grid columns={{ minWidth: 240, repeat: 'fill' }} gap={6} as="ul">
             {related.map((p, i) => (
               <Reveal as="li" key={p.id} index={i}><ProductCard product={p} /></Reveal>
             ))}
           </Grid>
-        </Band>
+        </section>
       )}
     </>
   );

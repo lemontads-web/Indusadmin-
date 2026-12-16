@@ -1,15 +1,9 @@
-import { Grid } from '@astryxdesign/core/Grid';
-import { HStack, VStack } from '@astryxdesign/core/Layout';
-import { Heading, Text } from '@astryxdesign/core/Text';
 import { Button } from '@astryxdesign/core/Button';
-import { MetadataList, MetadataListItem } from '@astryxdesign/core/MetadataList';
-import Band from '../site/Band';
-import Photo from '../site/Photo';
+import PageHeader from '../site/PageHeader';
 import Reveal from '../site/Reveal';
-import CountUp from '../site/CountUp';
 import LocationsMap from '../components/LocationsMap';
 import pvtCert from '../assets/pvt-limited.jpg';
-import aboutHeroImg from '../assets/products/about-hero.jpg';
+import { useCatalogue } from '../data/catalogueContext';
 import { COMPANY, yearsLabel } from '../data/company';
 import usePageTitle from '../hooks/usePageTitle';
 
@@ -26,85 +20,74 @@ const VALUES = [
   { title: 'Made to order', text: 'Form, sheath material and thermocouple type to suit the application, not a catalogue default.' },
 ];
 
-// Brass year: a small detail accent, never an action colour (brand guide).
-const Year = ({ children }) => (
-  <Text weight="bold" size="2xl" hasTabularNumbers style={{ color: 'var(--ih-brass)' }}>{children}</Text>
-);
-
 export default function About() {
   usePageTitle('About Us', 'Indus Heaters Private Limited: industrial heater manufacturer in Chennai since 2002, with factories in Chennai and Mutlur and sales offices in Chennai and Coimbatore.');
+  const { products } = useCatalogue();
+  const families = new Set(products.map((p) => p.category)).size;
   return (
     <>
-      <Band padding={8} label="About Indus Heaters">
-        <Grid columns={{ minWidth: 320, repeat: 'fit' }} gap={10} align="center">
-          <VStack gap={4}>
-            <Text weight="semibold" style={{ color: 'var(--ih-brass)' }}>About us</Text>
-            <Heading level={1} type="display-1" textWrap="balance">Heaters made in <span style={{ color: 'var(--ih-ember)' }}>Chennai</span> since {COMPANY.foundedYear}</Heading>
-            <Text type="large" color="secondary">
-              Indus Heaters makes heating elements that keep production lines running, for plastics, packaging, rubber and chemical plants across India.
-            </Text>
-            <HStack gap={3} wrap="wrap">
-              <Button label="See our products" variant="primary" href="/products" />
-              <Button label="Contact us" variant="secondary" href="/contact" />
-            </HStack>
-          </VStack>
-          <Photo src={aboutHeroImg} alt="Close-up of a coil heater made by Indus Heaters" width={1600} height={900} ratio={16 / 9} fit="cover" priority />
-        </Grid>
-      </Band>
+      <PageHeader
+        eyebrow="About us"
+        title={`Making heat in Chennai since ${COMPANY.foundedYear}`}
+        heat={`since ${COMPANY.foundedYear}`}
+        lead="Indus Heaters makes heating elements that keep production lines running, for plastics, packaging, rubber and chemical plants across India."
+        art="coil"
+      >
+        <div className="il-actions">
+          <Button label="See our products" variant="primary" size="lg" href="/products" />
+          <Button label="Contact us" variant="secondary" size="lg" href="/contact" />
+        </div>
+      </PageHeader>
 
-      <Band tone="mist" padding={8} label="Indus Heaters in numbers">
-        <MetadataList columns={3} orientation="horizontal" label={{ position: 'top' }}>
-          <MetadataListItem label="Making heaters (years)"><CountUp value={yearsLabel()} size="3xl" weight="bold" /></MetadataListItem>
-          <MetadataListItem label="Custom configurations built"><CountUp value="500+" size="3xl" weight="bold" /></MetadataListItem>
-          <MetadataListItem label="Factories and sales offices"><CountUp value={String(COMPANY.locations.length)} size="3xl" weight="bold" /></MetadataListItem>
-        </MetadataList>
-      </Band>
+      <dl className="il-strip" aria-label="Indus Heaters in numbers">
+        {[
+          [yearsLabel(), 'Years making heaters'],
+          [families, 'Product families'],
+          [products.length, 'Products in the range'],
+          [COMPANY.locations.length, 'Factories and sales offices'],
+        ].map(([n, label]) => <div key={label}><dt>{label}</dt><dd>{n}</dd></div>)}
+      </dl>
 
-      <Band padding={10} label="Private Limited">
-        <Grid columns={{ minWidth: 320, repeat: 'fit' }} gap={10} align="center">
-          <Photo src={pvtCert} alt="Sign reading: A proud milestone, Indus Heaters is now Indus Heaters Private Limited" width={1600} height={900} ratio={16 / 9} fit="cover" />
-          <VStack gap={3}>
-            <Heading level={2}>We are now Indus Heaters Private Limited</Heading>
-            <Text>
-              The business is now formally incorporated as {COMPANY.legalName}, building on {yearsLabel()} years of making industrial heaters.
-              The same team, factories and phone numbers serve you as before.
-            </Text>
-          </VStack>
-        </Grid>
-      </Band>
-
-      <Band tone="mist" padding={10} label="Milestones">
-        <Heading level={2}>Milestones</Heading>
-        <Grid columns={{ minWidth: 220, repeat: 'fit' }} gap={8} as="ol">
+      <section className="il-story il-dark il-cut-right" aria-label="Milestones">
+        <h2 className="il-h2"><span>One workshop </span><span className="il-flame">to two factories</span></h2>
+        <ol className="il-steps">
           {MILESTONES.map((m, i) => (
-            <Reveal key={m.year} gap={1} as="li" index={i}>
-              <Year>{m.year}</Year>
-              <Heading level={3}>{m.title}</Heading>
-              <Text color="secondary">{m.text}</Text>
+            <Reveal key={m.year} as="li" index={i}>
+              <span className="il-step-n">{m.year}</span>
+              <h3>{m.title}</h3>
+              <p>{m.text}</p>
             </Reveal>
           ))}
-        </Grid>
-      </Band>
+        </ol>
+      </section>
 
-      <Band padding={10} label="What we stand for">
-        <Heading level={2}>What we stand for</Heading>
-        <Grid columns={{ minWidth: 240, repeat: 'fit' }} gap={8}>
+      <section className="il-split" aria-label="Private Limited">
+        <img src={pvtCert} alt="Sign reading: A proud milestone, Indus Heaters is now Indus Heaters Private Limited" width="1600" height="900" loading="lazy" />
+        <div>
+          <h2 className="il-h2">Now Private Limited</h2>
+          <p>
+            The business is now formally incorporated as {COMPANY.legalName}, building on {yearsLabel()} years of making industrial heaters.
+            The same team, factories and phone numbers serve you as before.
+          </p>
+        </div>
+      </section>
+
+      <section className="il-steps-wrap" aria-label="How we work">
+        <h2 className="il-h2">How we work</h2>
+        <ul className="il-steps">
           {VALUES.map((v, i) => (
-            <Reveal key={v.title} gap={2} index={i}>
-              <Heading level={3}>{v.title}</Heading>
-              <Text color="secondary">{v.text}</Text>
+            <Reveal key={v.title} as="li" index={i}>
+              <h3>{v.title}</h3>
+              <p>{v.text}</p>
             </Reveal>
           ))}
-        </Grid>
-      </Band>
+        </ul>
+      </section>
 
-      <Band tone="mist" padding={10} label="Find us">
-        <VStack gap={2}>
-          <Heading level={2}>Find us</Heading>
-          <Text color="secondary">Two factories and two sales offices in Tamil Nadu.</Text>
-        </VStack>
+      <section className="il-find" aria-label="Find us">
+        <h2 className="il-h2"><span>Two factories. </span><span className="il-blue-text">Two sales offices.</span></h2>
         <LocationsMap />
-      </Band>
+      </section>
     </>
   );
 }

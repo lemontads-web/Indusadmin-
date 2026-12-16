@@ -6,6 +6,8 @@ import { Icon } from '@astryxdesign/core/Icon';
 import { TextInput } from '@astryxdesign/core/TextInput';
 import RouterLink from '../site/RouterLink';
 import HomeBanners from '../site/HomeBanners';
+import HotHero from '../site/HotHero';
+import Glow from '../site/Glow';
 import Drawing from '../site/Drawing';
 import Reveal from '../site/Reveal';
 import { CALLOUTS } from '../site/drawingCallouts';
@@ -14,8 +16,8 @@ import { COMPANY } from '../data/company';
 import { whatsappLink } from '../utils/whatsapp';
 import usePageTitle from '../hooks/usePageTitle';
 
-// Option C "Interlock" home: paper and black panels that slot together
-// (shapes and layout in site/site.css, classes starting il-).
+// Option C "Interlock" home: black and paper panels cut into each other, and
+// heaters that go from cold steel to red-hot (shapes and layout in site/site.css).
 const STEPS = [
   { title: 'Send the drawing', text: 'Or a photo of the old heater, or just the size, voltage and wattage.' },
   { title: 'We check the spec', text: 'An engineer confirms the details and the right watt density with you.' },
@@ -54,11 +56,11 @@ export default function Home() {
 
   return (
     <>
-      {/* 1. Hero: the coil's lead runs off the page edge; the black panel below cuts into it */}
-      <section className="il-hero" aria-label="Introduction">
-        <p className="il-label il-hero-top">Industrial heating elements</p>
+      {/* 1. Hero: heaters go from cold steel to red-hot */}
+      <HotHero>
+        <p className="il-label">Industrial heating elements</p>
         <h1 className="il-h1">
-          <span>Heaters </span><span>made to </span><span>your </span><span className="il-grey">drawing</span>
+          <span>We make </span><span className="il-flame">heat </span><span>to your </span><span className="il-grey">drawing</span>
         </h1>
         <p className="il-lead">
           Tubular, cartridge, band, coil and hot runner heaters, built in our own two factories. A price within one working day.
@@ -67,33 +69,18 @@ export default function Home() {
           <Button label="Request a quote" variant="primary" size="lg" href="/enquiry" endContent={<Icon icon={ArrowRight} color="inherit" size="sm" />} />
           <Button label="Browse the range" variant="secondary" size="lg" href="/products" />
         </div>
-        <div className="il-side il-label" aria-hidden="true">
-          <span>Chennai<br />Mutlur<br />Coimbatore</span>
-        </div>
-        <figure className="il-hero-photo">
-          <img
-            src="/images/home/hero-coil-1400.webp"
-            srcSet="/images/home/hero-coil-800.webp 800w, /images/home/hero-coil-1400.webp 1400w, /images/home/hero-coil-2200.webp 2200w"
-            sizes="(max-width: 767px) 150vw, 80vw"
-            alt="Two steel coil heaters, one with a long straight lead"
-            width="2200"
-            height="1238"
-            fetchPriority="high"
-          />
-        </figure>
-      </section>
+      </HotHero>
 
-      {/* 2. Factories */}
-      <section className="il-notch il-works il-dark" aria-label="Our factories">
+      {/* 2. Factories: a paper panel stepped into the hero, which points down into the photo */}
+      <section className="il-works" aria-label="Our factories">
         <div className="il-works-text">
           <Label n={2}>Our factories</Label>
-          <h2 className="il-h2"><span>Made in </span><span>our own </span><span>two </span><span className="il-flame">factories</span></h2>
-          <p className="il-lead">We have made heating elements in our own factories, in Chennai and Mutlur, since {COMPANY.foundedYear}.</p>
-          <RouterLink href="/about" className="il-link">About Indus Heaters <ArrowRight size={18} aria-hidden="true" /></RouterLink>
+          <h2 className="il-h2"><span>Made in </span><span>our own </span><span className="il-flame">factories</span></h2>
+          <p className="il-lead">We have made heating elements ourselves, in Chennai and Mutlur, since {COMPANY.foundedYear}. Our name goes on the steel.</p>
+          <Button label="About us" variant="secondary" size="lg" href="/about" endContent={<Icon icon={ArrowRight} color="inherit" size="sm" />} />
         </div>
         <figure className="il-works-photo">
-          <img src="/images/home/stamped-band.webp" alt="Ceramic band heater stamped Indus Heaters, with its size, wattage and voltage" width="720" height="560" loading="lazy" decoding="async" />
-          <figcaption className="il-label">Our name, the size and the rating, stamped in the steel</figcaption>
+          <img src="/images/home/stamped-band.webp" alt="Ceramic band heater stamped Indus Heaters, with its size, wattage and voltage" width="650" height="900" loading="lazy" decoding="async" />
         </figure>
         <dl className="il-stats">
           {stats.map(([n, label]) => <div key={label}><dt>{label}</dt><dd>{n}</dd></div>)}
@@ -102,76 +89,69 @@ export default function Home() {
 
       {homeBanners.length > 0 && <div className="il-banners"><HomeBanners banners={homeBanners} /></div>}
 
-      {/* 3. The range: three families as tall cards, the rest in one row */}
-      <section className="il-range" aria-label="The range">
-        <Reveal className="il-range-text">
-          <Label n={3}>The range</Label>
-          <h2 className="il-h2"><span>One for </span><span>every </span><span className="il-grey">machine</span></h2>
-          <p className="il-lead">Barrels, nozzles, moulds, tanks and air. Pick a family, or search by name or use.</p>
+      {/* 3. The range: black tiles that heat up */}
+      <section className="il-range il-dark il-cut-right" aria-label="The range">
+        <Reveal className="il-range-head">
+          <div>
+            <Label n={3}>The range</Label>
+            <h2 className="il-h2"><span>{families.length} families. </span><span className="il-grey">Any shape.</span></h2>
+          </div>
           <form role="search" onSubmit={search} className="il-search">
             <TextInput type="search" label="Search products" placeholder="Immersion, nozzle, thermocouple…" startIcon="search" value={query} onChange={setQuery} size="lg" width="100%" autoComplete="off" />
           </form>
-          <Button label={`See all ${plural(products.length)}`} variant="secondary" size="lg" href="/products" endContent={<Icon icon={ArrowRight} color="inherit" size="sm" />} />
         </Reveal>
-        <ul className="il-cards">
-          {families.slice(0, 3).map((c, i) => (
-            <Reveal as="li" key={c.slug} index={i}>
-              <RouterLink href={`/products?category=${c.slug}`} className="il-card">
-                <span className="il-card-top il-label" aria-hidden="true"><span>{pad(i + 1)}</span><span className="il-plus" /></span>
+        <ul className="il-tiles">
+          {families.map((c, i) => (
+            <Reveal as="li" key={c.slug} index={i % 4}>
+              <RouterLink href={`/products?category=${c.slug}`} className="il-tile">
+                <Glow src={c.image} category={c.slug} />
+                <span className="il-label" aria-hidden="true">{pad(i + 1)}</span>
                 <h3>{c.label}</h3>
-                <p>{c.desc}</p>
-                <span className="il-round" aria-hidden="true"><ArrowRight size={18} /></span>
-                <img className="il-card-photo" src={c.image} alt="" width="898" height="500" loading="lazy" decoding="async" />
+                <span className="il-label is-plain">{plural(countIn(c.slug))}</span>
+                {i === 0 && <p>{c.desc}</p>}
+                <ArrowRight className="il-tile-arrow" size={20} aria-hidden="true" />
               </RouterLink>
             </Reveal>
           ))}
         </ul>
-        {families.length > 3 && (
-          <ul className="il-more">
-            {families.slice(3).map((c) => (
-              <li key={c.slug}>
-                <RouterLink href={`/products?category=${c.slug}`}>
-                  <img src={c.image} alt="" width="898" height="500" loading="lazy" decoding="async" />
-                  <h3>{c.label}</h3>
-                  <span className="il-label is-plain">{plural(countIn(c.slug))}</span>
-                </RouterLink>
-              </li>
-            ))}
-          </ul>
-        )}
+        <Button label={`See all ${plural(products.length)}`} variant="secondary" size="lg" href="/products" endContent={<Icon icon={ArrowRight} color="inherit" size="sm" />} />
       </section>
 
-      {/* 4. What to send: spec sheet beside a marked-up heater */}
+      {/* 4. What to send: blue spec sheet cut against a marked-up heater */}
       <section className="il-spec" aria-label="What to send us">
-        <span className="il-ghost" aria-hidden="true">{'Built\nto fit'}</span>
-        <Reveal className="il-spec-text">
-          <Label n={4}>What to send us</Label>
-          <h2 className="il-h2"><span>Four details. </span><span className="il-blue">One heater.</span></h2>
-          <p className="il-lead">No part number needed. Send a drawing, a photo of the old heater, or just these four details.</p>
-          <ol className="il-sheet">
-            {CALLOUTS.map((c) => (
-              <li key={c.n}>
-                <span className="il-label" aria-hidden="true">{pad(c.n)}</span>
-                <strong>{c.title}</strong>
-                <p>{c.text}</p>
-              </li>
-            ))}
-          </ol>
-          <Button label="WhatsApp a photo" variant="secondary" size="lg" href={whatsappLink('Hi Indus Heaters, I have a drawing or photo of a heater.')} target="_blank" rel="noopener noreferrer" />
-        </Reveal>
-        <Drawing />
+        <div className="il-spec-sheet il-on-blue">
+          <Reveal className="il-spec-text">
+            <p className="il-label">/ 04&ensp; What to send us</p>
+            <h2 className="il-h2"><span>Four details. </span><span className="il-grey">One heater.</span></h2>
+            <p className="il-lead">No part number needed. Send a drawing, a photo of the old heater, or just these.</p>
+            <ol className="il-sheet">
+              {CALLOUTS.map((c) => (
+                <li key={c.n}>
+                  <span className="il-label" aria-hidden="true">{pad(c.n)}</span>
+                  <strong>{c.title}</strong>
+                  <p>{c.text}</p>
+                </li>
+              ))}
+            </ol>
+            <Button label="WhatsApp a photo" variant="secondary" size="lg" href={whatsappLink('Hi Indus Heaters, I have a drawing or photo of a heater.')} target="_blank" rel="noopener noreferrer" />
+          </Reveal>
+        </div>
+        <div className="il-spec-drawing">
+          <span className="il-ghost" aria-hidden="true">{'Built\nto fit'}</span>
+          <Drawing />
+        </div>
       </section>
 
-      {/* 5. Steps */}
+      {/* 5. Steps, on a line that warms from blue to flame */}
       <section className="il-steps-wrap" aria-label="How it works">
         <Reveal gap={6}>
           <Label n={5}>How it works</Label>
-          <h2 className="il-h2"><span>From drawing </span><span className="il-grey">to dispatch</span></h2>
+          <h2 className="il-h2"><span>From drawing </span><span className="il-flame">to dispatch</span></h2>
         </Reveal>
         <ol className="il-steps">
           {STEPS.map((s, i) => (
             <Reveal as="li" key={s.title} index={i}>
-              <span className="il-label" aria-hidden="true">{pad(i + 1)}</span>
+              <span className="il-step-n" aria-hidden="true">{i + 1}</span>
               <h3>{s.title}</h3>
               <p>{s.text}</p>
             </Reveal>
