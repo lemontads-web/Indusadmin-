@@ -15,6 +15,9 @@ import Trash from './pages/Trash';
 import Photos from './pages/Photos';
 import Enquiries from './pages/Enquiries';
 import EnquiryDetail from './pages/EnquiryDetail';
+import Quotes from './pages/Quotes';
+import QuoteEdit from './pages/QuoteEdit';
+import QuoteSettings from './pages/QuoteSettings';
 
 // Keep the admin panel out of Google
 function useNoIndex() {
@@ -96,6 +99,10 @@ export default function AdminApp() {
           <Route path="photos" element={<RequireStaff editorsOnly><Photos /></RequireStaff>} />
           <Route path="enquiries" element={<RequireStaff enquiriesOnly><Enquiries /></RequireStaff>} />
           <Route path="enquiries/:id" element={<RequireStaff enquiriesOnly><EnquiryDetail /></RequireStaff>} />
+          <Route path="quotes" element={<RequireStaff enquiriesOnly><Quotes /></RequireStaff>} />
+          <Route path="quotes/new" element={<RequireStaff enquiriesOnly><QuoteEdit /></RequireStaff>} />
+          <Route path="quotes/:id" element={<RequireStaff enquiriesOnly><QuoteEdit /></RequireStaff>} />
+          <Route path="quote-settings" element={<RequireStaff enquiriesOnly><QuoteSettings /></RequireStaff>} />
           <Route path="*" element={<Navigate to="/admin" replace />} />
         </Route>
       </Routes>

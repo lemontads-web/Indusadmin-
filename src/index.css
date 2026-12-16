@@ -345,13 +345,13 @@ html { -webkit-tap-highlight-color: rgba(19, 111, 168, 0.18); }
 
 /* Clear keyboard focus on every control */
 .admin-ui :focus-visible {
-  outline: 3px solid #d81b21;
+  outline: 3px solid #136fa8;
   outline-offset: 2px;
 }
 
-/* Native checkbox / radio in brand red */
+/* Native checkbox / radio in brand blue */
 .admin-ui input[type='radio'], .admin-ui input[type='checkbox'] {
-  accent-color: #d81b21;
+  accent-color: #136fa8;
   width: 1.25rem;
   height: 1.25rem;
 }

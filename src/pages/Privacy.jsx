@@ -14,6 +14,7 @@ const sections = [
     title: 'What we collect',
     body: [
       'When you send an enquiry or a message, we collect what you type in the form: your name, company, phone number, email address, delivery address, the products and sizes you ask about, your message, and any files you attach.',
+      'When you press a WhatsApp button for a product or your list, we record which products, quantities and sizes you asked about, with a short reference, so we can match your chat.',
       'The website also remembers your enquiry list and the products you save with the heart button, in your own browser only, until you send or clear them.',
     ],
   },

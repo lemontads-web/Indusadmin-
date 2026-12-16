@@ -163,7 +163,7 @@ export default function Photos() {
         title="Photos"
         subtitle="Every photo on your website, and where each one is used."
         actions={(
-          <label className={`inline-flex items-center gap-2 min-h-11 px-5 cursor-pointer text-[15px] font-heading ${uploading ? 'bg-white text-primary border border-[#8a8a8a]' : 'bg-accent text-white hover:bg-[#b5161b]'} focus-within:outline focus-within:outline-3 focus-within:outline-accent focus-within:outline-offset-2`}>
+          <label className={`inline-flex items-center gap-2 min-h-11 px-5 cursor-pointer text-[15px] font-heading ${uploading ? 'bg-white text-primary border border-[#8a8a8a]' : 'bg-accent text-white hover:bg-[#0e5784]'} focus-within:outline focus-within:outline-3 focus-within:outline-accent focus-within:outline-offset-2`}>
             {uploading ? <Loader2 className="w-5 h-5 animate-spin text-accent" aria-hidden="true" /> : <Camera className="w-5 h-5" aria-hidden="true" />}
             {uploading ? `Uploading ${uploading}…` : 'Add photos'}
             <input ref={inputRef} type="file" accept={ACCEPT_ATTR} multiple className="sr-only" disabled={uploading > 0} onChange={(e) => upload(e.target.files)} />

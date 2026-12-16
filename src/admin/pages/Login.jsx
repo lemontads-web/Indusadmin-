@@ -4,7 +4,7 @@ import { Eye, EyeOff } from 'lucide-react';
 import { useAdminAuth } from '../authContext';
 import { Button, Field, Input, MUTED, Notice } from '../components/ui';
 import { friendlyError } from '../lib/api';
-import finalLogo from '../../assets/Final logo.png';
+import finalLogo from '../../assets/logo-blue.png';
 
 export default function Login() {
   const { status, signIn, signOut, sendReset } = useAdminAuth();

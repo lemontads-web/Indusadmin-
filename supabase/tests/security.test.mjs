@@ -2,6 +2,8 @@ import { PGlite } from '@electric-sql/pglite';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { quoteTotals } from '../../src/admin/lib/quoteTotals.js';
+import { cleanPhone } from '../../src/utils/phone.js';
 
 // Runs every migration in an in-memory Postgres (PGlite) with stand-ins for
 // Supabase auth/storage, then checks each role's permissions. Run: npm run test:db
@@ -120,7 +122,7 @@ await as(OWNER, 'authenticated', async () => {
   await db.exec(`delete from products where slug='draft-one'`);
   ok('owner can permanently delete', (await q(`select count(*)::int c from products where slug='draft-one'`))[0].c === 0);
   ok('owner reads audit log', (await q(`select count(*)::int c from audit_log where table_name='products'`))[0].c >= 4);
-  ok('owner reads all settings', (await q(`select count(*)::int c from site_settings`))[0].c === 4);
+  ok('owner reads all settings', (await q(`select count(*)::int c from site_settings`))[0].c === 5);
 });
 await as(OWNER, 'authenticated', () => expectError('cannot remove the last owner', `update admin_users set role='editor' where user_id='${OWNER}'`, 'at least one active owner'));
 await as(EDITOR, 'authenticated', () => q(`update admin_users set role='owner' where user_id='${EDITOR}'`).then(async () =>
@@ -153,6 +155,88 @@ ok('…and the product kept its previous name and photo', (await q(`select name,
 await as(EDITOR, 'authenticated', () => expectError('save_product rejects duplicate web address', `select save_product('${payload1({ name: 'Copy' })}'::jsonb)`, 'duplicate key'));
 await as(SALES, 'authenticated', () => expectError('sales cannot save products', `select save_product('${payload1({ slug: 'x-y' })}'::jsonb)`, 'permission'));
 await as(null, 'anon', () => expectError('visitors cannot call save_product', `select save_product('${payload1({ slug: 'x-z' })}'::jsonb)`, 'permission denied'));
+
+// ── Enquiry fixes: phone numbers, WhatsApp requests, drawing files ──
+const submit = (p) => as(null, 'anon', async () => (await db.query('select submit_enquiry($1::jsonb) id', [JSON.stringify(p)])).rows[0].id);
+const one = async (sql, args = []) => (await db.query(sql, args)).rows[0];
+for (const [typed, want] of [['98765.43210', '98765 43210'], ['98765 43211 / 044-2345 6789', '98765 43211'], ['+91-98765-43212', '+91-98765-43212'],
+  ['044 6567 9424 ext 12', '044 6567 9424'], ['(044) 6567 9425', '(044) 6567 9425'], ['Ravi 9876543213, 9123456789', '9876543213'], ['+91 (0) 98765 - 43210', '+91098765' + '43210'],
+  ['12345', null], ['9876543210 9123456789', null], ['', null]]) {
+  ok(`phone "${typed}": website and database agree`, cleanPhone(typed) === want && (await one('select private.clean_phone($1) p', [typed])).p === want, String(cleanPhone(typed)));
+}
+{
+  const e = await one('select * from enquiries where id=$1', [await submit({ customer_name: 'Two Numbers', phone: '98765 43299 / 044.2345.6789', message: 'Hello' })]);
+  ok('two phone numbers: saved, and kept as typed', e.phone === '98765 43299' && e.message === 'Hello\nPhone as typed: 98765 43299 / 044.2345.6789' && /^[A-Z0-9]{6}$/.test(e.ref), e.message);
+  const items = [{ product_name: 'Ring Heater', quantity: 2 }];
+  const a = await submit({ source: 'whatsapp_button', ref: 'ABCD23', items }), b = await submit({ source: 'whatsapp_button', ref: 'ABCD23', items });
+  const w = await one('select * from enquiries where id=$1', [a]);
+  ok('WhatsApp request saved without a phone, once', a === b && w.ref === 'ABCD23' && w.phone === null && w.customer_name === 'WhatsApp customer');
+}
+const refused = async (name, p, match) => { try { await submit(p); ok(name, false, 'no error'); } catch (e) { ok(name, new RegExp(match, 'i').test(e.message), e.message); } };
+await refused('form still needs a phone number', { customer_name: 'X', items: [] }, 'valid phone');
+await refused('form still needs a name', { phone: '9876543210' }, 'your name');
+await refused('empty WhatsApp request not saved', { source: 'whatsapp_button' }, 'nothing');
+for (let i = 0; i < 29; i++) await submit({ source: 'whatsapp_button', items: [{ product_name: 'x' }] });
+await refused('WhatsApp requests without a number are limited per hour', { source: 'whatsapp_button', items: [{ product_name: 'x' }] }, 'too many');
+ok('DWG and DXF drawings allowed', (await one(`select allowed_mime_types @> '{image/vnd.dwg,application/dxf,model/step}' y from storage.buckets where id='enquiry-attachments'`)).y);
+
+// ── Quotes ──
+const rpc = async (fn, arg, uid = SALES) => as(uid, 'authenticated', async () => Object.values((await db.query(`select ${fn}($1) r`, [arg])).rows[0])[0]);
+const enq = await submit({ customer_name: 'Quote Me', phone: '9000000001', items: [{ product_name: 'Ring Heater', quantity: 3 }] });
+const draft = (extra = {}) => JSON.stringify({ enquiry_id: enq, quote_date: '2026-12-16', valid_until: '2026-12-31', discount_percent: 0,
+  customer: { name: 'Quote Me', state: 'Tamil Nadu' }, lines: [{ description: 'Ring Heater', qty: 3, rate: 333.33, gst: 18 }], ...extra });
+const q1 = await rpc('save_quote', draft());
+let qt = await one('select * from quotes where id=$1', [q1]);
+ok('first quote number', qt.quote_no === 'IHQ/2026-27/0001', qt.quote_no);
+ok('Tamil Nadu: CGST + SGST', +qt.taxable === 999.99 && +qt.cgst === 90 && +qt.sgst === 90 && +qt.igst === 0 && +qt.total === 1179.99, qt.total);
+ok('numbers run on', (await one('select quote_no from quotes where id=$1', [await rpc('save_quote', draft())])).quote_no === 'IHQ/2026-27/0002');
+ok('new year from 1 April', (await one('select quote_no from quotes where id=$1', [await rpc('save_quote', draft({ quote_date: '2027-04-01' }))])).quote_no === 'IHQ/2027-28/0001');
+ok('31 March is still the old year', (await one('select quote_no from quotes where id=$1', [await rpc('save_quote', draft({ quote_date: '2027-03-31' }))])).quote_no === 'IHQ/2026-27/0003');
+{
+  let same = true, n = 0;
+  for (let i = 0; i < 400; i++) {
+    const r = (m) => Math.floor(Math.random() * m);
+    const lines = Array.from({ length: 1 + r(6) }, () => ({ qty: 1 + r(5000), rate: r(5000000) / 100, gst: [0, 5, 12, 18, 28, 2.5][r(6)] }));
+    const disc = [0, 5, 7.5, 12.34, r(10000) / 100][r(5)], home = r(2) === 0;
+    const d = (await db.query('select * from private.quote_totals($1::jsonb, $2, $3)', [JSON.stringify(lines), disc, home])).rows[0];
+    const j = quoteTotals(lines, disc, home);
+    n++;
+    if (['taxable', 'cgst', 'sgst', 'igst', 'total'].some((k) => Math.round(d[k] * 100) !== Math.round(j[k] * 100))) { same = false; console.log({ lines, disc, home, d, j }); break; }
+  }
+  ok(`screen and database totals match to the paisa (${n} random quotes)`, same);
+}
+const rejects = async (name, fn, match) => { try { await fn(); ok(name, false, 'no error'); } catch (e) { ok(name, new RegExp(match, 'i').test(e.message), e.message); } };
+await rejects('quote cannot be sent before it is finished', () => rpc('mark_quote_sent', q1), 'finish the quote');
+await rejects('old copy cannot overwrite a newer one', () => rpc('save_quote', draft({ id: q1, updated_at: '2026-01-01T00:00:00Z' })), 'someone else');
+{
+  const bad = await rpc('save_quote', draft({ customer: { name: 'Quote Me' } }));
+  await rejects('state needed before finishing', () => rpc('finish_quote', bad), 'state');
+  const free = await rpc('save_quote', draft({ lines: [{ description: 'x', qty: 1, rate: 0, gst: 18 }] }));
+  await rejects('price needed before finishing', () => rpc('finish_quote', free), 'price');
+}
+await rpc('finish_quote', q1);
+await rejects('finished quote is locked', () => rpc('save_quote', draft({ id: q1 })), 'revised');
+await rpc('mark_quote_sent', q1);
+ok('sending moves the enquiry to Quote sent', (await one('select status from enquiries where id=$1', [enq])).status === 'quoted');
+const r1 = await rpc('revise_quote', q1);
+ok('revision keeps the number', JSON.stringify(await one('select quote_no, revision, status from quotes where id=$1', [r1])) === '{"quote_no":"IHQ/2026-27/0001","revision":1,"status":"draft"}');
+ok('revising again opens the same draft', (await rpc('revise_quote', q1)) === r1);
+await rpc('save_quote', draft({ id: r1, customer: { name: 'Quote Me', state: 'Karnataka' } }));
+ok('other state: IGST', +(await one('select igst from quotes where id=$1', [r1])).igst === 180);
+await as(SALES, 'authenticated', async () => {
+  await db.query('delete from quotes where id = any($1)', [[q1, r1]]);
+  ok('drafts can be deleted, finished quotes cannot', JSON.stringify((await db.query('select id from quotes where id = any($1)', [[q1, r1]])).rows) === JSON.stringify([{ id: q1 }]));
+});
+await as(SALES, 'authenticated', () => expectError('staff cannot change totals directly', `update quotes set total = 1`, 'permission denied'));
+await rejects('editor cannot make quotes', () => rpc('save_quote', draft(), EDITOR), 'permission');
+await rejects('signed-up stranger cannot make quotes', () => rpc('save_quote', draft(), RANDO), 'permission');
+await as(EDITOR, 'authenticated', async () => ok('editor cannot see quotes', (await q(`select count(*)::int c from quotes`))[0].c === 0));
+await as(null, 'anon', () => expectError('visitor cannot see quotes', `select * from quotes`, 'permission denied'));
+await as(null, 'anon', () => expectError('visitor cannot make quotes', `select save_quote('{}'::jsonb)`, 'permission denied'));
+await as(null, 'anon', async () => ok('visitor cannot see quote settings', (await q(`select * from site_settings where key='quote_settings'`)).length === 0));
+await as(SALES, 'authenticated', async () => ok('sales can read quote settings', (await q(`select * from site_settings where key='quote_settings'`)).length === 1));
+await db.exec(readFileSync(join(MIG, '20261216000100_quotes.sql'), 'utf8'))
+  .then(() => ok('quotes migration can be run twice', true)).catch((e) => ok('quotes migration can be run twice', false, e.message));
 
 // ── Storage ──
 await as(null, 'anon', () => db.exec(`insert into storage.objects (bucket_id, name) values ('enquiry-attachments','incoming/abc/drawing.pdf')`))

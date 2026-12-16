@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, Link, useLocation } from 'react-router-dom';
-import { Home, Package, FolderTree, Trash2, LogOut, ExternalLink, Eye, Image as ImageIcon, Inbox, Menu, X } from 'lucide-react';
+import { Home, Package, FolderTree, Trash2, LogOut, ExternalLink, Eye, Image as ImageIcon, FileText, Inbox, Menu, X } from 'lucide-react';
 import { useAdminAuth, canEditContent, canManageEnquiries } from '../authContext';
 import { countNewEnquiries } from '../lib/api';
 import { MUTED } from './ui';
-import finalLogo from '../../assets/Final logo.png';
+import finalLogo from '../../assets/logo-blue.png';
 
 const ROLE_LABEL = { owner: 'Owner', editor: 'Editor', sales: 'Sales' };
 const NEW_CHECK_EVERY_MS = 60000;
@@ -41,6 +41,7 @@ export default function AdminLayout() {
   const links = [
     { to: '/admin', label: 'Home', Icon: Home, end: true, show: true, phone: true },
     { to: '/admin/enquiries', label: 'Enquiries', Icon: Inbox, show: sales, phone: true, badge: newEnquiries },
+    { to: '/admin/quotes', label: 'Quotes', Icon: FileText, show: sales, phone: !editor },
     { to: '/admin/products', label: 'Products', Icon: Package, show: editor, phone: true },
     { to: '/admin/photos', label: 'Photos', Icon: ImageIcon, show: editor, phone: true },
     { to: '/admin/categories', label: 'Categories', Icon: FolderTree, show: editor, phone: false },

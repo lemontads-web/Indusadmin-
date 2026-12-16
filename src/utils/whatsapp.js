@@ -18,7 +18,7 @@ const formatMeasurements = (measurements = {}) =>
     .join(', ');
 
 // Message for a single product page.
-export const productEnquiryMessage = ({ product, quantity, measurements, note, url }) =>
+export const productEnquiryMessage = ({ product, quantity, measurements, note, url, ref }) =>
   [
     `Hi Indus Heaters, I'd like a quote for:`,
     `• ${product.name} (${product.categoryLabel})`,
@@ -26,10 +26,11 @@ export const productEnquiryMessage = ({ product, quantity, measurements, note, u
     formatMeasurements(measurements) && `  Sizes: ${formatMeasurements(measurements)}`,
     note && `  Note: ${note}`,
     url && `Link: ${url}`,
+    ref && `Ref: ${ref}`,
   ].filter(Boolean).join('\n');
 
 // Message for the whole enquiry list.
-export const listEnquiryMessage = (items) =>
+export const listEnquiryMessage = (items, ref) =>
   [
     `Hi Indus Heaters, I'd like a quote for:`,
     ...items.map((item, i) =>
@@ -39,4 +40,5 @@ export const listEnquiryMessage = (items) =>
         item.note && `   Note: ${item.note}`,
       ].filter(Boolean).join('\n')
     ),
-  ].join('\n');
+    ref && `Ref: ${ref}`,
+  ].filter(Boolean).join('\n');

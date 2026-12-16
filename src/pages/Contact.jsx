@@ -14,6 +14,7 @@ import { isBot } from '../site/spamTrap';
 import { COMPANY, telHref } from '../data/company';
 import { whatsappLink } from '../utils/whatsapp';
 import { saveEnquiryToInbox } from '../utils/enquirySubmit';
+import { isFullPhone, PHONE_HELP } from '../utils/phone';
 import usePageTitle from '../hooks/usePageTitle';
 
 // Same email service as the Enquiry page, so the team also gets a copy by email.
@@ -43,7 +44,7 @@ export default function Contact() {
     const next = {};
     if (!form.name.trim()) next.name = 'Enter your name.';
     if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) next.email = 'Enter an email address we can reply to.';
-    if (form.phone.replace(/\D/g, '').length < 10) next.phone = 'Enter the full phone number, at least 10 digits.';
+    if (!isFullPhone(form.phone)) next.phone = PHONE_HELP;
     if (!form.message.trim()) next.message = 'Tell us what you need.';
     setErrors(next);
     return next;

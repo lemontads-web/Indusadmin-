@@ -17,6 +17,17 @@ export const supabase = isSupabaseConfigured
     })
   : null;
 
+// Calls a database function without waiting for the answer. `keepalive` lets it
+// finish even when the phone switches to another app (WhatsApp) straight after.
+export const sendInBackground = (fn, args) => {
+  fetch(`${url}/rest/v1/rpc/${fn}`, {
+    method: 'POST',
+    keepalive: true,
+    headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(args),
+  }).catch(() => {});
+};
+
 // Admin panel: keeps the admin's login between visits.
 let admin = null;
 export const getAdminClient = () => {

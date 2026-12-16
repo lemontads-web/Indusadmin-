@@ -24,8 +24,10 @@ import WhatsAppIcon from '../components/WhatsAppIcon';
 import { useCartStore } from '../store/useCartStore';
 import { useHistoryStore } from '../store/useHistoryStore';
 import { whatsappLink, listEnquiryMessage } from '../utils/whatsapp';
-import { saveEnquiryToInbox, ENQUIRY_FILE_ACCEPT } from '../utils/enquirySubmit';
+import { saveEnquiryToInbox, newRef, ENQUIRY_FILE_ACCEPT } from '../utils/enquirySubmit';
+import { cleanPhone, isFullPhone, PHONE_HELP } from '../utils/phone';
 import { SIZE_FIELDS } from '../data/sizeFields';
+import useWhatsAppRequest from '../hooks/useWhatsAppRequest';
 import usePageTitle from '../hooks/usePageTitle';
 
 const RECIPIENT_EMAIL = 'shashank1341@gmail.com';
@@ -108,6 +110,8 @@ export default function Enquiry() {
   const [errors, setErrors] = useState({});
   const [sendError, setSendError] = useState('');
   const [loading, setLoading] = useState(false);
+  // Same code in the inbox, the email copy and on the thank-you page
+  const [ref] = useState(newRef);
   const [removedAll, setRemovedAll] = useState(null); // snapshot for "Undo"
   const formRef = useRef(null);
 
@@ -123,9 +127,8 @@ export default function Enquiry() {
   const validate = () => {
     const next = {};
     if (!form.buyerName.trim()) next.buyerName = 'Enter your name.';
-    const digits = form.contactNumber.replace(/\D/g, '');
-    if (!digits) next.contactNumber = 'Enter a phone or WhatsApp number so we can send the price.';
-    else if (digits.length < 10) next.contactNumber = 'Enter the full number, at least 10 digits.';
+    if (!form.contactNumber.trim()) next.contactNumber = 'Enter a phone or WhatsApp number so we can send the price.';
+    else if (!isFullPhone(form.contactNumber)) next.contactNumber = PHONE_HELP;
     if (form.email.trim() && !/^\S+@\S+\.\S+$/.test(form.email.trim())) next.email = 'Check the email address, or leave it blank.';
     setErrors(next);
     return next;
@@ -149,6 +152,7 @@ export default function Enquiry() {
     const get = (k) => form[k].trim();
     const data = new FormData();
     Object.keys(EMPTY_FORM).forEach((k) => data.set(k, get(k)));
+    data.set('reference', ref);
     data.set('form_name', 'Indus Heaters Enquiry');
     data.set('recipient_email', RECIPIENT_EMAIL);
     data.set('order_details', formatOrderDetails(items));
@@ -160,6 +164,7 @@ export default function Enquiry() {
     // 1) Save into the admin enquiries inbox  2) send the email copy (Basin).
     // The enquiry counts as sent if EITHER works, so nothing is lost.
     const toInbox = saveEnquiryToInbox({
+      ref,
       customerName: get('buyerName'),
       companyName: get('companyName'),
       phone: get('contactNumber'),
@@ -179,7 +184,7 @@ export default function Enquiry() {
         if (inbox.status === 'fulfilled' || email.status === 'fulfilled') {
           addToHistory({ id: inbox.status === 'fulfilled' ? inbox.value?.id : null, items });
           clearCart();
-          navigate('/enquiry/success', { state: { sent: true } });
+          navigate('/enquiry/success', { state: { sent: true, ref } });
         } else {
           const reason = inbox.reason?.message || '';
           setSendError(/Too many enquiries|valid phone|enter your name/i.test(reason)
@@ -189,6 +194,14 @@ export default function Enquiry() {
       })
       .finally(() => setLoading(false));
   };
+
+  const whatsApp = useWhatsAppRequest({
+    items,
+    message: (code) => listEnquiryMessage(items, code),
+    customerName: form.buyerName.trim(),
+    companyName: form.companyName.trim(),
+    phone: cleanPhone(form.contactNumber),
+  });
 
   const fileList = Array.isArray(files) ? files : files ? [files] : [];
 
@@ -271,14 +284,14 @@ export default function Enquiry() {
                   accept={ENQUIRY_FILE_ACCEPT}
                   maxFiles={MAX_FILES}
                   maxSize={MAX_BYTES}
-                  description="PDF, photos, Excel or DXF: up to 5 files, 10 MB each."
+                  description="PDF, photos, Excel, DXF, DWG or STEP: up to 5 files, 10 MB each."
                   value={fileList}
                   onChange={(f) => setFiles(Array.isArray(f) ? f : f ? [f] : [])}
                 />
                 {sendError && <Banner status="error" title="Not sent" description={sendError} collapsible={false} />}
                 <VStack gap={3}>
                   <Button label={loading ? 'Sending…' : 'Send quote request'} type="submit" variant="primary" size="lg" width="100%" isLoading={loading} endContent={<Icon icon={Send} color="inherit" size="sm" />} />
-                  <Button label="Send this list on WhatsApp instead" variant="secondary" size="lg" width="100%" href={whatsappLink(listEnquiryMessage(items))} target="_blank" rel="noopener noreferrer" icon={<Icon icon={WhatsAppIcon} color="inherit" />} />
+                  <Button label="Send this list on WhatsApp instead" variant="secondary" size="lg" width="100%" {...whatsApp} icon={<Icon icon={WhatsAppIcon} color="inherit" />} />
                 </VStack>
               </VStack>
             </div>

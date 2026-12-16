@@ -24,7 +24,8 @@ import SaveButton from '../components/SaveButton';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 import { useCatalogue } from '../data/catalogueContext';
 import { useCartStore } from '../store/useCartStore';
-import { whatsappLink, productEnquiryMessage } from '../utils/whatsapp';
+import { productEnquiryMessage } from '../utils/whatsapp';
+import useWhatsAppRequest from '../hooks/useWhatsAppRequest';
 import { SIZE_FIELDS } from '../data/sizeFields';
 
 // Title, description and keywords for search engines and browser tabs.
@@ -75,6 +76,12 @@ export default function ProductDetail() {
     setAdded(false);
   }
   useProductMeta(product);
+  const qty = Math.max(1, Number(quantity) || 1);
+  const filled = Object.fromEntries(Object.entries(sizes).filter(([, v]) => String(v).trim()));
+  const whatsApp = useWhatsAppRequest({
+    items: product ? [{ slug: product.slug, name: product.name, quantity: qty, measurements: filled }] : [],
+    message: (ref) => (product ? productEnquiryMessage({ product, quantity: qty, measurements: filled, url: window.location.href, ref }) : ''),
+  });
 
   if (!product && !loaded) {
     // A product added in the admin panel may not be in the built-in data yet: wait for live data
@@ -101,8 +108,6 @@ export default function ProductDetail() {
     );
   }
 
-  const qty = Math.max(1, Number(quantity) || 1);
-  const filled = Object.fromEntries(Object.entries(sizes).filter(([, v]) => String(v).trim()));
   const handleAdd = () => {
     addItem(product, { quantity: qty, measurements: filled });
     setAdded(true);
@@ -196,9 +201,7 @@ export default function ProductDetail() {
                     variant="secondary"
                     size="lg"
                     width="100%"
-                    href={whatsappLink(productEnquiryMessage({ product, quantity: qty, measurements: filled, url: window.location.href }))}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    {...whatsApp}
                     icon={<Icon icon={WhatsAppIcon} color="inherit" />}
                   />
                 </VStack>

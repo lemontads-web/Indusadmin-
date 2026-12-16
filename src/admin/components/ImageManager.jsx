@@ -95,7 +95,7 @@ export default function ImageManager({ value, onChange, defaultAlt = '', userId,
         onDrop={(e) => { e.preventDefault(); setDragOver(false); handleFiles(e.dataTransfer.files); }}
         className={`border-2 border-dashed ${dragOver ? 'border-accent bg-accent/5' : 'border-[#8a8a8a] bg-[#fafafa]'} p-5 text-center`}
       >
-        <label className={`inline-flex items-center justify-center gap-2 min-h-12 px-5 cursor-pointer text-[16px] font-heading ${busy > 0 ? 'bg-white text-primary' : 'bg-accent text-white hover:bg-[#b5161b]'} focus-within:outline focus-within:outline-3 focus-within:outline-accent focus-within:outline-offset-2`}>
+        <label className={`inline-flex items-center justify-center gap-2 min-h-12 px-5 cursor-pointer text-[16px] font-heading ${busy > 0 ? 'bg-white text-primary' : 'bg-accent text-white hover:bg-[#0e5784]'} focus-within:outline focus-within:outline-3 focus-within:outline-accent focus-within:outline-offset-2`}>
           {busy > 0 ? <Loader2 className="w-5 h-5 animate-spin text-accent" aria-hidden="true" /> : <Camera className="w-5 h-5" aria-hidden="true" />}
           {busy > 0 ? `Uploading ${busy} photo${busy === 1 ? '' : 's'}…` : single ? (value.length ? 'Choose a different photo' : 'Choose a photo') : (value.length ? 'Add more photos' : 'Add photos')}
           <input ref={inputRef} type="file" accept={ACCEPT_ATTR} multiple={!single} className="sr-only"

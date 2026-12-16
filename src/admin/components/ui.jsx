@@ -11,7 +11,7 @@ export { MUTED, STATUS, ENQUIRY_STATUS };
 
 const base = 'inline-flex items-center justify-center gap-2 min-h-11 px-5 text-[15px] font-heading transition-colors disabled:opacity-50 disabled:cursor-not-allowed select-none';
 const variants = {
-  primary: 'bg-accent text-white hover:bg-[#b5161b] disabled:bg-[#e4e4e4] disabled:text-[#666666] disabled:opacity-100',
+  primary: 'bg-accent text-white hover:bg-[#0e5784] disabled:bg-[#e4e4e4] disabled:text-[#666666] disabled:opacity-100',
   secondary: `bg-white text-primary border ${FIELD_BORDER} hover:border-accent hover:text-accent`,
   danger: 'bg-white text-accent border border-accent hover:bg-accent hover:text-white',
   quiet: 'text-primary hover:text-accent hover:bg-accent/5 px-3',
@@ -130,6 +130,12 @@ export function PageHeader({ title, subtitle, actions, docTitle }) {
 export function EnquiryBadge({ status }) {
   const s = ENQUIRY_STATUS[status] || ENQUIRY_STATUS.new;
   return <span className={`inline-flex items-center px-2 py-0.5 text-[13px] font-heading whitespace-nowrap ${s.badge}`}>{s.label}</span>;
+}
+
+export function QuoteBadge({ quote }) {
+  const [label, cls] = quote.status !== 'final' ? ['Draft', 'bg-[#ececec] text-primary']
+    : quote.sent_at ? ['Sent', 'bg-primary text-white'] : ['Ready to send', 'bg-white text-accent border border-accent'];
+  return <span className={`inline-flex items-center px-2 py-0.5 text-[13px] font-heading whitespace-nowrap ${cls}`}>{label}</span>;
 }
 
 export function StatusBadge({ status }) {

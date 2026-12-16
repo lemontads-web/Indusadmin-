@@ -241,7 +241,7 @@ export async function deleteMediaForever(photo) {
 }
 
 // ── Enquiries inbox ───────────────────────────────────────────────
-const ENQUIRY_LIST_FIELDS = `id, customer_name, company_name, phone, has_whatsapp, email, city, status, source,
+const ENQUIRY_LIST_FIELDS = `id, ref, customer_name, company_name, phone, has_whatsapp, email, city, status, source,
   internal_notes, created_at, updated_at, items:enquiry_items(product_name, quantity), attachments:enquiry_attachments(id)`;
 
 export async function listEnquiries() {
@@ -256,16 +256,17 @@ export async function countNewEnquiries() {
 
 export async function getEnquiry(id) {
   const e = must(await db().from('enquiries')
-    .select(`id, customer_name, company_name, phone, has_whatsapp, email, city, delivery_address, message, status, source,
+    .select(`id, ref, customer_name, company_name, phone, has_whatsapp, email, city, delivery_address, message, status, source,
              internal_notes, created_at, updated_at,
              items:enquiry_items(id, product_name, quantity, measurements, note, product:products(id, slug, status, category:categories(slug))),
-             attachments:enquiry_attachments(id, path, filename, mime_type, size_bytes)`)
+             attachments:enquiry_attachments(id, path, filename, mime_type, size_bytes),
+             quotes(id, quote_no, revision, status, total, sent_at, created_at)`)
     .eq('id', id).single());
   return e;
 }
 
 export const updateEnquiry = async (id, fields) =>
-  must(await db().from('enquiries').update(fields).eq('id', id).select('id, status, internal_notes, updated_at').single());
+  must(await db().from('enquiries').update(fields).eq('id', id).select('id, customer_name, company_name, phone, email, delivery_address, status, internal_notes, updated_at').single());
 
 // A short-lived private link to an attached file (customers' files are not public)
 export async function attachmentLink(att, { download = false } = {}) {
@@ -284,3 +285,27 @@ export async function deleteEnquiryForever(enquiry) {
   }
   must(await db().from('enquiries').delete().eq('id', enquiry.id));
 }
+
+// ── Quotes ────────────────────────────────────────────────────────
+// Reading is direct; every change goes through a database function that adds up
+// the totals, gives the number and keeps finished quotes locked.
+const call = async (fn, args) => must(await db().rpc(fn, args));
+
+export const listQuotes = async () =>
+  must(await db().from('quotes').select('id, enquiry_id, quote_no, revision, status, quote_date, customer, total, sent_at, created_at')
+    .order('created_at', { ascending: false }));
+
+export const getQuote = async (id) =>
+  must(await db().from('quotes').select('*, enquiry:enquiries(id, customer_name, phone, email, ref)').eq('id', id).single());
+
+export const getQuoteSettings = async () =>
+  must(await db().from('site_settings').select('value').eq('key', 'quote_settings').maybeSingle())?.value || {};
+
+export const saveQuoteSettings = async (value) =>
+  must(await db().from('site_settings').update({ value }).eq('key', 'quote_settings').select('key').single());
+
+export const saveQuote = (payload) => call('save_quote', { payload });
+export const finishQuote = (id) => call('finish_quote', { quote_id: id });
+export const markQuoteSent = (id) => call('mark_quote_sent', { quote_id: id });
+export const reviseQuote = (id) => call('revise_quote', { quote_id: id });
+export const deleteQuoteDraft = async (id) => must(await db().from('quotes').delete().eq('id', id).select('id').single());

@@ -10,7 +10,7 @@ function Task(props) {
   const TaskIcon = props.icon;
   return (
     <Link to={to} className={`group flex items-center gap-4 p-4 sm:p-5 border min-h-20 transition-colors ${primary
-      ? 'bg-accent text-white border-accent hover:bg-[#b5161b]'
+      ? 'bg-accent text-white border-accent hover:bg-[#0e5784]'
       : 'bg-white text-primary border-black/10 hover:border-accent'}`}>
       <TaskIcon className="w-7 h-7 shrink-0" aria-hidden="true" />
       <span className="flex-1">
