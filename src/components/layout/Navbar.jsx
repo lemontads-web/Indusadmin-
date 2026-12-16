@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { ClipboardList, Heart, Menu } from 'lucide-react';
+import { ClipboardList, Heart, LayoutGrid, Menu } from 'lucide-react';
 import { TopNav, TopNavItem, TopNavMenu } from '@astryxdesign/core/TopNav';
 import { Button } from '@astryxdesign/core/Button';
 import { IconButton } from '@astryxdesign/core/IconButton';
@@ -66,8 +66,8 @@ export default function Navbar({ strip = null }) {
   const savedLabel = savedCount > 0 ? `Saved products, ${savedCount}` : 'Saved products';
 
   const productItems = [
-    ...categories.map((c) => ({ title: c.label, href: `/products?category=${c.slug}` })),
-    { title: 'All products', href: '/products' },
+    ...categories.map((c) => ({ title: c.label, href: `/products?category=${c.slug}`, icon: <img src={c.image} alt="" width="36" height="36" className="il-menu-photo" /> })),
+    { title: 'All products', href: '/products', icon: <Icon icon={LayoutGrid} color="accent" /> },
   ];
 
   return (
