@@ -75,6 +75,7 @@ html:has(.ih-page) { -webkit-tap-highlight-color: rgb(19 111 168 / 0.18); }
 .il-hero .il-lead { max-width: 34ch; }
 /* Headline: four lines of one width; the drawn lines fill the two short ones */
 .il-hero-title { font-size: clamp(2.5rem, min(6.3vw, 12.5svh), 6.5rem); line-height: 1; white-space: nowrap; }
+.il-hero-title > span:last-child { letter-spacing: -0.008em; } /* keeps r and f apart */
 .il-hero-title > span.il-row { display: flex; align-items: center; gap: 0.16em; }
 .il-hero-title svg { flex: none; width: 1.63em; height: auto; fill: none; stroke: var(--ih-blue); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
 .il-hero-title .is-measure { width: 1.76em; stroke: var(--ih-ink); stroke-width: 4; }
