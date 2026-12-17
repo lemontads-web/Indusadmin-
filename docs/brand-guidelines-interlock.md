@@ -8,7 +8,7 @@ Chosen by the owner, 16 Dec 2026: mostly white, then blue, black in a few places
 | White | `#FFFFFF` | page, header, cards, forms |
 | Ice | `#EEF4F9` | quiet panels |
 | Blue | `#136FA8` | buttons, links, highlighted words, solid panels (5.4:1 with White) |
-| Ink | `#0D0E11` | text, footer, one black panel on Home and About |
+| Ink | `#0D0E11` | text, footer, the factories panel on Home, one panel on About |
 | Steel | `#4C5057` | secondary text (8.1:1 on White) |
 
 ## Logo
@@ -27,7 +27,7 @@ No section numbers, card numbers, counts or statistics. The only numbered marker
 One 45-degree cut, sized by `--cut`. Inner pages open with a title, a product photo and a stepped blue line; every page closes with the blue wedge, except the enquiry pages.
 
 ## Text motion
-Titles rise into place word by word (`Title.jsx`), leads fade up after them (`Reveal.jsx`), one About paragraph brightens as it is scrolled past (`ScrollText.jsx`), and link underlines draw left to right. The Home title shows size, wattage, then drawing, once. Forms, prices and phone numbers never move. Nothing moves for visitors who ask for reduced motion.
+Titles rise into place word by word (`Title.jsx`), leads fade up after them (`Reveal.jsx`), one About paragraph brightens as it is scrolled past (`ScrollText.jsx`), and link underlines draw left to right. The Home title is "Engineered to heat, Built to perform": a blue heater coil and a black measuring line draw themselves beside it, once (`HeroTitle.jsx`). Forms, prices and phone numbers never move. Nothing moves for visitors who ask for reduced motion.
 
 ## Files
 Theme: `src/themes/interlock/interlockTheme.ts` (rebuild with `npx astryx theme build` after edits). Page shapes and layout: `src/site/site.css`.

@@ -5,6 +5,7 @@ import { Button } from '@astryxdesign/core/Button';
 import { Icon } from '@astryxdesign/core/Icon';
 import { TextInput } from '@astryxdesign/core/TextInput';
 import RouterLink from '../site/RouterLink';
+import HeroTitle from '../site/HeroTitle';
 import HomeBanners from '../site/HomeBanners';
 import Drawing from '../site/Drawing';
 import Reveal from '../site/Reveal';
@@ -56,13 +57,7 @@ export default function Home() {
           />
         </figure>
         <div className="il-hero-text">
-          <Title as="h1" className="il-h1">
-            <span>Heaters </span><span>made to </span><span>your </span>
-            {/* size, wattage, then drawing, where it stays. Only "drawing" is real text. */}
-            <span className="il-blue-text il-cycle" data-whole>
-              <span aria-hidden="true" data-word="size" /><span aria-hidden="true" data-word="wattage" /><span>drawing</span>
-            </span>
-          </Title>
+          <HeroTitle />
           <Reveal as="p" index={4} className="il-lead">
             Tubular, cartridge, band, coil and hot runner heaters, built in our own two factories. A price within one working day.
           </Reveal>
@@ -73,9 +68,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Factories: blue panel stepped up into the hero, the photo on white, black locations panel */}
+      {/* Factories: black panel stepped up into the hero, the photo on white, blue locations panel */}
       <section className="il-works" aria-label="Our factories">
-        <div className="il-works-text il-on-blue">
+        <div className="il-works-text il-dark">
           <Title>Made in our own factories</Title>
           <Reveal as="p" index={4} className="il-lead">{`We have made heating elements ourselves, in Chennai and Mutlur, since ${COMPANY.foundedYear}. Our name goes on the steel.`}</Reveal>
           <Button label="About us" variant="secondary" size="lg" href="/about" endContent={<Icon icon={ArrowRight} color="inherit" size="sm" />} />
@@ -83,7 +78,7 @@ export default function Home() {
         <figure className="il-works-photo">
           <img src="/images/home/stamped-bands.webp" alt="Two ceramic band heaters stamped Indus Heaters, with their size, wattage and voltage" width="1500" height="900" loading="lazy" decoding="async" />
         </figure>
-        <ul className="il-places il-dark" aria-label="Our locations">
+        <ul className="il-places il-on-blue" aria-label="Our locations">
           {COMPANY.locations.map((l) => (
             <li key={l.key}>
               <MapPin size={20} aria-hidden="true" />
