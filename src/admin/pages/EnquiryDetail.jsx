@@ -1,14 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, FileText, Pencil, Phone, Mail, MapPin, Paperclip, Download, Eye, Trash2, ExternalLink } from 'lucide-react';
+import { ArrowLeft, Pencil, Phone, Mail, MapPin, Paperclip, Download, Eye, Trash2, ExternalLink } from 'lucide-react';
 import { useAdminAuth, isOwner } from '../authContext';
 import { getEnquiry, updateEnquiry, attachmentLink, deleteEnquiryForever, friendlyError } from '../lib/api';
 import { timeAgo, productSummary, toWhatsAppNumber } from '../lib/format';
-import { money } from '../lib/quoteTotals';
-import { quoteName } from '../lib/quoteText';
 import CustomerForm from '../components/CustomerForm';
 import WhatsAppIcon from '../../components/WhatsAppIcon';
-import { Button, ButtonLink, Card, EnquiryBadge, ENQUIRY_STATUS, Field, MUTED, Notice, PageHeader, QuoteBadge, Spinner, Textarea, Toast } from '../components/ui';
+import { Button, Card, EnquiryBadge, ENQUIRY_STATUS, Field, MUTED, Notice, PageHeader, Spinner, Textarea, Toast } from '../components/ui';
 
 const replyMessage = (e) =>
   `Hello ${e.customer_name}, thank you for your enquiry with Indus Heaters about ${productSummary(e.items) || 'our heaters'}. `;
@@ -112,14 +110,14 @@ export default function EnquiryDetail() {
           )}
           {enquiry.phone && (<>
           <div className="flex flex-wrap gap-2">
+            <a href={`tel:${enquiry.phone.replace(/[^\d+]/g, '')}`}
+              className="inline-flex items-center gap-2 min-h-11 px-5 bg-accent text-white text-[15px] font-heading hover:bg-[#0e5784]">
+              <Phone className="w-4 h-4" aria-hidden="true" /> Call {enquiry.phone}
+            </a>
             <a href={customerWhatsApp(enquiry)} target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 min-h-11 px-5 bg-accent text-white text-[15px] font-heading hover:bg-[#0e5784]"
+              className="inline-flex items-center gap-2 min-h-11 px-5 border border-[#8a8a8a] text-[15px] hover:border-accent hover:text-accent"
               onClick={() => enquiry.status === 'new' && save({ status: 'contacted' })}>
               <WhatsAppIcon className="w-5 h-5" /> Reply on WhatsApp<span className="sr-only"> (opens WhatsApp)</span>
-            </a>
-            <a href={`tel:${enquiry.phone.replace(/[^\d+]/g, '')}`}
-              className="inline-flex items-center gap-2 min-h-11 px-5 border border-[#8a8a8a] text-[15px] hover:border-accent hover:text-accent">
-              <Phone className="w-4 h-4" aria-hidden="true" /> Call {enquiry.phone}
             </a>
             {enquiry.email && (
               <a href={`mailto:${enquiry.email}?subject=${encodeURIComponent('Your enquiry with Indus Heaters')}`}
@@ -129,7 +127,7 @@ export default function EnquiryDetail() {
             )}
           </div>
           <p className={`mt-3 text-[14px] ${MUTED}`}>
-            “Reply on WhatsApp” opens a chat with a ready-made greeting and marks the enquiry as Contacted.
+            After the call, set the stage below and write down what was agreed. “Reply on WhatsApp” opens a chat with a ready-made greeting and marks the enquiry as Contacted.
           </p>
           </>)}
           <dl className="mt-4 grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-x-4 gap-y-2 text-[15px]">
@@ -189,23 +187,6 @@ export default function EnquiryDetail() {
           )}
         </Card>
 
-        {/* Quotes */}
-        <Card title="Quotes" description={enquiry.quotes.length ? undefined : 'The products and sizes above are filled in for you.'}
-          actions={<ButtonLink variant={enquiry.quotes.length ? 'secondary' : 'primary'} to={`/admin/quotes/new?enquiry=${enquiry.id}`}><FileText className="w-4 h-4" aria-hidden="true" /> {enquiry.quotes.length ? 'Another quote' : 'Make a quote'}</ButtonLink>}>
-          {enquiry.quotes.length === 0 ? <p className={`text-[15px] ${MUTED}`}>No quote yet.</p> : (
-            <ul className="-my-2 divide-y divide-black/10">
-              {[...enquiry.quotes].sort((a, b) => b.created_at.localeCompare(a.created_at)).map((quote) => (
-                <li key={quote.id}>
-                  <Link to={`/admin/quotes/${quote.id}`} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3 min-h-11 hover:text-accent">
-                    <span className="text-[16px] font-heading">{quoteName(quote)}</span>
-                    <span className="flex items-center gap-3"><QuoteBadge quote={quote} /> ₹{money(quote.total)}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Card>
-
         {/* Files */}
         {enquiry.attachments.length > 0 && (
           <Card title={`Files from the customer (${enquiry.attachments.length})`} description="Private: only the owner and sales staff can open these.">
@@ -257,7 +238,7 @@ export default function EnquiryDetail() {
               <Button variant="quiet" onClick={() => setConfirming(true)}><Trash2 className="w-4 h-4" aria-hidden="true" /> Delete this enquiry</Button>
             ) : (
               <div className="bg-white border-2 border-accent p-4 space-y-3" role="alertdialog" aria-label="Delete this enquiry forever?">
-                <p className="text-[15px]"><strong>Delete this enquiry forever?</strong> Its details, attached files{enquiry.quotes.length > 0 && ' and quotes'} are removed and can’t be brought back. To keep it but mark it finished, choose “Closed — no order” instead.</p>
+                <p className="text-[15px]"><strong>Delete this enquiry forever?</strong> Its details and attached files are removed and can’t be brought back. To keep it but mark it finished, choose “Closed — no order” instead.</p>
                 <div className="flex flex-wrap gap-2">
                   <Button variant="danger" loading={busy} onClick={remove} autoFocus>Yes, delete forever</Button>
                   <Button variant="secondary" onClick={() => setConfirming(false)}>No, keep it</Button>

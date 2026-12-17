@@ -132,12 +132,6 @@ export function EnquiryBadge({ status }) {
   return <span className={`inline-flex items-center px-2 py-0.5 text-[13px] font-heading whitespace-nowrap ${s.badge}`}>{s.label}</span>;
 }
 
-export function QuoteBadge({ quote }) {
-  const [label, cls] = quote.status !== 'final' ? ['Draft', 'bg-[#ececec] text-primary']
-    : quote.sent_at ? ['Sent', 'bg-primary text-white'] : ['Ready to send', 'bg-white text-accent border border-accent'];
-  return <span className={`inline-flex items-center px-2 py-0.5 text-[13px] font-heading whitespace-nowrap ${cls}`}>{label}</span>;
-}
-
 export function StatusBadge({ status }) {
   const s = STATUS[status] || STATUS.draft;
   return <span className={`inline-flex items-center px-2 py-0.5 text-[13px] font-heading whitespace-nowrap ${s.badge}`}>{s.label}</span>;

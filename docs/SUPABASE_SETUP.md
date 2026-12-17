@@ -63,12 +63,11 @@ Run them **in that order**, once each. If one fails, stop and send me the error 
 
 ---
 
-## 7. Quotes update (December 2026)
+## 7. Enquiry fixes (December 2026)
 
-Adds quotes, accepts DWG/STEP drawings and two-number phone entries, and records WhatsApp requests. **Run this before publishing the website version that has quotes**, or enquiries won't open in the admin panel.
+Accepts DWG/STEP drawings and two-number phone entries, gives every enquiry a reference, and records WhatsApp requests. **Run this before publishing the new website**, or enquiries won't open in the admin panel.
 
-1. **SQL Editor → New query** → paste all of `supabase/migrations/20261216000100_quotes.sql` → **Run**. It is safe to run twice and does not change existing enquiries.
-2. In the admin panel: **Quotes → Quote settings**. Fill in the GSTIN, bank details, GST % and HSN code (check these with your accountant), and your usual delivery and payment terms.
+**SQL Editor → New query** → paste all of `supabase/migrations/20261216000100_enquiry_fixes.sql` → **Run**. It is safe to run twice and does not change existing enquiries.
 
 ---
 
@@ -83,7 +82,7 @@ Adds quotes, accepts DWG/STEP drawings and two-number phone entries, and records
 | Storage | `media` (public product/banner photos, 10 MB max) and `enquiry-attachments` (private customer drawings, 10 MB max) |
 | Settings | WhatsApp number +91 73389 70698 pre-filled |
 
-These rules are tested automatically (101 checks): `npm run test:db`.
+These rules are tested automatically (77 checks): `npm run test:db`.
 
 ## Hosting on Hostinger
 
