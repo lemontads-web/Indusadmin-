@@ -8,7 +8,6 @@ import IndustryDeck from '../site/IndustryDeck';
 import Reveal from '../site/Reveal';
 import Title from '../site/Title';
 import { useCatalogue } from '../data/catalogueContext';
-import { COMPANY } from '../data/company';
 import { whatsappLink } from '../utils/whatsapp';
 import usePageTitle from '../hooks/usePageTitle';
 
@@ -50,7 +49,6 @@ export default function Home() {
       <section className="il-section" aria-label="Product range">
         <div className="il-head">
           <div>
-            <p className="il-label">Product range</p>
             <Title><span className="il-blue-text">Precision </span><span>heating range</span></Title>
           </div>
           <RouterLink href="/products" className="il-more"><span>View all products</span></RouterLink>
@@ -62,8 +60,6 @@ export default function Home() {
                 <span className="il-cat-photo"><img src={c.image} alt="" width="898" height="500" loading="lazy" decoding="async" /></span>
                 <span className="il-cat-text">
                   <h3>{c.label}</h3>
-                  <p>{c.desc}</p>
-                  <span className="il-more"><span>View range</span></span>
                 </span>
               </RouterLink>
             </Reveal>
@@ -75,10 +71,11 @@ export default function Home() {
 
       <section className="il-approach" aria-label="Our approach">
         <div>
-          <p className="il-label">Our approach</p>
           <Title><span className="il-blue-text">Precision. </span><span>Experience. </span><span>Lasting trust.</span></Title>
           <Reveal as="p" index={3} className="il-lead">
-            {`We have made heating elements ourselves, in Chennai and Mutlur, since ${COMPANY.foundedYear}. Our engineers design to your application, not to a catalogue, and our name goes on the steel.`}
+            
+            Our engineers design each heater for the machine it goes into.
+          
           </Reveal>
           <RouterLink href="/about" className="il-more"><span>More about us</span></RouterLink>
         </div>
@@ -95,13 +92,11 @@ export default function Home() {
       </section>
 
       <section className="il-section il-industries" aria-label="Industries we serve">
-        <p className="il-label">Industries</p>
         <div className="il-head"><Title>Industries we <span className="il-inline il-blue-text">serve</span></Title></div>
         <IndustryDeck />
       </section>
 
       <section className="il-section" aria-label="What to send us">
-        <p className="il-label">Asking for a price</p>
         <div className="il-head">
           <Title>Tell us <span className="il-inline il-blue-text">four things</span></Title>
           <a className="il-more" href={whatsappLink('Hi Indus Heaters, I have a drawing or photo of a heater.')} target="_blank" rel="noopener noreferrer"><span>Or WhatsApp a photo</span></a>

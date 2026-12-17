@@ -186,10 +186,7 @@ export default function ProductDetail() {
                     {...whatsApp}
                   />
                 </VStack>
-                <HStack justify="between" vAlign="center" gap={3} wrap="wrap">
                   <div className="il-flush"><SaveButton product={product} /></div>
-                  <Text type="supporting" color="secondary">You can attach drawings when you send the enquiry.</Text>
-                </HStack>
               </VStack>
             </form>
 
@@ -237,7 +234,6 @@ export default function ProductDetail() {
 
       {related.length > 0 && (
         <section className="il-section" aria-label="Related products">
-          <p className="il-label">See also</p>
           <div className="il-head"><Title>Related <span className="il-inline il-blue-text">products</span></Title></div>
           <ul className="il-cards">
             {related.map((p, i) => (

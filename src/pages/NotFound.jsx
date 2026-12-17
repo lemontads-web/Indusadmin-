@@ -10,7 +10,7 @@ export default function NotFound() {
     <PageHeader
       title="We can't find that page"
       accent="that page"
-      lead="It may have moved or been renamed. Try the product catalogue, or go back to the home page."
+      lead="It may have moved or been renamed."
       art="loops"
     >
       <div className="il-actions">

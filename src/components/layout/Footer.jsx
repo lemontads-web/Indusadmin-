@@ -32,9 +32,6 @@ export default function Footer() {
         <Grid columns={{ minWidth: 220, repeat: 'fit' }} gap={8}>
           <VStack gap={3}>
             <img src={logo} alt="Indus Heaters" width="1460" height="202" loading="lazy" className="h-8 w-auto self-start" />
-            <Text color="secondary">
-              Industrial heating elements made to your drawing in Chennai and Mutlur, Tamil Nadu, since {COMPANY.foundedYear}.
-            </Text>
           </VStack>
 
           <Column title="Pages">

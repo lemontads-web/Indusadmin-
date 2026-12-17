@@ -202,12 +202,9 @@ export default function Enquiry() {
   return (
     <>
       <PageHeader
-        eyebrow="A price within one working day"
         title="Request a quote"
         accent="quote"
-        lead={items.length
-          ? 'Check the products in your list, tell us how to reach you, and attach a drawing if you have one.'
-          : 'Tell us what you need and how to reach you. You can also choose products first.'}
+        lead="You get a price within one working day."
       />
 
         <section className="il-formpage is-list" aria-label="Your list and details">
@@ -223,7 +220,7 @@ export default function Enquiry() {
                 </VStack>
               ) : (
                 <Text aria-live="polite">
-                  {removedAll ? 'Your list was cleared. ' : ''}You can pick products and add sizes, or just describe the heater in the form. Both reach our engineers.
+                  {removedAll ? 'Your list was cleared. ' : ''}Optional. You can also just describe the heater in the form.
                 </Text>
               )}
               <HStack gap={3} wrap="wrap" paddingBlockStart={2}>

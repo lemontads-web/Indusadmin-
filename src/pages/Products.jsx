@@ -74,11 +74,10 @@ export default function Products() {
   return (
     <>
       <PageHeader
-        eyebrow="Product catalogue"
         title={active ? active.label : 'Product range'}
         accent={active ? active.label.split(' ').pop() : 'range'}
         photo={active?.image}
-        lead={active?.desc || 'Choose a family or search by name. Every heater can be built to your size, wattage and voltage.'}
+        lead={active?.desc || 'Every heater can be built to your size, wattage and voltage.'}
         aside={active ? undefined : search}
       >
         {active && search}
@@ -128,10 +127,7 @@ export default function Products() {
               groups.map((g) => (
                 <section key={g.slug || 'results'} className="il-family" aria-label={g.label || 'Products'}>
                   {g.label && (
-                    <div className="il-family-head">
-                      <h2 className="il-h3">{g.label}</h2>
-                      <RouterLink href={familyHref(g.slug)} className="il-more" aria-label={`Only ${g.label}`}><span>Show only these</span></RouterLink>
-                    </div>
+                    <h2 className="il-h3">{g.label}</h2>
                   )}
                   <ul className={`il-cards${g.label ? ' is-row' : ''}`}>
                     {g.items.map((p, i) => (

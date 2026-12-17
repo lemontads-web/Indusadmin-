@@ -101,10 +101,9 @@ export default function Contact() {
   return (
     <>
       <PageHeader
-        eyebrow="Get in touch"
         title="Contact us"
         accent="us"
-        lead="Ask about a product, a custom heater or anything else. Our team replies within one working day."
+        lead="Our team replies within one working day."
       />
 
       <section className="il-formpage" aria-label="Message and contacts">
@@ -155,7 +154,6 @@ export default function Contact() {
       </section>
 
       <section className="il-find" id="find-us" aria-label="Find us">
-        <p className="il-label">Locations</p>
         <div className="il-head"><Title>Our <span className="il-inline il-blue-text">facilities</span></Title></div>
         <LocationsMap />
       </section>

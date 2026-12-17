@@ -3,14 +3,14 @@ import { useEffect, useRef, useState } from 'react';
 // From the company's own list of customers' industries. Pictures:
 // public/images/industries/<key>-440|880.webp (illustrations, not customers' sites).
 const INDUSTRIES = [
-  { key: 'plastic', name: 'Plastic', text: 'Band, coil and hot runner heaters for barrels, nozzles and moulds.' },
-  { key: 'packaging', name: 'Packaging', text: 'Cartridge heaters and thermocouples for sealing jaws and dies.' },
-  { key: 'food-processing', name: 'Food processing', text: 'Tubular and finned heaters for ovens, dryers and tanks.' },
-  { key: 'medical', name: 'Medical', text: 'Immersion heaters for water and steam equipment.' },
-  { key: 'automotive', name: 'Automotive', text: 'Infrared and tubular heaters for drying and forming.' },
-  { key: 'foundry', name: 'Foundries', text: 'Cast-in plate heaters and thermocouples for dies and hot metal.' },
-  { key: 'power-plant', name: 'Power plants', text: 'Immersion and tubular heaters for oil, water and air.' },
-  { key: 'kitchen-equipment', name: 'Kitchen equipment', text: 'Hot plate, oven and kettle elements.' },
+  { key: 'plastic', name: 'Plastic' },
+  { key: 'packaging', name: 'Packaging' },
+  { key: 'food-processing', name: 'Food processing' },
+  { key: 'medical', name: 'Medical' },
+  { key: 'automotive', name: 'Automotive' },
+  { key: 'foundry', name: 'Foundries' },
+  { key: 'power-plant', name: 'Power plants' },
+  { key: 'kitchen-equipment', name: 'Kitchen equipment' },
 ];
 // Industries without a card; the list under the deck names all of them
 const MORE = ['Rubber', 'Corrugated boxes', 'PET blow moulding', 'Moulds and dies', 'Powder coating', 'Water, oil and chemicals', 'Air conditioning', 'Cold rooms'];
@@ -76,7 +76,6 @@ export default function IndustryDeck() {
                   draggable="false"
                 />
                 <h3>{c.name}</h3>
-                <p>{c.text}</p>
               </div>
             </li>
           );

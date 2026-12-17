@@ -12,10 +12,10 @@ Gilroy in three steps: Light 300 for the quiet words of a large title, Bold 700 
 Content 1344 px wide. A 3 px blue line on top of the page and over the footer. Sections are separated by fine lines. Families and facts are grids of joined cells; products are photo first: a large close-up, then name, one sentence and two actions, with white space between products and no frames or lines.
 
 ## Product close-ups
-`public/images/closeup/` holds one tight 5:4 photo per product, cut from its best photo. `src/data/closeups.json` names the photo each one comes from; if that photo is removed in the admin panel, the product's first photo is shown instead. Small label with a short blue line over each title.
+`public/images/closeup/` holds one tight 5:4 photo per product, cut from its best photo. `src/data/closeups.json` names the photo each one comes from; if that photo is removed in the admin panel, the product's first photo is shown instead.
 
 ## Words only
-No icons, arrows or drawings. No counts or statistics; the blue band carries three facts in words.
+No icons, arrows or drawings. Say a thing once, in the place it belongs: no labels that repeat a title, no hints that state the obvious, no sales phrases. No counts or statistics; the blue band carries three facts in words.
 
 ## Industry pictures
 The eight pictures in `public/images/industries/` are AI-made illustrations of each industry (Z-Image Turbo, run on the owner's PC, December 2026). They are not customers' sites and must not be described as such. Replace them with real photos when available; keep the names and a square shape.
