@@ -8,6 +8,7 @@
   background-color: #fff; color: var(--color-text-primary);
   --gx: clamp(20px, 6vw, 88px);                                   /* side margin */
   --gutter: max(var(--gx), calc((100vw - 1440px) / 2));           /* margin on very wide screens */
+  --sec: clamp(64px, 7vw, 104px);                                 /* space above and below every section */
   --cut: clamp(22px, 3.6vw, 52px);                                /* size of the 45-degree steps */
 }
 body:has(.ih-page) { background-color: #fff; }
@@ -32,11 +33,13 @@ html:has(.ih-page) { -webkit-tap-highlight-color: rgb(19 111 168 / 0.18); }
 :is(.il-dark, .il-on-blue) :focus-visible { outline-color: #fff; }
 
 /* ── Type ── */
+/* Titles and headings are all in capitals (typed normally, so they read and copy as normal text) */
+.ih-page :is(h1, h2, h3, h4, .il-h1, .il-h2, .il-h3, .il-caps, .il-places strong, .il-sheet strong, .il-year) { text-transform: uppercase; }
 .il-h1, .il-h2, .il-title, .il-h3 { margin: 0; font-family: 'Gilroy', Arial, sans-serif; font-weight: 700; color: inherit; text-wrap: balance; }
-.il-h1 { font-size: clamp(2.5rem, min(7.2vw, 13.5svh), 7.25rem); line-height: 0.94; letter-spacing: -0.03em; }
-.il-h2 { font-size: clamp(1.9rem, 3.8vw, 3.5rem); line-height: 1.04; letter-spacing: -0.022em; }
-.il-title { font-size: clamp(2.4rem, 5.4vw, 5rem); line-height: 1; letter-spacing: -0.028em; max-width: 14ch; }
-.il-h3 { font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.12; letter-spacing: -0.015em; }
+.il-h1 { font-size: clamp(2.5rem, min(7.2vw, 13.5svh), 7.25rem); line-height: 1; letter-spacing: -0.02em; }
+.il-h2 { font-size: clamp(1.75rem, 3.3vw, 3rem); line-height: 1.08; letter-spacing: -0.012em; }
+.il-title { font-size: clamp(2.2rem, 4.5vw, 4.25rem); line-height: 1.02; letter-spacing: -0.016em; max-width: 15ch; }
+.il-h3 { font-size: clamp(1.3rem, 1.9vw, 1.75rem); line-height: 1.15; letter-spacing: -0.005em; }
 :is(.il-h1, .il-h2) > span:not(.il-w) { display: block; }
 /* Title words: see "Text" under Motion */
 .il-w, .il-w > span { display: inline-block; }
@@ -47,19 +50,49 @@ html:has(.ih-page) { -webkit-tap-highlight-color: rgb(19 111 168 / 0.18); }
 .il-lead { margin: 0; font-size: clamp(1.0625rem, 1.3vw, 1.1875rem); line-height: 1.5; color: var(--color-text-secondary); text-wrap: pretty; max-width: 40ch; }
 .il-eyebrow { margin: 0; font-size: 1rem; font-weight: 500; line-height: 1.35; color: var(--ih-blue); }
 
-/* ── Round arrow; index.css squares every corner with !important, these opt back in ── */
-.ih-page :is(.il-round.il-round, .il-marker.il-marker, .il-wa.il-wa a) { border-radius: 50% !important; }
-.il-round { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; flex: none;
-  border: 1px solid currentColor; transition: background-color 200ms ease, color 200ms ease, transform 300ms var(--ease-move, ease-out); }
-.il-wa a { background: var(--ih-ink) !important; color: #fff !important; box-shadow: 0 0 0 2px #fff; }
+/* ── WhatsApp button ── */
+.il-wa { position: fixed; z-index: 40; right: 16px; bottom: 16px; display: flex; align-items: center; min-height: 48px; padding: 0 20px; background: var(--ih-ink); color: #fff; font-weight: 500; text-decoration: none; box-shadow: 0 0 0 2px #fff; }
+@media (max-width: 1023px) { .il-wa.is-busy { display: none; } }
+.il-wa:hover { background: var(--ih-blue); }
+/* A button without a box lines its word up with the text above it */
+.ih-page .il-flush { margin-inline-start: -12px; }
+.ih-page .il-remove { flex: none; }
+/* Words only: no picture in the file drop area */
+.il-panel form svg { display: none; }
 .il-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 
-/* ── Header: white, with the original logo top left ── */
-.ih-page > header .astryx-top-nav { padding-inline: var(--gutter); }
-.il-menu-photo { width: 100%; height: 100%; object-fit: contain; background: #fff; }
-/* Padding gives the logo a full-height tap area; it narrows on small phones so the bar stays on one line */
-.il-logo { box-sizing: content-box !important; display: block; max-width: none; padding-block: 12px; height: auto; width: calc(96px + (100vw - 320px) * 0.85); }
-@media (min-width: 480px) { .il-logo { height: 34px; width: auto; margin-right: 16px; } }
+/* ── Top bar: words only. Both ends sit on the page margins ── */
+.il-top { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--ih-line); }
+.il-bar { display: flex; align-items: stretch; height: 76px; padding-inline: var(--gutter); }
+.il-bar > a { display: flex; align-items: center; }
+.il-logo { display: block; max-width: none; height: 32px; width: auto; }
+.il-nav, .il-bar-end { display: flex; align-items: stretch; }
+.il-nav { margin-left: clamp(28px, 4vw, 64px); gap: clamp(20px, 2.4vw, 36px); }
+.il-bar-end { margin-left: auto; gap: clamp(18px, 2vw, 30px); }
+.il-top :where(.il-nav a, .il-bar-end a, .il-menu-button) { display: flex; align-items: center; color: var(--ih-ink); font-size: 0.9375rem; font-weight: 500; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+/* A blue line under the word: full on the current page, drawn on hover */
+.il-top :is(.il-nav a, .il-bar-phone, .il-bar-saved) > span { display: flex; align-items: center; height: 100%; background: linear-gradient(var(--ih-blue), var(--ih-blue)) 0 100% / 0 4px no-repeat; transition: background-size 350ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms ease; }
+.il-top :is(.il-nav a, .il-bar-phone, .il-bar-saved):is(:hover, :focus-visible, [aria-current]) > span { color: var(--ih-blue); background-size: 100% 4px; }
+.il-top .il-nav a[aria-current] { font-weight: 700; }
+/* Quote block: as tall as the bar, with the site's 45-degree cut */
+.il-top .il-quote { padding: 0 26px 0 44px; background: var(--ih-blue); color: #fff; font-weight: 700; clip-path: polygon(0 0, 100% 0, 100% 100%, 26px 100%, 0 calc(100% - 26px)); transition: background-color 200ms ease; }
+.il-top .il-quote:is(:hover, :focus-visible) { background: var(--ih-ink); }
+.il-top .il-quote:focus-visible { outline: 3px solid #fff; outline-offset: -8px; }
+.il-quote > span { white-space: pre; }
+.il-top .il-menu-button { display: none; padding: 0; border: 0; background: none; cursor: pointer; }
+@media (max-width: 1199px) { .il-bar-phone { display: none !important; } }
+@media (max-width: 1023px) {
+  .il-bar { height: 64px; }
+  .il-nav, .il-bar-saved { display: none !important; }
+  .il-top .il-menu-button { display: flex; }
+}
+@media (max-width: 479px) {
+  .il-logo { height: auto; width: clamp(128px, 38vw, 176px); }
+  .il-quote-long { display: none; }
+  .il-top .il-quote { padding: 0 14px 0 26px; clip-path: polygon(0 0, 100% 0, 100% 100%, 16px 100%, 0 calc(100% - 16px)); }
+  .il-bar-end { gap: 16px; }
+}
+@media (max-width: 359px) { .il-logo { width: 112px; } .il-bar-end { gap: 12px; } }
 
 /* ── Product photos on white ── */
 .ih-photo { overflow: hidden; background: #fff; }
@@ -68,17 +101,21 @@ html:has(.ih-page) { -webkit-tap-highlight-color: rgb(19 111 168 / 0.18); }
 
 /* ── Home: hero ── */
 .il-hero { position: relative; isolation: isolate; overflow: hidden; background: #fff; display: grid; align-content: center;
-  min-height: clamp(620px, calc(100svh - 69px + var(--cut)), 960px); padding: clamp(32px, 4vw, 56px) var(--gutter) calc(var(--cut) * 3 + 32px); }
+  min-height: clamp(620px, calc(100svh - 77px + var(--cut)), 960px); padding: clamp(32px, 4vw, 56px) var(--gutter) calc(var(--cut) * 3 + 32px); }
 .il-hero-photo { position: absolute; z-index: -1; right: -7vw; top: 0; width: 74vw; margin: 0; }
 .il-hero-photo img { display: block; width: 100%; height: auto; }
 .il-hero-text { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(22px, 3.4svh, 34px); }
 .il-hero .il-lead { max-width: 34ch; }
-/* Headline: four lines of one width; the drawn lines fill the two short ones */
-.il-hero-title { font-size: clamp(2.5rem, min(6.3vw, 12.5svh), 6.5rem); line-height: 1; white-space: nowrap; }
-.il-hero-title > span:last-child { letter-spacing: -0.008em; } /* keeps r and f apart */
-.il-hero-title > span.il-row { display: flex; align-items: center; gap: 0.16em; }
-.il-hero-title svg { flex: none; width: 1.63em; height: auto; fill: none; stroke: var(--ih-blue); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
-.il-hero-title .is-measure { width: 1.76em; stroke: var(--ih-ink); stroke-width: 4; }
+.il-hero-title { font-size: clamp(2.5rem, min(5.9vw, 12.5svh), 6.25rem); line-height: 0.98; white-space: nowrap; }
+
+/* The photo, cut along the white gaps between the four heaters (see HeroPhoto.jsx) */
+.il-hero-photo { isolation: isolate; }
+.il-ring { display: block; mix-blend-mode: multiply; }
+.il-ring:not(.is-1) { position: absolute; inset: 0; }
+.il-ring.is-1 img { clip-path: polygon(0 0, 52% 0, 52% 4.8%, 49.5% 9.7%, 49.5% 41.2%, 30% 41.2%, 20.9% 32.3%, 0 30.7%); transform-origin: 34% 21%; }
+.il-ring.is-2 img { clip-path: polygon(52% 0, 100% 0, 100% 46.8%, 81.8% 42.8%, 76.4% 37.5%, 70.9% 34.6%, 49.5% 34.6%, 49.5% 9.7%, 52% 4.8%); transform-origin: 64% 14%; }
+.il-ring.is-3 img { clip-path: polygon(0 30.7%, 20.9% 32.3%, 30% 41.2%, 52.5% 41.2%, 52.5% 67.8%, 49.5% 84%, 47.3% 90.5%, 45.5% 100%, 0 100%); transform-origin: 37.5% 64%; }
+.il-ring.is-4 img { clip-path: polygon(49.5% 34.6%, 70.9% 34.6%, 76.4% 37.5%, 81.8% 42.8%, 100% 46.8%, 100% 100%, 45.5% 100%, 47.3% 90.5%, 49.5% 84%, 52.5% 67.8%, 52.5% 41.2%, 49.5% 41.2%); transform-origin: 67.5% 55%; }
 
 /* ── Home: factories ──
    The black panel steps up into the hero on the left, then the hero points down
@@ -101,16 +138,15 @@ html:has(.ih-page) { -webkit-tap-highlight-color: rgb(19 111 168 / 0.18); }
 .il-works-photo img { width: 100%; height: 100%; object-fit: contain; padding: 24px 12px 24px calc(var(--cut) + 12px); }
 .il-places { list-style: none; margin: calc(var(--cut) * 2) 0 0; padding: 40px var(--gx) 40px 36px; display: grid; align-content: center;
   clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut)); }
-.il-places li { display: grid; grid-template-columns: 20px 1fr; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--ih-line); }
+.il-places li { padding: 18px 0; border-bottom: 1px solid var(--ih-line); }
 .il-places li:last-child { border: 0; }
-.il-places svg { margin-top: 3px; }
 .il-places a { color: inherit; text-decoration: none; display: grid; gap: 3px; line-height: 1.35; }
 .il-places a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
 .il-places strong { justify-self: start; font-weight: 700; font-size: 1.125rem; }
 .il-places span { color: var(--color-text-secondary); }
 
 /* ── Home: the range ── */
-.il-range { padding: clamp(72px, 8vw, 112px) var(--gutter); display: grid; gap: 40px; justify-items: start; background: #fff; }
+.il-range { padding: var(--sec) var(--gutter); display: grid; gap: 40px; justify-items: start; background: #fff; }
 .il-range-head { width: 100%; display: flex; flex-direction: row; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; }
 .il-search { width: 100%; max-width: 380px; }
 .il-tiles { width: 100%; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 272px; gap: 14px; }
@@ -122,35 +158,29 @@ html:has(.ih-page) { -webkit-tap-highlight-color: rgb(19 111 168 / 0.18); }
 .il-tile:is(:hover, :focus-visible) { background: var(--ih-blue); }
 .il-tile:is(:hover, :focus-visible)::before { inset: 3px; }
 .il-tile:is(:hover, :focus-visible) h3 { color: var(--ih-blue); }
-.il-tile h3 { margin: 0; font-family: 'Gilroy', Arial, sans-serif; font-weight: 700; font-size: 1.3125rem; line-height: 1.15; letter-spacing: -0.01em; }
+.il-tile h3 { margin: 0; font-family: 'Gilroy', Arial, sans-serif; font-weight: 700; font-size: 1.1875rem; line-height: 1.2; letter-spacing: 0; }
 .il-tile p { margin: 0; color: var(--color-text-secondary); line-height: 1.45; max-width: 32ch; }
-.il-tile img { position: absolute; z-index: -1; right: 4%; bottom: 14%; width: 92%; height: 58%; object-fit: contain; transition: transform 600ms var(--ease-move, ease-out); }
-.il-tile-arrow { position: absolute; left: 22px; bottom: 18px; color: var(--ih-blue); transition: transform 300ms var(--ease-move, ease-out); }
-.il-tile:hover .il-tile-arrow { transform: translateX(6px); }
-.il-tiles li:first-child h3 { font-size: clamp(1.75rem, 2.8vw, 2.5rem); letter-spacing: -0.02em; }
+.il-tile img { position: absolute; z-index: -1; right: 4%; bottom: 8%; width: 92%; height: 62%; object-fit: contain; transition: transform 600ms var(--ease-move, ease-out); }
+.il-tiles li:first-child h3 { font-size: clamp(1.5rem, 2.4vw, 2.125rem); letter-spacing: -0.01em; }
 .il-tiles li:first-child img { right: 3%; bottom: 8%; width: 94%; height: 66%; }
 
 /* ── Home: what to send ── */
 .il-spec { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); background: var(--ih-ice); }
-.il-spec-text { padding: clamp(64px, 7vw, 104px) 32px clamp(64px, 7vw, 104px) var(--gutter); display: flex; flex-direction: column; gap: 26px; align-items: flex-start; }
+.il-spec-text { padding: var(--sec) 32px var(--sec) var(--gutter); display: flex; flex-direction: column; gap: 26px; align-items: flex-start; }
 .il-sheet { width: 100%; margin: 0; padding: 0; list-style: none; border-block: 1px solid #C3D0DB; }
-.il-sheet li { display: grid; grid-template-columns: 30px 1fr; gap: 0 16px; padding: 15px 0; }
+.il-sheet li { display: grid; gap: 4px; padding: 15px 0; }
 .il-sheet li + li { border-top: 1px solid #C3D0DB; }
-.il-marker { grid-row: span 2; display: grid; place-items: center; width: 30px; height: 30px; background: var(--ih-blue); color: #fff; font-weight: 700; line-height: 1; }
-.il-sheet strong { font-weight: 700; font-size: 1.125rem; line-height: 30px; }
+.il-sheet strong { font-weight: 700; font-size: 1.0625rem; line-height: 1.4; }
 .il-sheet p { margin: 0; line-height: 1.45; color: var(--color-text-secondary); }
-.il-spec-drawing { display: flex; align-items: center; padding: 56px var(--gx) 56px calc(var(--cut) + 24px);
-  background: linear-gradient(rgb(19 111 168 / 0.1) 1px, transparent 1px) 0 0 / 100% 48px, linear-gradient(90deg, rgb(19 111 168 / 0.1) 1px, transparent 1px) 0 0 / 48px 100%, #fff;
+.il-spec-photo { margin: 0; display: grid; place-items: center; padding: 48px var(--gutter) 48px calc(var(--cut) + 24px); background: #fff;
   clip-path: polygon(0 0, 100% 0, 100% 100%, var(--cut) 100%, var(--cut) calc(54% + var(--cut)), 0 54%); }
-.il-spec-drawing > * { width: 100%; }
-/* multiply only lets the grid lines run up to the part; white stays white and the part keeps its colours */
-.ih-blueprint img { mix-blend-mode: multiply; }
+.il-spec-photo img { width: 100%; height: auto; }
 
 /* ── Steps ── */
-.il-steps-wrap { padding: clamp(64px, 7vw, 104px) var(--gutter); display: grid; gap: 48px; }
+.il-steps-wrap { padding: var(--sec) var(--gutter); display: grid; gap: 48px; }
 .il-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 36px 24px; }
 .il-steps li { border-top: 2px solid currentColor; padding: 20px 20px 0 0; display: grid; gap: 10px; align-content: start; }
-.il-steps h3 { margin: 0; font-family: 'Gilroy', Arial, sans-serif; font-weight: 700; font-size: 1.375rem; letter-spacing: -0.01em; line-height: 1.2; }
+.il-steps h3 { margin: 0; font-family: 'Gilroy', Arial, sans-serif; font-weight: 700; font-size: 1.1875rem; letter-spacing: 0; line-height: 1.25; }
 .il-steps p { margin: 0; color: var(--color-text-secondary); line-height: 1.5; text-wrap: pretty; }
 .il-year { font-weight: 700; font-size: 1.125rem; color: var(--ih-blue); }
 .il-steps-wrap:not(.il-on-blue) .il-steps li { border-color: var(--ih-blue); }
@@ -158,16 +188,15 @@ html:has(.ih-page) { -webkit-tap-highlight-color: rgb(19 111 168 / 0.18); }
 
 /* ── Closing section on every page ── */
 .il-close { display: grid; grid-template-columns: minmax(0, 48fr) minmax(0, 52fr); background: #fff; border-top: 1px solid var(--ih-line); }
-.il-close-help { padding: 88px 24px 88px var(--gutter); display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+.il-close-help { padding: var(--sec) 24px var(--sec) var(--gutter); display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
 .il-close-help .il-h2 { max-width: 12ch; }
 .il-close-help .il-lead { max-width: 34ch; }
 .il-wedge { background: var(--ih-blue); color: #fff; text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; gap: 56px;
-  padding: 88px var(--gx) 64px calc(26% + 24px); clip-path: polygon(0 0, 100% 0, 100% 100%, 26% 100%); transition: background-color 250ms ease; }
-.il-wedge .il-h2 { max-width: 10ch; }
+  padding: var(--sec) var(--gutter) var(--sec) calc(26% + 24px); clip-path: polygon(0 0, 100% 0, 100% 100%, 26% 100%); transition: background-color 250ms ease; }
+.il-wedge .il-h2 { max-width: 13ch; }
 .il-wedge:hover { background: var(--ih-blue-dark); }
 .il-wedge:focus-visible { outline: 3px solid #fff; outline-offset: -12px; }
 .il-wedge-foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; font-size: 1.125rem; line-height: 1.45; }
-.il-wedge:hover .il-round { background: #fff; color: var(--ih-blue); transform: translateX(6px); }
 
 /* ── Inner page header: title, real photo, stepped blue line ── */
 .il-phead { position: relative; isolation: isolate; overflow: hidden; background: #fff; min-height: clamp(380px, 54svh, 540px); display: grid; grid-template-columns: minmax(0, 1fr); align-content: center;
@@ -226,7 +255,7 @@ html:has(.ih-page) { -webkit-tap-highlight-color: rgb(19 111 168 / 0.18); }
 .il-list li::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 9px; height: 9px; background: var(--ih-blue); transform: rotate(45deg); }
 .il-copy { display: grid; gap: 16px; }
 .il-copy > p { margin: 0; line-height: 1.6; max-width: 64ch; text-wrap: pretty; }
-.il-related { padding: clamp(64px, 7vw, 104px) var(--gutter); display: grid; gap: 36px; background: var(--ih-ice); }
+.il-related { padding: var(--sec) var(--gutter); display: grid; gap: 36px; background: var(--ih-ice); }
 
 /* ── About ── */
 .il-split { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; }
@@ -235,7 +264,7 @@ html:has(.ih-page) { -webkit-tap-highlight-color: rgb(19 111 168 / 0.18); }
 .il-split p { margin: 0; line-height: 1.6; max-width: 52ch; }
 
 /* ── Forms (Contact, Enquiry) ── */
-.il-formpage { padding: clamp(40px, 5vw, 72px) var(--gutter) clamp(64px, 7vw, 104px); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(24px, 3vw, 40px); align-items: start; }
+.il-formpage { padding: clamp(40px, 5vw, 72px) var(--gutter) var(--sec); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(24px, 3vw, 40px); align-items: start; }
 .il-formpage.is-list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .il-formpage > * { min-width: 0; }
 .il-callpanel { padding: clamp(24px, 3vw, 40px); clip-path: polygon(0 0, calc(100% - 36px) 0, 100% 36px, 100% 100%, 0 100%); display: grid; gap: 22px; }
@@ -243,11 +272,11 @@ html:has(.ih-page) { -webkit-tap-highlight-color: rgb(19 111 168 / 0.18); }
 .il-big-link { color: inherit; font-size: clamp(1.5rem, 2.3vw, 2rem); font-weight: 700; letter-spacing: -0.015em; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
 .il-big-link.is-small { font-size: 1.25rem; }
 .il-big-link:hover { text-decoration: underline; text-underline-offset: 4px; }
-.il-find { padding: clamp(64px, 7vw, 104px) var(--gutter); display: grid; gap: 36px; background: var(--ih-ice); }
+.il-find { padding: var(--sec) var(--gutter); display: grid; gap: 36px; background: var(--ih-ice); }
 
 /* ── Tablet ── */
 @media (max-width: 1099px) {
-  .il-hero { min-height: min(84vw, calc(100svh - 69px + var(--cut))); }
+  .il-hero { min-height: min(84vw, calc(100svh - 77px + var(--cut))); }
   .il-hero-photo { width: 84vw; right: -16vw; top: 2vw; }
   .il-works { grid-template-columns: 1fr 1fr; }
   .il-places { grid-column: 1 / -1; margin: 0; padding: 20px var(--gutter); clip-path: none; grid-template-columns: 1fr 1fr; gap: 0 32px; }
@@ -255,17 +284,20 @@ html:has(.ih-page) { -webkit-tap-highlight-color: rgb(19 111 168 / 0.18); }
   .il-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 250px; }
   .il-spec { grid-template-columns: 1fr; }
   .il-spec-text { padding-inline: var(--gutter); padding-bottom: 48px; }
-  .il-spec-drawing { clip-path: polygon(0 var(--cut), 60% var(--cut), calc(60% + var(--cut)) 0, 100% 0, 100% 100%, 0 100%); padding: calc(var(--cut) + 40px) var(--gutter) 56px; }
+  .il-spec-photo { clip-path: polygon(0 var(--cut), 60% var(--cut), calc(60% + var(--cut)) 0, 100% 0, 100% 100%, 0 100%); padding: calc(var(--cut) + 40px) var(--gutter) 56px; }
   .il-formpage, .il-formpage.is-list { grid-template-columns: 1fr; }
 }
 
 /* ── Phone ── */
 @media (max-width: 767px) {
-  .il-hero-title { font-size: clamp(2.5rem, 15vw, 6.5rem); }
-  .il-h2 { font-size: clamp(2rem, 9.4vw, 3.5rem); }
-  .il-title { font-size: clamp(2.1rem, 10.4vw, 4.25rem); }
-  .il-hero { min-height: 0; align-content: start; padding-bottom: calc(var(--cut) * 3 + 74vw); }
-  .il-hero-photo { width: 140vw; right: -30vw; top: auto; bottom: calc(var(--cut) * 1.6); }
+  .il-hero-title { font-size: clamp(2.4rem, 13.4vw, 6.25rem); }
+  .il-h2 { font-size: clamp(1.6rem, 7.8vw, 3rem); }
+  .il-title { font-size: clamp(1.75rem, 8.8vw, 3.75rem); }
+  /* Only the two heaters that are whole in the photo */
+  .il-hero { min-height: 0; align-content: start; padding-bottom: calc(var(--cut) * 3 + 50vw); }
+  .il-hero-photo { width: 132vw; right: auto; left: -15vw; top: auto; bottom: calc(var(--cut) * 2 - 1vw); }
+  .il-ring.is-2 { display: none; }
+  .il-ring.is-1 { visibility: hidden; }
   .il-works { grid-template-columns: 1fr; }
   .il-works-text { margin: 0; padding: calc(var(--cut) * 2 + 40px) var(--gutter) 48px; clip-path: none; }
   .il-works-photo { margin: 0; border: 0; }
@@ -276,8 +308,7 @@ html:has(.ih-page) { -webkit-tap-highlight-color: rgb(19 111 168 / 0.18); }
   .il-tiles li:first-child { grid-row: span 1; grid-row: auto / span 2; }
   .il-tile { --c: 18px; padding: 14px 14px; }
   .il-tile h3 { font-size: 1.125rem; }
-  .il-tile img { right: 5%; width: 90%; height: 52%; bottom: 17%; }
-  .il-tile-arrow { left: 14px; bottom: 10px; }
+  .il-tile img { right: 5%; width: 90%; height: 56%; bottom: 8%; }
   .il-search { max-width: none; }
   .il-steps { grid-template-columns: 1fr; gap: 26px; }
   .il-steps-wrap { gap: 32px; }
@@ -305,9 +336,20 @@ html:has(.ih-page) { -webkit-tap-highlight-color: rgb(19 111 168 / 0.18); }
     transition: opacity 600ms ease-out, transform 800ms var(--ease-entrance, ease-out); transition-delay: calc(var(--i, 0) * 80ms); }
   html.ih-motion .ih-reveal.is-in { opacity: 1; transform: none; }
 
-  /* Hero: the product slides in while the blue panel rises to meet it */
-  html.ih-motion .il-hero-photo { animation: il-slide 1100ms cubic-bezier(0.16, 1, 0.3, 1) both; }
-  @keyframes il-slide { from { transform: translateX(8%); } to { transform: none; } }
+  /* Hero: the four heaters arrive from different sides while the panel rises to meet them */
+  html.ih-motion .il-ring img { animation: il-ring-in 1300ms calc(var(--n) * 130ms + 100ms) cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .il-ring.is-1 { --n: 0; --fx: -10%; --fy: -60%; --fr: -14deg; --dx: -4%; --dy: -12%; --dr: -5deg; --k: 14px; }
+  .il-ring.is-2 { --n: 1; --fx: 45%; --fy: -35%; --fr: 12deg; --dx: 9%; --dy: -9%; --dr: 6deg; --k: -20px; }
+  .il-ring.is-3 { --n: 2; --fx: -30%; --fy: 45%; --fr: -50deg; --dx: -6%; --dy: 7%; --dr: -14deg; --k: 26px; }
+  .il-ring.is-4 { --n: 3; --fx: 45%; --fy: 45%; --fr: 60deg; --dx: 8%; --dy: 5%; --dr: 16deg; --k: -12px; }
+  @keyframes il-ring-in { from { opacity: 0; transform: translate(var(--fx), var(--fy)) rotate(var(--fr)); } 40% { opacity: 1; } to { transform: none; } }
+  /* Each heater follows the mouse a little, by its own amount */
+  html.ih-motion .il-ring { translate: calc(var(--mx, 0) * var(--k)) calc(var(--my, 0) * var(--k)); transition: translate 900ms cubic-bezier(0.16, 1, 0.3, 1); }
+  /* Scrolling down spreads them apart */
+  @supports (animation-timeline: scroll()) {
+    html.ih-motion .il-ring { animation: il-ring-drift linear both; animation-timeline: scroll(root); animation-range: 0 90vh; transform-origin: 50% 50%; }
+    @keyframes il-ring-drift { to { transform: translate(var(--dx), var(--dy)) rotate(var(--dr)); } }
+  }
   html.ih-motion .il-works { animation: il-rise 1000ms 100ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
   @keyframes il-rise { from { transform: translateY(64px); } to { transform: none; } }
 
@@ -318,13 +360,6 @@ html:has(.ih-page) { -webkit-tap-highlight-color: rgb(19 111 168 / 0.18); }
   html.ih-motion .il-w { clip-path: inset(-0.12em -0.12em -0.2em); }
   html.ih-motion .il-w > span { transform: translateY(125%); transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--w) * 65ms); }
   html.ih-motion .il-words.is-in .il-w > span { transform: none; }
-
-  /* Home title: the coil and the measuring line draw themselves once the words are up */
-  html.ih-motion .il-hero-title .il-stroke { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1500ms 550ms cubic-bezier(0.5, 0, 0.2, 1); }
-  html.ih-motion .il-hero-title .is-measure .il-stroke { transition-duration: 700ms; transition-delay: 1300ms; }
-  html.ih-motion .il-hero-title .il-ends { opacity: 0; transition: opacity 250ms 1900ms ease-out; }
-  html.ih-motion .il-hero-title.is-in .il-stroke { stroke-dashoffset: 0; }
-  html.ih-motion .il-hero-title.is-in .il-ends { opacity: 1; }
 
   /* Paragraph that brightens word by word as it is scrolled past (readable from the start) */
   @supports (animation-timeline: view()) {
@@ -338,12 +373,6 @@ html:has(.ih-page) { -webkit-tap-highlight-color: rgb(19 111 168 / 0.18); }
   .ih-page :is(.il-big-link, .il-pcard h2 a, .il-pcard h3 a, .il-places strong, footer nav a) {
     background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size 350ms cubic-bezier(0.16, 1, 0.3, 1); }
   .ih-page :is(.il-big-link, .il-pcard h2 a, .il-pcard h3 a, footer nav a):hover, .il-places a:hover strong { background-size: 100% 2px; text-decoration: none !important; }
-
-  /* Drawing: lines draw in order, then markers 1 to 4 appear */
-  html.ih-motion .ih-draw .ih-line { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1100ms var(--ease-move, ease-in-out); transition-delay: calc(var(--i, 0) * 220ms + 150ms); }
-  html.ih-motion .ih-draw.is-in .ih-line { stroke-dashoffset: 0; }
-  html.ih-motion .ih-draw :is(.ih-fade, .ih-marker) { opacity: 0; transition: opacity 410ms ease-out; transition-delay: calc(var(--i, 0) * 220ms + 700ms); }
-  html.ih-motion .ih-draw.is-in :is(.ih-fade, .ih-marker) { opacity: 1; }
 
   /* Product photo swap, enquiry bump, page change */
   html.ih-motion .ih-swap { animation: ih-fade 410ms ease-out both; }

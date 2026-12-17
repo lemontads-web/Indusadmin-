@@ -1,4 +1,4 @@
-import { HStack, VStack } from '@astryxdesign/core/Layout';
+import { VStack } from '@astryxdesign/core/Layout';
 import { Heading, Text } from '@astryxdesign/core/Text';
 import { Link } from '@astryxdesign/core/Link';
 import { Divider } from '@astryxdesign/core/Divider';
@@ -15,7 +15,7 @@ const sections = [
     body: [
       'When you send an enquiry or a message, we collect what you type in the form: your name, company, phone number, email address, delivery address, the products and sizes you ask about, your message, and any files you attach.',
       'When you press a WhatsApp button for a product or your list, we record which products, quantities and sizes you asked about, with a short reference, so we can match your chat.',
-      'The website also remembers your enquiry list and the products you save with the heart button, in your own browser only, until you send or clear them.',
+      'The website also remembers your enquiry list and the products you save, in your own browser only, until you send or clear them.',
     ],
   },
   {
@@ -57,7 +57,6 @@ export default function Privacy() {
     <>
     <PageHeader title="Privacy policy" accent="policy" art="mica-bands" lead="What we collect when you contact us, why, and how to have it removed." />
     <Band padding={10} label="Privacy policy text">
-      <HStack justify="center">
         <VStack gap={8} maxWidth={720} width="100%">
           {sections.map((s) => (
             <VStack key={s.title} gap={3} as="section">
@@ -70,7 +69,6 @@ export default function Privacy() {
             {COMPANY.legalName}. Questions? <Link href="/contact">Contact us</Link>.
           </Text>
         </VStack>
-      </HStack>
     </Band>
     </>
   );

@@ -69,7 +69,6 @@ export default function Products() {
             isLabelHidden
             size="lg"
             placeholder="Search heaters, e.g. immersion, thermocouple…"
-            startIcon="search"
             hasClear
             value={query}
             onChange={(v) => update({ q: v }, { replace: true })}

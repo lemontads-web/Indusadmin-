@@ -1,5 +1,4 @@
 import { useLocation } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 import { Button } from '@astryxdesign/core/Button';
 import RouterLink from './RouterLink';
 import Reveal from './Reveal';
@@ -22,7 +21,6 @@ export default function QuoteBand() {
         <Title as="span">Send us your drawing</Title>
         <span className="il-wedge-foot">
           <span>Request a quote. You get a price within one working day.</span>
-          <span className="il-round" aria-hidden="true"><ArrowRight size={24} /></span>
         </span>
       </RouterLink>
     </section>

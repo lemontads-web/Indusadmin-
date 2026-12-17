@@ -1,10 +1,8 @@
-import { Heart } from 'lucide-react';
 import { Grid } from '@astryxdesign/core/Grid';
 import { HStack, VStack } from '@astryxdesign/core/Layout';
 import { Heading, Text } from '@astryxdesign/core/Text';
 import { Button } from '@astryxdesign/core/Button';
 import { Card } from '@astryxdesign/core/Card';
-import { Icon } from '@astryxdesign/core/Icon';
 import { Link } from '@astryxdesign/core/Link';
 import { EmptyState } from '@astryxdesign/core/EmptyState';
 import Band from '../site/Band';
@@ -17,7 +15,7 @@ import { useCartStore } from '../store/useCartStore';
 import { useCatalogue } from '../data/catalogueContext';
 import usePageTitle from '../hooks/usePageTitle';
 
-// Wishlist: products the visitor saved with the heart button. Kept in this browser only.
+// Wishlist: products the visitor chose to save button. Kept in this browser only.
 export default function Saved() {
   usePageTitle('Saved products', 'Products you saved on the Indus Heaters website.', { noindex: true });
   const saved = useSavedStore((s) => s.items);
@@ -34,7 +32,7 @@ export default function Saved() {
 
   return (
     <>
-      <PageHeader title="Saved products" accent="products" art="serpentine" lead="Products you saved with the heart. They stay in this browser until you remove them.">
+      <PageHeader title="Saved products" accent="products" art="serpentine" lead="Products you chose to save. They stay in this browser until you remove them.">
         {notInList.length > 0 && (
           <HStack paddingBlockStart={2}>
             <Button label={`Add all ${notInList.length} to enquiry`} variant="primary" size="lg" onClick={addAll} />
@@ -47,8 +45,8 @@ export default function Saved() {
           <EmptyState
             headingLevel={2}
             title="Nothing saved yet"
-            description="Tap the heart on any product to keep it here for later."
-            actions={<Button label="Browse products" variant="primary" href="/products" icon={<Icon icon={Heart} color="inherit" />} />}
+            description="Press Save on any product to keep it here for later."
+            actions={<Button label="Browse products" variant="primary" href="/products" />}
           />
         ) : (
           <Grid columns={{ minWidth: 240, repeat: 'fill' }} gap={6} as="ul">

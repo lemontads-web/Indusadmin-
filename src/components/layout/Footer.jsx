@@ -1,9 +1,7 @@
-import { Mail, MapPin, Phone } from 'lucide-react';
 import { Grid } from '@astryxdesign/core/Grid';
 import { HStack, VStack } from '@astryxdesign/core/Layout';
 import { Text } from '@astryxdesign/core/Text';
 import { Link } from '@astryxdesign/core/Link';
-import { Icon } from '@astryxdesign/core/Icon';
 import { Divider } from '@astryxdesign/core/Divider';
 import Band from '../../site/Band';
 import { COMPANY, directionsUrl, telHref } from '../../data/company';
@@ -54,27 +52,18 @@ export default function Footer() {
           <VStack gap={3}>
             <Text as="h2" weight="semibold">Contact</Text>
             <VStack gap={2}>
-              <HStack gap={2} vAlign="center">
-                <Icon icon={Phone} size="sm" color="secondary" />
-                <Link href={telHref(COMPANY.phone)} color="primary">{COMPANY.phone}</Link>
-              </HStack>
-              <HStack gap={2} vAlign="center">
-                <Icon icon={Mail} size="sm" color="secondary" />
-                <Link href={`mailto:${COMPANY.email}`} color="primary">{COMPANY.email}</Link>
-              </HStack>
-              <Link href={whatsappLink('Hi Indus Heaters, I have an enquiry.')} isExternalLink>
+              <Link href={telHref(COMPANY.phone)} color="primary">{COMPANY.phone}</Link>
+              <Link href={`mailto:${COMPANY.email}`} color="primary">{COMPANY.email}</Link>
+              <Link href={whatsappLink('Hi Indus Heaters, I have an enquiry.')} target="_blank" rel="noopener noreferrer">
                 WhatsApp {COMPANY.whatsappDisplay}
               </Link>
             </VStack>
             <VStack gap={2}>
               {COMPANY.locations.map((loc) => (
-                <HStack key={loc.key} gap={2}>
-                  <Icon icon={MapPin} size="sm" color="secondary" />
-                  <VStack gap={0.5}>
-                    <Text weight="semibold">{loc.shortTitle}</Text>
-                    <Link href={directionsUrl(loc)} isExternalLink label={`Directions to ${loc.title}`}>{loc.area}</Link>
-                  </VStack>
-                </HStack>
+                <VStack key={loc.key} gap={0.5}>
+                  <Text weight="semibold" className="il-caps">{loc.shortTitle}</Text>
+                  <Link href={directionsUrl(loc)} target="_blank" rel="noopener noreferrer" label={`Directions to ${loc.title}`}>{loc.area}</Link>
+                </VStack>
               ))}
             </VStack>
           </VStack>

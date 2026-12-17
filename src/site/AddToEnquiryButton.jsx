@@ -1,7 +1,5 @@
 import { useState } from 'react';
-import { Check, ClipboardList } from 'lucide-react';
 import { Button } from '@astryxdesign/core/Button';
-import { Icon } from '@astryxdesign/core/Icon';
 import { VisuallyHidden } from '@astryxdesign/core/VisuallyHidden';
 import { useCartStore } from '../store/useCartStore';
 
@@ -21,7 +19,6 @@ export default function AddToEnquiryButton({ product, size = 'md' }) {
           variant="secondary"
           size={size}
           href="/enquiry"
-          icon={<Icon icon={Check} color="inherit" />}
           aria-label={`${product.name} is in your enquiry list. View the list`}
         />
       ) : (
@@ -29,7 +26,6 @@ export default function AddToEnquiryButton({ product, size = 'md' }) {
           label="Add to enquiry"
           variant="primary"
           size={size}
-          icon={<Icon icon={ClipboardList} color="inherit" />}
           aria-label={`Add ${product.name} to enquiry`}
           onClick={() => {
             addItem(product, { quantity: 1 });

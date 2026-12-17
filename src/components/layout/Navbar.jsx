@@ -1,15 +1,10 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { ClipboardList, Heart, LayoutGrid, Menu } from 'lucide-react';
-import { TopNav, TopNavItem, TopNavMenu } from '@astryxdesign/core/TopNav';
-import { Button } from '@astryxdesign/core/Button';
-import { IconButton } from '@astryxdesign/core/IconButton';
-import { Icon } from '@astryxdesign/core/Icon';
-import { HStack, VStack } from '@astryxdesign/core/Layout';
-import { Link } from '@astryxdesign/core/Link';
+import RouterLink from '../../site/RouterLink';
 import { useCartStore } from '../../store/useCartStore';
 import { useSavedStore } from '../../store/useSavedStore';
 import { useCatalogue } from '../../data/catalogueContext';
+import { COMPANY, telHref } from '../../data/company';
 import logo from '../../assets/logo-blue.png';
 
 const PhoneMenu = lazy(() => import('../../site/PhoneMenu'));
@@ -23,11 +18,13 @@ const PAGES = [
 
 // Logo: 1460 x 202 source, sized in site.css (.il-logo). The original colours, on white.
 const Logo = () => (
-  <Link href="/" label="Indus Heaters, home">
-    <img src={logo} alt="Indus Heaters" width="1460" height="202" className="il-logo" />
-  </Link>
+  <RouterLink href="/" aria-label="Indus Heaters, home">
+    <img src={logo} alt="" width="1460" height="202" className="il-logo" />
+  </RouterLink>
 );
 
+// Top bar, words only: logo on the left page margin, the pages, then the sales
+// number, saved products and the quote block, which ends at the right margin.
 export default function Navbar({ strip = null }) {
   const { pathname } = useLocation();
   // The phone menu remembers the page it was opened on, so it closes by
@@ -42,9 +39,8 @@ export default function Navbar({ strip = null }) {
   const enquiryCount = useCartStore((s) => s.getTotalCount());
   const savedCount = useSavedStore((s) => s.items.length);
 
-  // A small springy bump on the Enquiry button when something is added
-  // (not on page load or removal). CSS .ih-bump, off under reduced motion;
-  // Astryx's useAnimator would add ~20 kB to every page for the same effect.
+  // A small bump on the quote block when something is added (not on page load
+  // or removal). CSS .ih-bump, off under reduced motion.
   const bumpRef = useRef(null);
   const lastCount = useRef(enquiryCount);
   useEffect(() => {
@@ -59,68 +55,30 @@ export default function Navbar({ strip = null }) {
   const { products, categories: allCategories } = useCatalogue();
   const categories = allCategories.filter((c) => products.some((p) => p.category === c.slug));
 
-  const isCurrent = (path) => (path === '/' ? pathname === '/' : pathname.startsWith(path));
-  const enquiryLabel = enquiryCount > 0
-    ? `Enquiry list, ${enquiryCount} ${enquiryCount === 1 ? 'product' : 'products'}`
-    : 'Enquiry list';
-  const savedLabel = savedCount > 0 ? `Saved products, ${savedCount}` : 'Saved products';
-
-  const productItems = [
-    ...categories.map((c) => ({ title: c.label, href: `/products?category=${c.slug}`, icon: <img src={c.image} alt="" width="36" height="36" className="il-menu-photo" /> })),
-    { title: 'All products', href: '/products', icon: <Icon icon={LayoutGrid} color="accent" /> },
-  ];
+  const current = (path) => ((path === '/' ? pathname === '/' : pathname.startsWith(path)) ? 'page' : undefined);
+  const inList = enquiryCount > 0 ? `, ${enquiryCount} ${enquiryCount === 1 ? 'product' : 'products'} in your list` : '';
 
   return (
-    <VStack as="header" className="sticky top-0 z-50">
+    <header className="il-top">
       {strip}
-      <TopNav
-        label="Main"
-        heading={<Logo />}
-        startContent={
-          // Desktop links from 1024 px; below that the menu button takes over,
-          // so the logo never runs into the links on tablets.
-          <HStack gap={1} className="hidden lg:flex">
-            <TopNavItem label="Home" href="/" isSelected={isCurrent('/') && pathname === '/'}>Home</TopNavItem>
-            <TopNavMenu label="Products" items={productItems} />
-            <TopNavItem label="About" href="/about" isSelected={isCurrent('/about')}>About</TopNavItem>
-            <TopNavItem label="Contact" href="/contact" isSelected={isCurrent('/contact')}>Contact</TopNavItem>
-          </HStack>
-        }
-        endContent={
-          <HStack gap={1} vAlign="center">
-            <IconButton
-              label={savedLabel}
-              tooltip="Saved products"
-              variant="ghost"
-              href="/saved"
-              icon={<Icon icon={Heart} />}
-            />
-            <HStack ref={bumpRef} vAlign="center">
-            <HStack className="hidden sm:flex">
-              <Button
-                label={enquiryCount > 0 ? `Get a quote (${enquiryCount})` : 'Get a quote'}
-                variant="primary"
-                href="/enquiry"
-                icon={<Icon icon={ClipboardList} color="inherit" />}
-                aria-label={enquiryLabel}
-              />
-            </HStack>
-            {/* Phones: icon only, so the bar stays on one line */}
-            <HStack className="sm:hidden">
-              <IconButton label={enquiryLabel} variant="primary" href="/enquiry" icon={<Icon icon={ClipboardList} color="inherit" />} />
-            </HStack>
-            </HStack>
-            <HStack className="lg:hidden">
-              <IconButton
-                label="Open menu"
-                variant="ghost"
-                icon={<Icon icon={Menu} />}
-                onClick={() => setMenuOpen(true)}
-              />
-            </HStack>
-          </HStack>
-        }
-      />
+      <div className="il-bar">
+        <Logo />
+        <nav aria-label="Main" className="il-nav">
+          {PAGES.map(([path, label]) => (
+            <RouterLink key={path} href={path} aria-current={current(path)}><span>{label}</span></RouterLink>
+          ))}
+        </nav>
+        <div className="il-bar-end">
+          <a className="il-bar-phone" href={telHref(COMPANY.phone)}><span>{COMPANY.phone}</span></a>
+          <RouterLink className="il-bar-saved" href="/saved" aria-current={current('/saved')}>
+            <span>Saved{savedCount > 0 && ` (${savedCount})`}</span>
+          </RouterLink>
+          <RouterLink className="il-quote" href="/enquiry" aria-label={`Get a quote${inList}`}>
+            <span ref={bumpRef}><span className="il-quote-long">Get a </span>quote{enquiryCount > 0 && ` (${enquiryCount})`}</span>
+          </RouterLink>
+          <button type="button" className="il-menu-button" aria-haspopup="dialog" aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}>Menu</button>
+        </div>
+      </div>
       {menuUsed && (
         <Suspense fallback={null}>
           <PhoneMenu
@@ -135,6 +93,6 @@ export default function Navbar({ strip = null }) {
           />
         </Suspense>
       )}
-    </VStack>
+    </header>
   );
 }

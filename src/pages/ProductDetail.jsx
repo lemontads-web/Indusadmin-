@@ -1,12 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
-import { Check, ClipboardList, Maximize2 } from 'lucide-react';
 import { Grid } from '@astryxdesign/core/Grid';
 import { HStack, VStack } from '@astryxdesign/core/Layout';
 import { Text } from '@astryxdesign/core/Text';
 import { Breadcrumbs, BreadcrumbItem } from '@astryxdesign/core/Breadcrumbs';
 import { Button } from '@astryxdesign/core/Button';
-import { Icon } from '@astryxdesign/core/Icon';
 import { NumberInput } from '@astryxdesign/core/NumberInput';
 import { TextInput } from '@astryxdesign/core/TextInput';
 import { Thumbnail } from '@astryxdesign/core/Thumbnail';
@@ -21,7 +19,6 @@ import ProductCard from '../site/ProductCard';
 import Reveal from '../site/Reveal';
 import Title from '../site/Title';
 import SaveButton from '../components/SaveButton';
-import WhatsAppIcon from '../components/WhatsAppIcon';
 import { useCatalogue } from '../data/catalogueContext';
 import { useCartStore } from '../store/useCartStore';
 import { productEnquiryMessage } from '../utils/whatsapp';
@@ -146,7 +143,7 @@ export default function ProductDetail() {
                 <Photo key={photo} className="ih-swap" src={product.images[photo] || product.images[0]} alt={alt(photo)} width={1400} height={933} ratio={4 / 3} priority vtName={photo === 0 ? `photo-${product.slug}` : undefined} />
               </ClickableCard>
               <div className="il-view-bar">
-                <Button label="Full screen" variant="ghost" icon={<Icon icon={Maximize2} color="inherit" />} onClick={() => setViewerOpen(true)} />
+                <Button label="Full screen" variant="ghost" onClick={() => setViewerOpen(true)} />
               </div>
             </div>
             <Lightbox
@@ -193,20 +190,19 @@ export default function ProductDetail() {
                     />
                   ))}
                 </Grid>
-                <NumberInput label="Quantity" value={qty} onChange={setQuantity} min={1} isIntegerOnly hasNumberSteppers width={160} />
+                <NumberInput label="Quantity" value={qty} onChange={setQuantity} min={1} isIntegerOnly width={160} />
                 <VStack gap={2}>
-                  <Button label="Add to enquiry" type="submit" variant="primary" size="lg" width="100%" icon={<Icon icon={ClipboardList} color="inherit" />} />
+                  <Button label="Add to enquiry" type="submit" variant="primary" size="lg" width="100%" />
                   <Button
                     label="Ask on WhatsApp"
                     variant="secondary"
                     size="lg"
                     width="100%"
                     {...whatsApp}
-                    icon={<Icon icon={WhatsAppIcon} color="inherit" />}
                   />
                 </VStack>
                 <HStack justify="between" vAlign="center" gap={3} wrap="wrap">
-                  <SaveButton product={product} withLabel />
+                  <div className="il-flush"><SaveButton product={product} /></div>
                   <Text type="supporting" color="secondary">You can attach drawings when you send the enquiry.</Text>
                 </HStack>
               </VStack>
@@ -217,7 +213,6 @@ export default function ProductDetail() {
                 status="success"
                 title="Added to your enquiry list"
                 description={`${listCount} ${listCount === 1 ? 'product' : 'products'} in your list. Add another size above, or send your enquiry.`}
-                icon={<Icon icon={Check} color="inherit" />}
                 collapsible={false}
                 endContent={<Button label="View enquiry list" variant="primary" size="sm" href="/enquiry" />}
               />
@@ -258,7 +253,7 @@ export default function ProductDetail() {
       {related.length > 0 && (
         <section className="il-related" aria-label="Related products">
           <Title>Related products</Title>
-          <Grid columns={{ minWidth: 240, repeat: 'fill' }} gap={6} as="ul">
+          <Grid columns={{ minWidth: 240, repeat: 'fit' }} gap={4} as="ul">
             {related.map((p, i) => (
               <Reveal as="li" key={p.id} index={i}><ProductCard product={p} /></Reveal>
             ))}

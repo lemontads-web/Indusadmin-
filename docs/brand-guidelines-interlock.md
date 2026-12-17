@@ -15,19 +15,19 @@ Chosen by the owner, 16 Dec 2026: mostly white, then blue, black in a few places
 The original full-colour logo, top left on the white header. Never recoloured there. On the black footer it is white, because the black part of the mark would disappear.
 
 ## Type
-Gilroy for everything, served from this site (`public/fonts`). Bold for headings, Medium for text, Regular for small interface text. Sentence case, no all-caps.
+Gilroy for everything, served from this site (`public/fonts`). Bold for headings, Medium for text, Regular for small interface text. All titles and headings are in capitals (with CSS, the text itself is typed normally). Everything else is sentence case.
 
 ## Photos
 Real product photos in their own colours, whole product visible, on white. No filters, tints or glow. No stock people and no AI images. Large photos for headers are in `public/images/home/`.
 
-## Numbers
-No section numbers, card numbers, counts or statistics. The only numbered markers are 1 to 4 on the "what to send us" drawing, because they match the list beside it.
+## Words only
+No icons, symbols, arrows or line drawings, in the top bar or anywhere else. Buttons say what they do. No section numbers, counts or statistics.
 
 ## Shapes
 One 45-degree cut, sized by `--cut`. Inner pages open with a title, a product photo and a stepped blue line; every page closes with the blue wedge, except the enquiry pages.
 
 ## Text motion
-Titles rise into place word by word (`Title.jsx`), leads fade up after them (`Reveal.jsx`), one About paragraph brightens as it is scrolled past (`ScrollText.jsx`), and link underlines draw left to right. The Home title is "Engineered to heat, Built to perform": a blue heater coil and a black measuring line draw themselves beside it, once (`HeroTitle.jsx`). Forms, prices and phone numbers never move. Nothing moves for visitors who ask for reduced motion.
+Titles rise into place word by word (`Title.jsx`), leads fade up after them (`Reveal.jsx`), one About paragraph brightens as it is scrolled past (`ScrollText.jsx`), and link underlines draw left to right. On Home the photo moves as four separate heaters: they arrive one by one, follow the mouse slightly and spread apart on scrolling (`HeroPhoto.jsx`). Forms, prices and phone numbers never move. Nothing moves for visitors who ask for reduced motion.
 
 ## Files
 Theme: `src/themes/interlock/interlockTheme.ts` (rebuild with `npx astryx theme build` after edits). Page shapes and layout: `src/site/site.css`.

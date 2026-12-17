@@ -1,26 +1,20 @@
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Send, Trash2 } from 'lucide-react';
 import { Grid } from '@astryxdesign/core/Grid';
 import { HStack, VStack } from '@astryxdesign/core/Layout';
 import { Text } from '@astryxdesign/core/Text';
 import { Button } from '@astryxdesign/core/Button';
-import { IconButton } from '@astryxdesign/core/IconButton';
-import { Icon } from '@astryxdesign/core/Icon';
 import { NumberInput } from '@astryxdesign/core/NumberInput';
 import { TextInput } from '@astryxdesign/core/TextInput';
 import { TextArea } from '@astryxdesign/core/TextArea';
 import { FileInput } from '@astryxdesign/core/FileInput';
 import { Banner } from '@astryxdesign/core/Banner';
-import { EmptyState } from '@astryxdesign/core/EmptyState';
 import { MetadataList, MetadataListItem } from '@astryxdesign/core/MetadataList';
 import { Divider } from '@astryxdesign/core/Divider';
-import Band from '../site/Band';
 import PageHeader from '../site/PageHeader';
 import Photo from '../site/Photo';
 import Honeypot from '../site/Honeypot';
 import { isBot } from '../site/spamTrap';
-import WhatsAppIcon from '../components/WhatsAppIcon';
 import { useCartStore } from '../store/useCartStore';
 import { useHistoryStore } from '../store/useHistoryStore';
 import { whatsappLink, listEnquiryMessage } from '../utils/whatsapp';
@@ -67,7 +61,7 @@ function ListLine({ item }) {
           <Text type="supporting" color="secondary">{item.category}</Text>
           <Text weight="semibold">{item.name}</Text>
         </VStack>
-        <IconButton label={`Remove ${item.name}`} variant="ghost" icon={<Icon icon={Trash2} />} onClick={() => removeItem(item.id)} />
+        <Button label="Remove" className="il-remove" aria-label={`Remove ${item.name}`} variant="ghost" onClick={() => removeItem(item.id)} />
       </HStack>
       <NumberInput
         label="Quantity"
@@ -76,10 +70,9 @@ function ListLine({ item }) {
         onChange={(n) => updateQuantity(item.id, Math.max(1, Number(n) || 1))}
         min={1}
         isIntegerOnly
-        hasNumberSteppers
         width={180}
       />
-      <Grid columns={{ minWidth: 104, repeat: 'fit' }} gap={2}>
+      <Grid columns={{ minWidth: 132, repeat: 'fit' }} gap={2}>
         {SIZE_FIELDS.map((f) => (
           <TextInput
             key={f.key}
@@ -130,6 +123,7 @@ export default function Enquiry() {
     if (!form.contactNumber.trim()) next.contactNumber = 'Enter a phone or WhatsApp number so we can send the price.';
     else if (!isFullPhone(form.contactNumber)) next.contactNumber = PHONE_HELP;
     if (form.email.trim() && !/^\S+@\S+\.\S+$/.test(form.email.trim())) next.email = 'Check the email address, or leave it blank.';
+    if (!items.length && !form.message.trim()) next.message = 'Tell us what you need to heat, or add a product.';
     setErrors(next);
     return next;
   };
@@ -155,7 +149,7 @@ export default function Enquiry() {
     data.set('reference', ref);
     data.set('form_name', 'Indus Heaters Enquiry');
     data.set('recipient_email', RECIPIENT_EMAIL);
-    data.set('order_details', formatOrderDetails(items));
+    data.set('order_details', formatOrderDetails(items) || 'No product chosen, see the message');
     data.set('product_count', String(items.length));
     data.set('subject', `Indus Heaters Enquiry - ${get('companyName') || get('buyerName')}`);
     files.forEach((file) => data.append('attachments[]', file));
@@ -211,53 +205,47 @@ export default function Enquiry() {
         title="Get a price within one working day"
         accent="one working day"
         art="loops"
-        lead="Check the products in your list, tell us how to reach you, and attach a drawing if you have one."
+        lead={items.length
+          ? 'Check the products in your list, tell us how to reach you, and attach a drawing if you have one.'
+          : 'Tell us what you need and how to reach you. You can also choose products first.'}
       />
 
-      {items.length === 0 ? (
-        <Band padding={10} label="Empty list">
-          <VStack aria-live="polite">
-            <EmptyState
-              headingLevel={2}
-              title={removedAll ? 'Your list was cleared' : 'Your enquiry list is empty'}
-              description="Open a product and choose Add to enquiry, or just message us on WhatsApp."
-              actions={
-                <>
-                  {removedAll && (
-                    <Button
-                      label={`Undo: bring back ${removedAll.length} ${removedAll.length === 1 ? 'product' : 'products'}`}
-                      variant="secondary"
-                      onClick={() => { useCartStore.setState({ items: removedAll }); setRemovedAll(null); }}
-                    />
-                  )}
-                  <Button label="Browse products" variant="primary" href="/products" endContent={<Icon icon={ArrowRight} color="inherit" size="sm" />} />
-                  <Button label="WhatsApp us" variant="secondary" href={whatsappLink('Hi Indus Heaters, I need a quote.')} target="_blank" rel="noopener noreferrer" icon={<Icon icon={WhatsAppIcon} color="inherit" />} />
-                </>
-              }
-            />
-          </VStack>
-        </Band>
-      ) : (
         <section className="il-formpage is-list" aria-label="Your list and details">
             {/* The list */}
             <VStack gap={2} as="section" aria-labelledby="enquiry-list">
               <HStack justify="between" vAlign="center">
-                <h2 id="enquiry-list" className="il-h3">Products in your list</h2>
-                <Text color="secondary">{items.length} {items.length === 1 ? 'product' : 'products'}</Text>
+                <h2 id="enquiry-list" className="il-h3">{items.length ? 'Products in your list' : 'Choose products'}</h2>
+                {items.length > 0 && <Text color="secondary">{items.length} {items.length === 1 ? 'product' : 'products'}</Text>}
               </HStack>
-              <VStack as="ul">
-                {items.map((item) => <ListLine key={item.id} item={item} />)}
-              </VStack>
-              <HStack gap={3} wrap="wrap">
-                <Button label="Add more products" variant="secondary" href="/products" />
-                <Button label="Remove all products" variant="ghost" onClick={() => { setRemovedAll(items); clearCart(); }} />
+              {items.length > 0 ? (
+                <VStack as="ul">
+                  {items.map((item) => <ListLine key={item.id} item={item} />)}
+                </VStack>
+              ) : (
+                <Text aria-live="polite">
+                  {removedAll ? 'Your list was cleared. ' : ''}You can pick products and add sizes, or just describe the heater in the form. Both reach our engineers.
+                </Text>
+              )}
+              <HStack gap={3} wrap="wrap" paddingBlockStart={2}>
+                <Button label={items.length ? 'Add more products' : 'Browse products'} variant="secondary" href="/products" />
+                {items.length > 0 && <Button label="Remove all products" variant="ghost" onClick={() => { setRemovedAll(items); clearCart(); }} />}
+                {!items.length && removedAll && (
+                  <Button
+                    label={`Undo: bring back ${removedAll.length} ${removedAll.length === 1 ? 'product' : 'products'}`}
+                    variant="ghost"
+                    onClick={() => { useCartStore.setState({ items: removedAll }); setRemovedAll(null); }}
+                  />
+                )}
               </HStack>
             </VStack>
 
             {/* Contact details */}
             <div className="il-panel">
               <VStack as="form" ref={formRef} gap={5} onSubmit={handleSubmit} noValidate aria-labelledby="reach-you">
-                <h2 id="reach-you" className="il-h3">How can we reach you?</h2>
+                <VStack gap={1}>
+                  <h2 id="reach-you" className="il-h3">How can we reach you?</h2>
+                  <Text color="secondary">We'll call or WhatsApp you with the price.</Text>
+                </VStack>
                 <Honeypot />
                 <Grid columns={{ minWidth: 220, repeat: 'fit' }} gap={4}>
                   <TextInput label="Your name" htmlName="buyerName" autoComplete="name" {...field('buyerName')} status={status('buyerName')} />
@@ -268,14 +256,21 @@ export default function Enquiry() {
                     htmlName="contactNumber"
                     autoComplete="tel"
                     placeholder="e.g. 98765 43210…"
-                    description="We'll call or WhatsApp you with the price."
                     {...field('contactNumber')}
                     status={status('contactNumber')}
                   />
                   <TextInput label="Email" type="email" htmlName="email" autoComplete="email" hasSpellCheck={false} isOptional {...field('email')} status={status('email')} />
                 </Grid>
+                <TextArea
+                  label={items.length ? 'Anything else?' : 'What do you need?'}
+                  htmlName="message"
+                  isOptional={items.length > 0}
+                  rows={items.length ? 3 : 5}
+                  placeholder={items.length ? 'Delivery date, application, the machine it’s for…' : 'The machine, what it heats, size, voltage and wattage if you know them…'}
+                  {...field('message')}
+                  status={status('message')}
+                />
                 <TextArea label="Delivery address" htmlName="deliveryAddress" isOptional rows={3} description="Only needed if you want the price including delivery." {...field('deliveryAddress')} />
-                <TextArea label="Anything else?" htmlName="message" isOptional rows={3} placeholder="Delivery date, application, the machine it’s for…" {...field('message')} />
                 <FileInput
                   label="Drawings or photos"
                   isOptional
@@ -290,13 +285,12 @@ export default function Enquiry() {
                 />
                 {sendError && <Banner status="error" title="Not sent" description={sendError} collapsible={false} />}
                 <VStack gap={3}>
-                  <Button label={loading ? 'Sending…' : 'Send quote request'} type="submit" variant="primary" size="lg" width="100%" isLoading={loading} endContent={<Icon icon={Send} color="inherit" size="sm" />} />
-                  <Button label="Send this list on WhatsApp instead" variant="secondary" size="lg" width="100%" {...whatsApp} icon={<Icon icon={WhatsAppIcon} color="inherit" />} />
+                  <Button label={loading ? 'Sending…' : 'Send quote request'} type="submit" variant="primary" size="lg" width="100%" isLoading={loading} />
+                  <Button label="Send on WhatsApp instead" variant="secondary" size="lg" width="100%" {...(items.length ? whatsApp : { href: whatsappLink('Hi Indus Heaters, I need a quote.'), target: '_blank', rel: 'noopener noreferrer' })} />
                 </VStack>
               </VStack>
             </div>
         </section>
-      )}
     </>
   );
 }

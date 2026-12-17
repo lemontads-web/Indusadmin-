@@ -1,16 +1,13 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, MapPin } from 'lucide-react';
 import { Button } from '@astryxdesign/core/Button';
-import { Icon } from '@astryxdesign/core/Icon';
 import { TextInput } from '@astryxdesign/core/TextInput';
 import RouterLink from '../site/RouterLink';
+import HeroPhoto from '../site/HeroPhoto';
 import HeroTitle from '../site/HeroTitle';
 import HomeBanners from '../site/HomeBanners';
-import Drawing from '../site/Drawing';
 import Reveal from '../site/Reveal';
 import Title from '../site/Title';
-import { CALLOUTS } from '../site/drawingCallouts';
 import { useCatalogue } from '../data/catalogueContext';
 import { COMPANY, directionsUrl } from '../data/company';
 import { whatsappLink } from '../utils/whatsapp';
@@ -18,6 +15,14 @@ import usePageTitle from '../hooks/usePageTitle';
 
 // Option C "Interlock" home: white, with blue and black panels cut into each
 // other at 45 degrees. Product photos are shown as they are.
+// The four details that decide a heater
+const DETAILS = [
+  { title: 'Size and shape', text: 'Length, height and bends, straight, formed or coiled.' },
+  { title: 'Sheath material', text: 'SS304, SS316, SS321, Inconel, copper or titanium.' },
+  { title: 'Voltage and wattage', text: 'Rated for your supply and the watt density your machine needs.' },
+  { title: 'Terminals', text: 'Threaded, flanged or lead wires, to your fitting.' },
+];
+
 const STEPS = [
   { title: 'Send the drawing', text: 'Or a photo of the old heater, or just the size, voltage and wattage.' },
   { title: 'We check the spec', text: 'An engineer confirms the details and the right watt density with you.' },
@@ -45,24 +50,14 @@ export default function Home() {
   return (
     <>
       <section className="il-hero" aria-label="Introduction">
-        <figure className="il-hero-photo">
-          <img
-            src="/images/home/rings-1500.webp"
-            srcSet="/images/home/rings-900.webp 900w, /images/home/rings-1500.webp 1500w, /images/home/rings-2200.webp 2200w"
-            sizes="(max-width: 767px) 140vw, 74vw"
-            alt="Four ring-shaped tubular heaters made by Indus Heaters"
-            width="2200"
-            height="1238"
-            fetchPriority="high"
-          />
-        </figure>
+        <HeroPhoto />
         <div className="il-hero-text">
           <HeroTitle />
           <Reveal as="p" index={4} className="il-lead">
             Tubular, cartridge, band, coil and hot runner heaters, built in our own two factories. A price within one working day.
           </Reveal>
           <div className="il-actions">
-            <Button label="Request a quote" variant="primary" size="lg" href="/enquiry" endContent={<Icon icon={ArrowRight} color="inherit" size="sm" />} />
+            <Button label="Request a quote" variant="primary" size="lg" href="/enquiry" />
             <Button label="Browse the range" variant="secondary" size="lg" href="/products" />
           </div>
         </div>
@@ -73,7 +68,7 @@ export default function Home() {
         <div className="il-works-text il-dark">
           <Title>Made in our own factories</Title>
           <Reveal as="p" index={4} className="il-lead">{`We have made heating elements ourselves, in Chennai and Mutlur, since ${COMPANY.foundedYear}. Our name goes on the steel.`}</Reveal>
-          <Button label="About us" variant="secondary" size="lg" href="/about" endContent={<Icon icon={ArrowRight} color="inherit" size="sm" />} />
+          <Button label="About us" variant="secondary" size="lg" href="/about" />
         </div>
         <figure className="il-works-photo">
           <img src="/images/home/stamped-bands.webp" alt="Two ceramic band heaters stamped Indus Heaters, with their size, wattage and voltage" width="1500" height="900" loading="lazy" decoding="async" />
@@ -81,7 +76,6 @@ export default function Home() {
         <ul className="il-places il-on-blue" aria-label="Our locations">
           {COMPANY.locations.map((l) => (
             <li key={l.key}>
-              <MapPin size={20} aria-hidden="true" />
               <a href={directionsUrl(l)} target="_blank" rel="noopener noreferrer" aria-label={`${l.type}, ${l.area}: open in Google Maps`}>
                 <strong>{l.type}</strong>
                 <span>{l.area}</span>
@@ -97,7 +91,7 @@ export default function Home() {
         <div className="il-range-head">
           <Title><span>A heater for </span><span className="il-blue-text">every machine</span></Title>
           <form role="search" onSubmit={search} className="il-search">
-            <TextInput type="search" label="Search products" placeholder="Immersion, nozzle, thermocouple…" startIcon="search" value={query} onChange={setQuery} size="lg" width="100%" autoComplete="off" />
+            <TextInput type="search" label="Search products" placeholder="Immersion, nozzle, thermocouple…" value={query} onChange={setQuery} size="lg" width="100%" autoComplete="off" />
           </form>
         </div>
         <ul className="il-tiles">
@@ -107,23 +101,21 @@ export default function Home() {
                 <img src={c.image} alt="" width="898" height="500" loading="lazy" decoding="async" />
                 <h3>{c.label}</h3>
                 {i === 0 && <p>{c.desc}</p>}
-                <ArrowRight className="il-tile-arrow" size={20} aria-hidden="true" />
               </RouterLink>
             </Reveal>
           ))}
         </ul>
-        <Button label="See all products" variant="primary" size="lg" href="/products" endContent={<Icon icon={ArrowRight} color="inherit" size="sm" />} />
+        <Button label="See all products" variant="primary" size="lg" href="/products" />
       </section>
 
-      {/* What to send: the list's markers match the ones on the drawing */}
+      {/* What to send, beside a real heater */}
       <section className="il-spec" aria-label="What to send us">
         <div className="il-spec-text">
           <Title><span>Tell us four things. </span><span className="il-blue-text">We make the heater.</span></Title>
           <Reveal as="p" index={4} className="il-lead">No part number needed. Send a drawing, a photo of the old heater, or just these details.</Reveal>
           <ol className="il-sheet">
-            {CALLOUTS.map((c, i) => (
-              <Reveal as="li" key={c.n} index={i}>
-                <span className="il-marker" aria-hidden="true">{c.n}</span>
+            {DETAILS.map((c, i) => (
+              <Reveal as="li" key={c.title} index={i}>
                 <strong>{c.title}</strong>
                 <p>{c.text}</p>
               </Reveal>
@@ -131,7 +123,9 @@ export default function Home() {
           </ol>
           <Button label="WhatsApp a photo" variant="secondary" size="lg" href={whatsappLink('Hi Indus Heaters, I have a drawing or photo of a heater.')} target="_blank" rel="noopener noreferrer" />
         </div>
-        <div className="il-spec-drawing"><Drawing /></div>
+        <Reveal as="figure" className="il-spec-photo">
+          <img src="/images/originals/17.jpg" alt="U-shaped tubular heater with two threaded terminals" width="1400" height="933" loading="lazy" decoding="async" />
+        </Reveal>
       </section>
 
       <section className="il-steps-wrap" aria-label="How it works">
