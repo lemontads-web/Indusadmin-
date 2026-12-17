@@ -51,7 +51,7 @@ export const interlockTheme = defineTheme({
   components: {
     heading: {base: {letterSpacing: '-0.015em'}},
     button: {
-      base: {textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: '500', fontSize: '0.9375rem'},
+      base: {textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: '700', fontSize: '0.9375rem'},
       'variant:primary': {backgroundColor: 'var(--ih-blue)', color: '#FFFFFF'},
       // Thin outline: turns white on blue and black panels with the text colour
       'variant:secondary': {backgroundColor: 'transparent', border: '1px solid var(--color-text-primary)'},

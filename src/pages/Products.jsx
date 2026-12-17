@@ -47,6 +47,10 @@ export default function Products() {
   };
 
   const results = searchProducts(products.filter((p) => !active || p.category === active.slug), query);
+  // All products: one block per family. A chosen family or a search: one plain list
+  const groups = active || query
+    ? [{ items: results }]
+    : families.map((c) => ({ slug: c.slug, label: c.label, items: results.filter((p) => p.category === c.slug) }));
   const links = [
     { slug: '', label: 'All products' },
     ...families.map((c) => ({ slug: c.slug, label: c.label })),
@@ -122,13 +126,23 @@ export default function Products() {
                 }
               />
             ) : (
-              <ul className="il-cells is-3">
-                {results.map((p, i) => (
-                  <Reveal as="li" key={p.id} index={i % 3}>
-                    <ProductCard product={p} showCategory={!active} headingLevel={2} />
-                  </Reveal>
-                ))}
-              </ul>
+              groups.map((g) => (
+                <section key={g.slug || 'results'} className="il-family" aria-label={g.label || 'Products'}>
+                  {g.label && (
+                    <div className="il-family-head">
+                      <h2 className="il-h3">{g.label}</h2>
+                      <RouterLink href={familyHref(g.slug)} className="il-more" aria-label={`Only ${g.label}`}><span>Show only these</span></RouterLink>
+                    </div>
+                  )}
+                  <ul className="il-cards">
+                    {g.items.map((p, i) => (
+                      <Reveal as="li" key={p.id} index={i % 3}>
+                        <ProductCard product={p} showCategory={Boolean(query)} headingLevel={g.label ? 3 : 2} />
+                      </Reveal>
+                    ))}
+                  </ul>
+                </section>
+              ))
             )}
           </VStack>
       </div>

@@ -254,7 +254,7 @@ export default function ProductDetail() {
         <section className="il-section" aria-label="Related products">
           <p className="il-label">See also</p>
           <div className="il-head"><Title>Related <span className="il-inline il-blue-text">products</span></Title></div>
-          <ul className="il-cells is-3">
+          <ul className="il-cards">
             {related.map((p, i) => (
               <Reveal as="li" key={p.id} index={i}><ProductCard product={p} /></Reveal>
             ))}

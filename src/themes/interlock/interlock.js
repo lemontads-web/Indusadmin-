@@ -396,8 +396,8 @@ export const interlockTheme = {
       },
       "base": {
         "textTransform": "uppercase",
-        "letterSpacing": "0.08em",
-        "fontWeight": "500",
+        "letterSpacing": "0.06em",
+        "fontWeight": "700",
         "fontSize": "0.9375rem"
       },
       "variant:primary": {

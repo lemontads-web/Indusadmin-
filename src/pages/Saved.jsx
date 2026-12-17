@@ -45,7 +45,7 @@ export default function Saved() {
           <EmptyState
             headingLevel={2}
             title="Nothing saved yet"
-            description="Press Save on any product to keep it here for later."
+            description="Open a product and press Save to keep it here for later."
             actions={<Button label="Browse products" variant="primary" href="/products" />}
           />
         ) : (
@@ -53,7 +53,7 @@ export default function Saved() {
             {rows.map(({ snap, live }) => (
               <VStack as="li" key={snap.id}>
                 {live ? (
-                  <ProductCard product={live} headingLevel={2} />
+                  <ProductCard product={live} headingLevel={2} withSave />
                 ) : (
                   // Product no longer in the catalogue: show the saved snapshot with a remove button
                   <Card padding={0} variant="transparent">
