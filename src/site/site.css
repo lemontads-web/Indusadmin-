@@ -154,9 +154,22 @@ html:has(.ih-page) { -webkit-tap-highlight-color: rgb(19 111 168 / 0.18); }
 .il-approach img { width: 100%; height: auto; max-height: 480px; object-fit: contain; padding: 32px 0 32px 40px; }
 .il-approach .il-label { margin-bottom: -4px; }
 
-/* ── Industries ── */
-.il-industries li { padding: 22px 24px; font-size: 1rem; line-height: 1.35; letter-spacing: 0.06em; text-transform: uppercase; display: flex; align-items: center; transition: background-color 200ms ease, color 200ms ease; }
-.il-industries li:hover { background: var(--ih-blue); color: #fff; }
+/* ── Industries: a deck of cards (IndustryDeck.jsx) ── */
+.il-industries { overflow: hidden; overflow: clip; }
+.il-industries .il-head { margin-bottom: 12px; }
+.il-deck { --card: 380px; --tall: 492px; list-style: none; margin: 0; padding: 0; position: relative; height: calc(var(--tall) + 72px); container-type: inline-size; }
+/* side: 1 right stack, 0 shown in the middle, -1 left stack. depth: place in the stack */
+.il-deck li { position: absolute; left: 50%; top: 28px; width: var(--card); height: var(--tall); margin-left: calc(var(--card) / -2); cursor: pointer;
+  transform: translate(calc(var(--side) * (50cqw - var(--card) * 0.45 - 34px) + var(--side) * var(--depth) * 9px), calc(var(--depth) * 5px)) rotate(calc(var(--side) * 3deg + var(--lean) * var(--side) * var(--depth) * 1.7deg)) scale(0.86); }
+.il-deck li.is-shown { cursor: default; transform: translate(0px, 0px) rotate(0deg) scale(1); }
+.il-deck-card { display: flex; flex-direction: column; height: 100%; padding: 12px 12px 18px; background: #fff; border: 1px solid var(--ih-line); box-shadow: 0 14px 34px rgb(19 60 100 / 0.14); }
+.il-deck-card img { display: block; width: 100%; flex: 1; min-height: 0; object-fit: cover; background: var(--ih-ice); }
+.il-deck-card h3 { margin: 18px 8px 4px; font-weight: 400; font-size: 1.375rem; line-height: 1.25; color: var(--ih-blue); }
+.il-deck-card p { margin: 0 8px; min-height: 3em; line-height: 1.5; color: var(--color-text-secondary); }
+.il-deck-also { margin: 12px auto 0; max-width: 76ch; text-align: center; line-height: 1.55; color: var(--color-text-secondary); text-wrap: balance; }
+/* Reduced motion: a plain grid */
+.il-deck.is-still { height: auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.il-deck.is-still li { position: static; width: auto; height: auto; margin: 0; transform: none; cursor: default; }
 
 /* ── Closing banner on every page except the quote pages ── */
 .il-close { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px 48px; padding: var(--sec) var(--gutter); }
@@ -245,7 +258,11 @@ html:has(.ih-page) { -webkit-tap-highlight-color: rgb(19 111 168 / 0.18); }
 
 /* ── Tablet ── */
 @media (max-width: 1023px) {
-  .il-cells.is-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .il-cells.is-4, .il-deck.is-still { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .il-deck { --card: clamp(250px, 38vw, 330px); --tall: 440px; }
+  /* Far enough apart that the shown card never overlaps the stacks */
+  .il-deck li { transform: translate(calc(var(--side) * (var(--card) * 0.95 + 8px) + var(--side) * var(--depth) * 6px), calc(var(--depth) * 5px)) rotate(calc(var(--side) * 2deg + var(--lean) * var(--side) * var(--depth) * 1.5deg)) scale(0.82); }
+  .il-deck.is-stacked li { transform: translate(calc(50cqw - var(--card) * 0.5 - 20px + var(--depth) * 6px), calc(var(--depth) * 5px)) rotate(calc(2deg + var(--lean) * var(--depth) * 1.5deg)) scale(0.82); }
   .il-hero { min-height: 0; }
   .il-catalogue { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .il-catalogue > nav { position: static; }
@@ -281,7 +298,11 @@ html:has(.ih-page) { -webkit-tap-highlight-color: rgb(19 111 168 / 0.18); }
   .il-cat p { display: none; }
   .il-cat .il-more { letter-spacing: 0.05em; }
   .il-cells.is-3 > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .il-industries li { padding: 16px 14px; font-size: 0.9375rem; letter-spacing: 0.02em; overflow-wrap: anywhere; }
+  /* The stacks peek in from both sides of the screen */
+  .il-deck { --card: min(74vw, 320px); --tall: 428px; margin-inline: calc(var(--gutter) * -1); }
+  .il-deck li { transform: translate(calc(var(--side) * (var(--card) * 0.96 + 6px) + var(--side) * var(--depth) * 4px), calc(var(--depth) * 5px)) rotate(calc(var(--side) * 4deg + var(--lean) * var(--side) * var(--depth) * 1.5deg)) scale(0.84); }
+  .il-deck.is-stacked li { transform: translate(calc(var(--depth) * 7px - 14px), calc(var(--depth) * 5px)) rotate(calc(var(--lean) * var(--depth) * 1.7deg)) scale(0.92); }
+  .il-deck.is-still { margin: 0; }
   .il-band { grid-template-columns: minmax(0, 1fr); padding-block: 36px; }
   .il-phead, .il-phead.is-plain { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .il-phead-text { padding: 36px 0 28px 18px; gap: 14px; --sec: 36px; }
@@ -311,6 +332,13 @@ html:has(.ih-page) { -webkit-tap-highlight-color: rgb(19 111 168 / 0.18); }
   html.ih-motion .il-show-name > * { animation: il-name 1260ms 770ms cubic-bezier(0.16, 1, 0.3, 1) both; }
   html.ih-motion .il-show-name > span { animation-delay: 910ms; }
   @keyframes il-name { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+
+  /* Deck: a card leaves the right stack, is shown, then joins the left one. Gathering goes one by one */
+  html.ih-motion .il-deck li { will-change: transform; transition: transform 1400ms cubic-bezier(0.6, 0, 0.12, 1); }
+  html.ih-motion .il-deck.is-stacked li { transition-delay: calc(var(--i) * 90ms); }
+  html.ih-motion .il-deck-card { transition: box-shadow 900ms ease; }
+  html.ih-motion .il-deck .is-shown .il-deck-card { box-shadow: 0 26px 60px rgb(19 60 100 / 0.22); animation: il-float 5s 1400ms ease-in-out infinite; }
+  @keyframes il-float { 50% { transform: translateY(-9px); } }
 
   a:hover .ih-photo img, .il-cat:hover img { transform: scale(1.05); }
 

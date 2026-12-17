@@ -14,8 +14,11 @@ Content 1184 px wide. A 3 px blue line on top of the page and over the footer. S
 ## Words only
 No icons, arrows or drawings. No counts or statistics; the blue band carries three facts in words.
 
+## Industry pictures
+The eight pictures in `public/images/industries/` are AI-made illustrations of each industry (Z-Image Turbo, run on the owner's PC, December 2026). They are not customers' sites and must not be described as such. Replace them with real photos when available; keep the names and a square shape.
+
 ## Motion
-Title words rise, products glide left to right in the hero, cells fade up, underlines draw. Nothing moves under reduced motion.
+Title words rise, products glide left to right in the hero, industry cards leave a stack one by one and gather again (`IndustryDeck.jsx`), cells fade up, underlines draw. Nothing moves under reduced motion.
 
 ## Files
 `src/site/site.css`, `src/themes/interlock/interlockTheme.ts` (rebuild with `npx astryx theme build` after edits).

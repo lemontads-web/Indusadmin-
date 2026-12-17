@@ -4,20 +4,13 @@ import HeroShowcase from '../site/HeroShowcase';
 import HeroTitle from '../site/HeroTitle';
 import HomeBanners from '../site/HomeBanners';
 import FactBand from '../site/FactBand';
+import IndustryDeck from '../site/IndustryDeck';
 import Reveal from '../site/Reveal';
 import Title from '../site/Title';
 import { useCatalogue } from '../data/catalogueContext';
 import { COMPANY } from '../data/company';
 import { whatsappLink } from '../utils/whatsapp';
 import usePageTitle from '../hooks/usePageTitle';
-
-// From the company's own list of customers' industries
-const INDUSTRIES = [
-  'Plastic', 'Packaging', 'Corrugated boxes', 'Rubber',
-  'Food processing', 'Medical', 'Automotive', 'Kitchen equipment',
-  'PET blow moulding', 'Moulds and dies', 'Foundries', 'Powder coating',
-  'Water, oil and chemicals', 'Power plants', 'Air conditioning', 'Cold rooms',
-];
 
 // The four details that decide a heater
 const DETAILS = [
@@ -101,12 +94,10 @@ export default function Home() {
         />
       </section>
 
-      <section className="il-section" aria-label="Industries we serve">
+      <section className="il-section il-industries" aria-label="Industries we serve">
         <p className="il-label">Industries</p>
         <div className="il-head"><Title>Industries we <span className="il-inline il-blue-text">serve</span></Title></div>
-        <ul className="il-cells is-4 il-industries">
-          {INDUSTRIES.map((name) => <li key={name}>{name}</li>)}
-        </ul>
+        <IndustryDeck />
       </section>
 
       <section className="il-section" aria-label="What to send us">
