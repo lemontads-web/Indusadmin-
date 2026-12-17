@@ -17,7 +17,7 @@ const check = (name, ok, detail = '') => {
 };
 
 for (const table of ['categories', 'products', 'product_images', 'banners', 'site_settings']) {
-  const { error } = await db.from(table).select('*', { head: true, count: 'exact' });
+  const { error } = await db.from(table).select('*').limit(1); // not a head request: those hide "table not found"
   check(`table "${table}" readable by visitors`, !error, error?.message);
 }
 
@@ -32,8 +32,8 @@ check('visitors cannot read enquiries', enqErr || !enquiries, enqErr?.message ||
 const { error: writeErr } = await db.from('products').update({ name: 'x' }).eq('slug', '__none__');
 check('visitors cannot edit products', Boolean(writeErr), writeErr?.message || 'update was allowed!');
 
-const { data: buckets } = await db.storage.from('media').list('', { limit: 1 });
-check('"media" storage bucket exists', Array.isArray(buckets));
+const bucket = await fetch(`${url}/storage/v1/object/public/media/none`).then((r) => r.text()).catch(() => 'Bucket not found');
+check('"media" storage bucket exists', !/bucket not found/i.test(bucket));
 
 console.log(failed ? `\n${failed} check(s) failed — see docs/SUPABASE_SETUP.md` : '\nSupabase is set up correctly.');
 process.exit(failed ? 1 : 0);
