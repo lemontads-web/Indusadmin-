@@ -9,7 +9,7 @@ White page, blue `#136FA8` (buttons, links, accent words, the two bands; 5.4:1 w
 Gilroy in three steps: Light 300 for the quiet words of a large title, Bold 700 for its key word (blue), names, labels and buttons, Regular 400 for running text. Titles and headings are capitals. Text is Regular, at least 16 px; the smallest label is 14 px.
 
 ## Layout
-Content 1344 px wide. A 3 px blue line on top of the page and over the footer. Sections are separated by fine lines. Families and facts are grids of joined cells; products are photo first: a large close-up, then name, one sentence and two actions, with white space between products and no frames or lines.
+Content 1344 px wide. A 3 px blue line on top of the page and over the footer. Sections are separated by fine lines. Families and facts are grids of joined cells; products are photo first: a large close-up, then name, one sentence and two actions, each in its own thin outline (blue, with a lift, under the mouse) and no line between photo and text.
 
 ## Product close-ups
 `public/images/closeup/` holds one tight 5:4 photo per product, cut from its best photo. `src/data/closeups.json` names the photo each one comes from; if that photo is removed in the admin panel, the product's first photo is shown instead.
