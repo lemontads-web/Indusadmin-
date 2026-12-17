@@ -50,7 +50,7 @@ export default function Products() {
   // All products: one block per family. A chosen family or a search: one plain list
   const groups = active || query
     ? [{ items: results }]
-    : families.map((c) => ({ slug: c.slug, label: c.label, items: results.filter((p) => p.category === c.slug) }));
+    : families.map((c) => ({ slug: c.slug, label: c.label, desc: c.desc, items: results.filter((p) => p.category === c.slug) }));
   const links = [
     { slug: '', label: 'All products' },
     ...families.map((c) => ({ slug: c.slug, label: c.label })),
@@ -62,7 +62,7 @@ export default function Products() {
         type="search"
         label="Search products"
         size="lg"
-        placeholder="e.g. immersion, thermocouple…"
+        placeholder="e.g. water heater, oven, sensor…"
         hasClear
         value={query}
         onChange={(v) => update({ q: v }, { replace: true })}
@@ -74,10 +74,10 @@ export default function Products() {
   return (
     <>
       <PageHeader
-        title={active ? active.label : 'Product range'}
-        accent={active ? active.label.split(' ').pop() : 'range'}
+        title={active ? active.label : 'Our heaters'}
+        accent={active ? active.label.split(' ').pop() : 'heaters'}
         photo={active?.image}
-        lead={active?.desc || 'Every heater can be built to your size, wattage and voltage.'}
+        lead={active?.desc || 'We can make every heater in your size and power.'}
         aside={active ? undefined : search}
       >
         {active && search}
@@ -109,7 +109,7 @@ export default function Products() {
               <EmptyState
                 headingLevel={2}
                 title={`No products match${query ? ` “${query}”` : ''}`}
-                description="Try a shorter word or look in all families. We also build heaters to your drawing."
+                description="Try a shorter word, or look at all products. We can also make a heater from your drawing."
                 actions={
                   <>
                     <Button label="Show all products" variant="primary" onClick={() => update({ q: '', category: '' })} />
@@ -127,7 +127,10 @@ export default function Products() {
               groups.map((g) => (
                 <section key={g.slug || 'results'} className="il-family" aria-label={g.label || 'Products'}>
                   {g.label && (
-                    <h2 className="il-h3">{g.label}</h2>
+                    <div className="il-family-head">
+                      <h2 className="il-h3">{g.label}</h2>
+                      {g.desc && <p>{g.desc}</p>}
+                    </div>
                   )}
                   <ul className={`il-cards${g.label ? ' is-row' : ''}`}>
                     {g.items.map((p, i) => (

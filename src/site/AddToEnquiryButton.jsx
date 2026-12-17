@@ -3,7 +3,7 @@ import { Button } from '@astryxdesign/core/Button';
 import { VisuallyHidden } from '@astryxdesign/core/VisuallyHidden';
 import { useCartStore } from '../store/useCartStore';
 
-// "Add to enquiry" on product cards. Once a product is in the list the
+// "Add to my list" on product cards. Once a product is in the list the
 // button becomes "In your list" (a link to the list), so it can't be added
 // twice by accident; screen readers hear the change through a live region.
 export default function AddToEnquiryButton({ product, size = 'md' }) {
@@ -19,17 +19,17 @@ export default function AddToEnquiryButton({ product, size = 'md' }) {
           variant="secondary"
           size={size}
           href="/enquiry"
-          aria-label={`${product.name} is in your enquiry list. View the list`}
+          aria-label={`${product.name} is in your list. View the list`}
         />
       ) : (
         <Button
-          label="Add to enquiry"
+          label="Add to my list"
           variant="secondary"
           size={size}
-          aria-label={`Add ${product.name} to enquiry`}
+          aria-label={`Add ${product.name} to my list`}
           onClick={() => {
             addItem(product, { quantity: 1 });
-            setAnnounce(`${product.name} added to your enquiry list.`);
+            setAnnounce(`${product.name} added to your list.`);
           }}
         />
       )}

@@ -10,11 +10,11 @@ export default function QuoteBand() {
   return (
     <section className="il-close il-on-blue" aria-label="Get a quote">
       <div>
-        <Title><span>Can’t find what you need? </span><span>We build to your drawing.</span></Title>
+        <Title><span>Can’t find what you need? </span><span>We can make it for you.</span></Title>
         <p className="il-lead">You get a price within one working day.</p>
       </div>
       <div className="il-actions">
-        <Button label="Request a quote" variant="secondary" size="lg" href="/enquiry" />
+        <Button label="Get a quote" variant="secondary" size="lg" href="/enquiry" />
         <Button label={`Call ${COMPANY.phone}`} variant="secondary" size="lg" href={telHref(COMPANY.phone)} />
       </div>
     </section>

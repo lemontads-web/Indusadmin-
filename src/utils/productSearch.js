@@ -20,7 +20,7 @@ const fieldsFor = (product) => {
       name: join([product.name]),
       phrases: names.map((n) => join([n])),
       strong: join([...names, product.categoryLabel]),
-      all: join([...names, product.categoryLabel, product.shortDescription, ...(product.applications || [])]),
+      all: join([...names, product.categoryLabel, product.shortDescription, product.fullDescription, ...(product.applications || [])]),
     });
   }
   return cache.get(product);

@@ -174,10 +174,10 @@ export default function ProductDetail() {
                     />
                   ))}
                 </Grid>
-                <NumberInput label="Quantity" value={qty} onChange={setQuantity} min={1} isIntegerOnly width={160} />
-                <Text type="supporting" color="secondary">Sizes are optional. Not sure? Leave them blank and we'll ask.</Text>
+                <NumberInput label="How many?" value={qty} onChange={setQuantity} min={1} isIntegerOnly width={160} />
+                <Text type="supporting" color="secondary">Not sure of the size? Leave it empty and we will ask you.</Text>
                 <VStack gap={2}>
-                  <Button label="Add to enquiry" type="submit" variant="primary" size="lg" width="100%" />
+                  <Button label="Add to my list" type="submit" variant="primary" size="lg" width="100%" />
                   <Button
                     label="Ask on WhatsApp"
                     variant="secondary"
@@ -193,10 +193,10 @@ export default function ProductDetail() {
             {added && (
               <Banner
                 status="success"
-                title="Added to your enquiry list"
-                description={`${listCount} ${listCount === 1 ? 'product' : 'products'} in your list. Add another size above, or send your enquiry.`}
+                title="Added to your list"
+                description={`${listCount} ${listCount === 1 ? 'product' : 'products'} in your list. Add another size above, or ask for a price.`}
                 collapsible={false}
-                endContent={<Button label="View enquiry list" variant="primary" size="sm" href="/enquiry" />}
+                endContent={<Button label="Get a price" variant="primary" size="sm" href="/enquiry" />}
               />
             )}
           </VStack>
@@ -209,7 +209,7 @@ export default function ProductDetail() {
         <div>
           {product.specs?.length > 0 && (
             <div className="il-table">
-              <h2 className="il-h3">Specifications</h2>
+              <h2 className="il-h3">Details</h2>
               <dl className="il-rows">
                 {product.specs.map((s) => <div key={s.label}><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
               </dl>
@@ -217,17 +217,17 @@ export default function ProductDetail() {
           )}
           {product.applications?.length > 0 && (
             <div className="il-copy">
-              <h2 className="il-h3">Used in</h2>
+              <h2 className="il-h3">Used for</h2>
               <ul className="il-chips">{product.applications.map((a) => <li key={a}>{a}</li>)}</ul>
             </div>
           )}
         </div>
         <div>
           {product.fullDescription && (
-            <div className="il-copy"><h2 className="il-h3">About this product</h2><p>{product.fullDescription}</p></div>
+            <div className="il-copy"><h2 className="il-h3">What it is</h2><p>{product.fullDescription}</p></div>
           )}
           {product.features?.length > 0 && (
-            <div className="il-copy"><h2 className="il-h3">Features</h2><ul className="il-list">{product.features.map((f) => <li key={f}>{f}</li>)}</ul></div>
+            <div className="il-copy"><h2 className="il-h3">Good to know</h2><ul className="il-list">{product.features.map((f) => <li key={f}>{f}</li>)}</ul></div>
           )}
         </div>
       </section>

@@ -69,6 +69,10 @@ Accepts DWG/STEP drawings and two-number phone entries, gives every enquiry a re
 
 **SQL Editor → New query** → paste all of `supabase/migrations/20261216000100_enquiry_fixes.sql` → **Run**. It is safe to run twice and does not change existing enquiries.
 
+## 8. Simple-word product texts (December 2026)
+
+**SQL Editor → New query** → paste all of `supabase/updates/2026-12-simple-words.sql` → **Run**, once, when the new website goes live. It rewrites the product and family texts in everyday words. A text that was edited in the admin panel is left alone.
+
 ---
 
 ## What this sets up

@@ -13,10 +13,9 @@ export default function EnquirySuccess() {
 
   return (
     <PageHeader
-      eyebrow="Thank you"
       title="Quote request sent"
       accent="sent"
-      lead={`Our engineers have your list and will check your requirements. We reply within one working day, on the phone number or WhatsApp you gave.${state.ref ? ` Your reference is ${state.ref}.` : ''}`}
+      lead={`We have your request. We will call or WhatsApp you within one working day.${state.ref ? ` Your reference is ${state.ref}.` : ''}`}
       art="stamped"
     >
       <div className="il-actions">

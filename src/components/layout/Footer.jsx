@@ -11,7 +11,7 @@ import logo from '../../assets/logo-blue.png';
 
 const QUICK_LINKS = [
   ['/products', 'All products'],
-  ['/enquiry', 'Request a quote'],
+  ['/enquiry', 'Get a quote'],
   ['/about', 'About us'],
   ['/contact', 'Contact'],
   ['/saved', 'Saved products'],

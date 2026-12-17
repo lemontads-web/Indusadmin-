@@ -8,12 +8,12 @@ const INDUSTRIES = [
   { key: 'food-processing', name: 'Food processing' },
   { key: 'medical', name: 'Medical' },
   { key: 'automotive', name: 'Automotive' },
-  { key: 'foundry', name: 'Foundries' },
+  { key: 'foundry', name: 'Metal casting' },
   { key: 'power-plant', name: 'Power plants' },
-  { key: 'kitchen-equipment', name: 'Kitchen equipment' },
+  { key: 'kitchen-equipment', name: 'Kitchens' },
 ];
 // Industries without a card; the list under the deck names all of them
-const MORE = ['Rubber', 'Corrugated boxes', 'PET blow moulding', 'Moulds and dies', 'Powder coating', 'Water, oil and chemicals', 'Air conditioning', 'Cold rooms'];
+const MORE = ['Rubber', 'Cardboard boxes', 'Plastic bottles', 'Moulds', 'Painting and coating', 'Water, oil and chemicals', 'Air conditioning', 'Cold storage'];
 
 const SHOW_MS = 3800; //  one card: 1.4 s to arrive (site.css), then time to read
 const STACK_MS = 2300; // all cards gather on the right, then the first one leaves

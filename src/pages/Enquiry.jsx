@@ -64,8 +64,8 @@ function ListLine({ item }) {
         <Button label="Remove" className="il-remove" aria-label={`Remove ${item.name}`} variant="ghost" onClick={() => removeItem(item.id)} />
       </HStack>
       <NumberInput
-        label="Quantity"
-        aria-label={`Quantity of ${item.name}`}
+        label="How many?"
+        aria-label={`How many ${item.name}`}
         value={item.quantity}
         onChange={(n) => updateQuantity(item.id, Math.max(1, Number(n) || 1))}
         min={1}
@@ -202,7 +202,7 @@ export default function Enquiry() {
   return (
     <>
       <PageHeader
-        title="Request a quote"
+        title="Get a quote"
         accent="quote"
         lead="You get a price within one working day."
       />
@@ -220,7 +220,7 @@ export default function Enquiry() {
                 </VStack>
               ) : (
                 <Text aria-live="polite">
-                  {removedAll ? 'Your list was cleared. ' : ''}Optional. You can also just describe the heater in the form.
+                  {removedAll ? 'Your list was cleared. ' : ''}Or just tell us what you need in the form.
                 </Text>
               )}
               <HStack gap={3} wrap="wrap" paddingBlockStart={2}>
@@ -263,11 +263,11 @@ export default function Enquiry() {
                   htmlName="message"
                   isOptional={items.length > 0}
                   rows={items.length ? 3 : 5}
-                  placeholder={items.length ? 'Delivery date, application, the machine it’s for…' : 'The machine, what it heats, size, voltage and wattage if you know them…'}
+                  placeholder={items.length ? 'When you need it, which machine it is for…' : 'Which machine? What does it heat? The size and power, if you know them…'}
                   {...field('message')}
                   status={status('message')}
                 />
-                <TextArea label="Delivery address" htmlName="deliveryAddress" isOptional rows={3} description="Only needed if you want the price including delivery." {...field('deliveryAddress')} />
+                <TextArea label="Delivery address" htmlName="deliveryAddress" isOptional rows={3} description="Only if you want delivery in the price." {...field('deliveryAddress')} />
                 <FileInput
                   label="Drawings or photos"
                   isOptional
@@ -276,7 +276,7 @@ export default function Enquiry() {
                   accept={ENQUIRY_FILE_ACCEPT}
                   maxFiles={MAX_FILES}
                   maxSize={MAX_BYTES}
-                  description="PDF, photos, Excel, DXF, DWG or STEP: up to 5 files, 10 MB each."
+                  description="Photos, PDF, Excel or drawing files (DXF, DWG, STEP). Up to 5 files, 10 MB each."
                   value={fileList}
                   onChange={(f) => setFiles(Array.isArray(f) ? f : f ? [f] : [])}
                 />

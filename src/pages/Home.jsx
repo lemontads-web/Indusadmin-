@@ -13,10 +13,10 @@ import usePageTitle from '../hooks/usePageTitle';
 
 // The four details that decide a heater
 const DETAILS = [
-  { title: 'Size and shape', text: 'Length, height and bends, straight, formed or coiled.' },
-  { title: 'Sheath material', text: 'SS304, SS316, SS321, Inconel, copper or titanium.' },
-  { title: 'Voltage and wattage', text: 'Rated for your supply and the watt density your machine needs.' },
-  { title: 'Terminals', text: 'Threaded, flanged or lead wires, to your fitting.' },
+  { title: 'Size and shape', text: 'How long, how wide, and if it should be straight, bent or round.' },
+  { title: 'Outer metal', text: 'Steel, copper or another metal. Not sure? We will choose it for you.' },
+  { title: 'Power', text: 'Your voltage, like 230 V, and how many watts you need.' },
+  { title: 'Wire connection', text: 'Screws, a plate or loose wires: how it joins your machine.' },
 ];
 
 export default function Home() {
@@ -34,10 +34,10 @@ export default function Home() {
         <div className="il-hero-text">
           <HeroTitle />
           <Reveal as="p" index={4} className="il-lead">
-            Tubular, cartridge, band, coil and hot runner heaters, built in our own two factories. A price within one working day.
+            Electric heaters for factories and machines, made in our own two factories. You get a price within one working day.
           </Reveal>
           <div className="il-actions">
-            <Button label="Request a quote" variant="primary" size="lg" href="/enquiry" />
+            <Button label="Get a quote" variant="primary" size="lg" href="/enquiry" />
             <Button label="View products" variant="secondary" size="lg" href="/products" />
           </div>
         </div>
@@ -46,10 +46,10 @@ export default function Home() {
 
       {homeBanners.length > 0 && <div className="il-banners"><HomeBanners banners={homeBanners} /></div>}
 
-      <section className="il-section" aria-label="Product range">
+      <section className="il-section" aria-label="Our heaters">
         <div className="il-head">
           <div>
-            <Title><span className="il-blue-text">Precision </span><span>heating range</span></Title>
+            <Title><span>Choose </span><span className="il-blue-text">your heater</span></Title>
           </div>
           <RouterLink href="/products" className="il-more"><span>View all products</span></RouterLink>
         </div>
@@ -74,7 +74,7 @@ export default function Home() {
           <Title><span className="il-blue-text">Precision. </span><span>Experience. </span><span>Lasting trust.</span></Title>
           <Reveal as="p" index={3} className="il-lead">
             
-            Our engineers design each heater for the machine it goes into.
+            We design each heater to fit your machine.
           
           </Reveal>
           <RouterLink href="/about" className="il-more"><span>More about us</span></RouterLink>

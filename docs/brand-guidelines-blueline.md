@@ -15,7 +15,7 @@ Content 1344 px wide. A 3 px blue line on top of the page and over the footer. S
 `public/images/closeup/` holds one tight 5:4 photo per product, cut from its best photo. `src/data/closeups.json` names the photo each one comes from; if that photo is removed in the admin panel, the product's first photo is shown instead.
 
 ## Words only
-No icons, arrows or drawings. Say a thing once, in the place it belongs: no labels that repeat a title, no hints that state the obvious, no sales phrases. No counts or statistics; the blue band carries three facts in words.
+No icons, arrows or drawings, except the rising line over the company milestones (`MilestoneGraph.jsx`). Write so that someone who has never bought a heater understands it: "tube", not "sheath"; "power", not "wattage"; codes such as SS304 only in the details table. Say a thing once, in the place it belongs: no labels that repeat a title, no hints that state the obvious, no sales phrases. No counts or statistics; the blue band carries three facts in words.
 
 ## Industry pictures
 The eight pictures in `public/images/industries/` are AI-made illustrations of each industry (Z-Image Turbo, run on the owner's PC, December 2026). They are not customers' sites and must not be described as such. Replace them with real photos when available; keep the names and a square shape.

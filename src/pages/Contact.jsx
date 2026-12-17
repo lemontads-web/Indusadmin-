@@ -103,7 +103,7 @@ export default function Contact() {
       <PageHeader
         title="Contact us"
         accent="us"
-        lead="Our team replies within one working day."
+        lead="We reply within one working day."
       />
 
       <section className="il-formpage" aria-label="Message and contacts">
@@ -124,7 +124,7 @@ export default function Contact() {
                   <TextInput label="Email" type="email" autoComplete="email" hasSpellCheck={false} {...field('email')} />
                   <TextInput label="Phone" type="tel" autoComplete="tel" {...field('phone')} />
                 </Grid>
-                <TextArea label="Message" rows={5} placeholder="Describe your requirement or question…" {...field('message')} />
+                <TextArea label="Message" rows={5} placeholder="What do you need?" {...field('message')} />
                 {sendError && <Banner status="error" title="Not sent" description={sendError} collapsible={false} />}
                 <Button label={loading ? 'Sending…' : 'Send message'} type="submit" variant="primary" size="lg" width="100%" isLoading={loading} />
               </VStack>
@@ -154,7 +154,7 @@ export default function Contact() {
       </section>
 
       <section className="il-find" id="find-us" aria-label="Find us">
-        <div className="il-head"><Title>Our <span className="il-inline il-blue-text">facilities</span></Title></div>
+        <div className="il-head"><Title>Where <span className="il-inline il-blue-text">we are</span></Title></div>
         <LocationsMap />
       </section>
     </>

@@ -9,47 +9,47 @@
       "/images/products/tubularheater1.jpg",
       "/images/originals/tubular-heaters-2.jpg"
     ],
-    "shortDescription": "Tubular elements coiled into rings for heating around pipes, tanks and vessels.",
-    "fullDescription": "Tubular heating elements wound into single or multi-turn rings, used to heat liquids and surfaces around round equipment.",
+    "shortDescription": "Metal tube heaters bent into a ring, to heat around pipes, tanks and drums.",
+    "fullDescription": "A metal tube with a heating wire inside, wound into one or more rings. It heats liquids, and the outside of round equipment.",
     "specs": [
       {
-        "label": "Sheath Material",
-        "value": "SS304 / SS321 / SS316 / SS310 / Copper / Inconel / Titanium"
+        "label": "Outer tube",
+        "value": "Stainless steel (SS304, SS321, SS316, SS310), copper, Inconel or titanium"
       },
       {
-        "label": "Element",
-        "value": "80/20 Nickel-Chrome wire"
+        "label": "Heating wire",
+        "value": "Nickel-chrome (80/20)"
       },
       {
-        "label": "Insulation",
-        "value": "High grade MgO (magnesium oxide)"
+        "label": "Inner insulation",
+        "value": "Magnesium oxide (MgO)"
       },
       {
         "label": "Shape",
-        "value": "Straight or bent to requirement"
+        "value": "Straight or bent, as you need"
       }
     ],
     "features": [
-      "80/20 Nickel-Chrome wire to deliver an even heat distribution",
-      "High grade MgO (magnesium oxide) used as internal insulation for best heat transfer",
-      "High thermal conductivity, dielectric strength and longer heater life",
-      "Can be mounted in any position",
-      "Available in a wide variety of shapes, diameters and ratings",
-      "Customizable based on the functional requirement"
+      "Heats evenly",
+      "Passes heat out quickly",
+      "Electrically safe and long lasting",
+      "Can be fitted in any position",
+      "Many shapes, sizes and power ratings",
+      "Made to your needs"
     ],
     "applications": [
-      "Liquid Heating (Water, Oil, Chemical)",
-      "Dies & Manifolds",
-      "Ovens & Dryers",
+      "Heating water, oil and chemicals",
+      "Moulds and metal blocks",
+      "Ovens and dryers",
       "Plastic Industries",
       "Kitchen Equipment",
       "Medical Equipment",
       "Packaging Industries",
-      "Domestic Applications",
+      "Home appliances",
       "Chemical Industries",
       "Food Processing Industries",
       "Air Conditioning Systems",
-      "Foundry"
+      "Metal casting"
     ],
     "keywords": [
       "ring heater",
@@ -65,7 +65,12 @@
       "tubuler heater",
       "tubular hetar",
       "SS heater",
-      "industrial heater"
+      "industrial heater",
+      "liquid heating (water, oil, chemical)",
+      "dies & manifolds",
+      "ovens & dryers",
+      "domestic applications",
+      "foundry"
     ],
     "relatedProducts": [
       "single-ended-straight-tubular-heaters",
@@ -82,47 +87,47 @@
     "images": [
       "/images/products/tubularheater3.jpg"
     ],
-    "shortDescription": "Straight hairpin tubular heaters with both terminals at one end.",
-    "fullDescription": "Straight tubular heaters bent back on themselves (hairpin) so both terminals come out of one end — ideal for insertion into bores and channels.",
+    "shortDescription": "Straight tube heaters with both wires at the same end.",
+    "fullDescription": "A straight metal tube folded back on itself, so both wires come out at one end. Easy to push into a hole or channel.",
     "specs": [
       {
-        "label": "Sheath Material",
-        "value": "SS304 / SS321 / SS316 / SS310 / Copper / Inconel / Titanium"
+        "label": "Outer tube",
+        "value": "Stainless steel (SS304, SS321, SS316, SS310), copper, Inconel or titanium"
       },
       {
-        "label": "Element",
-        "value": "80/20 Nickel-Chrome wire"
+        "label": "Heating wire",
+        "value": "Nickel-chrome (80/20)"
       },
       {
-        "label": "Insulation",
-        "value": "High grade MgO (magnesium oxide)"
+        "label": "Inner insulation",
+        "value": "Magnesium oxide (MgO)"
       },
       {
         "label": "Shape",
-        "value": "Straight or bent to requirement"
+        "value": "Straight or bent, as you need"
       }
     ],
     "features": [
-      "80/20 Nickel-Chrome wire to deliver an even heat distribution",
-      "High grade MgO (magnesium oxide) used as internal insulation for best heat transfer",
-      "High thermal conductivity, dielectric strength and longer heater life",
-      "Can be mounted in any position",
-      "Available in a wide variety of shapes, diameters and ratings",
-      "Customizable based on the functional requirement"
+      "Heats evenly",
+      "Passes heat out quickly",
+      "Electrically safe and long lasting",
+      "Can be fitted in any position",
+      "Many shapes, sizes and power ratings",
+      "Made to your needs"
     ],
     "applications": [
-      "Liquid Heating (Water, Oil, Chemical)",
-      "Dies & Manifolds",
-      "Ovens & Dryers",
+      "Heating water, oil and chemicals",
+      "Moulds and metal blocks",
+      "Ovens and dryers",
       "Plastic Industries",
       "Kitchen Equipment",
       "Medical Equipment",
       "Packaging Industries",
-      "Domestic Applications",
+      "Home appliances",
       "Chemical Industries",
       "Food Processing Industries",
       "Air Conditioning Systems",
-      "Foundry"
+      "Metal casting"
     ],
     "keywords": [
       "hairpin heater",
@@ -137,7 +142,12 @@
       "tubuler heater",
       "tubular hetar",
       "SS heater",
-      "industrial heater"
+      "industrial heater",
+      "liquid heating (water, oil, chemical)",
+      "dies & manifolds",
+      "ovens & dryers",
+      "domestic applications",
+      "foundry"
     ],
     "relatedProducts": [
       "ring-tubular-heaters",
@@ -154,47 +164,47 @@
     "images": [
       "/images/products/tubularheater4.jpg"
     ],
-    "shortDescription": "Straight rod tubular heaters with a terminal at each end.",
-    "fullDescription": "Straight tubular heaters with terminals at both ends, used in ovens, dryers and air heating.",
+    "shortDescription": "Straight tube heaters with a wire at each end.",
+    "fullDescription": "A straight metal tube heater used in ovens, dryers and to heat air.",
     "specs": [
       {
-        "label": "Sheath Material",
-        "value": "SS304 / SS321 / SS316 / SS310 / Copper / Inconel / Titanium"
+        "label": "Outer tube",
+        "value": "Stainless steel (SS304, SS321, SS316, SS310), copper, Inconel or titanium"
       },
       {
-        "label": "Element",
-        "value": "80/20 Nickel-Chrome wire"
+        "label": "Heating wire",
+        "value": "Nickel-chrome (80/20)"
       },
       {
-        "label": "Insulation",
-        "value": "High grade MgO (magnesium oxide)"
+        "label": "Inner insulation",
+        "value": "Magnesium oxide (MgO)"
       },
       {
         "label": "Shape",
-        "value": "Straight or bent to requirement"
+        "value": "Straight or bent, as you need"
       }
     ],
     "features": [
-      "80/20 Nickel-Chrome wire to deliver an even heat distribution",
-      "High grade MgO (magnesium oxide) used as internal insulation for best heat transfer",
-      "High thermal conductivity, dielectric strength and longer heater life",
-      "Can be mounted in any position",
-      "Available in a wide variety of shapes, diameters and ratings",
-      "Customizable based on the functional requirement"
+      "Heats evenly",
+      "Passes heat out quickly",
+      "Electrically safe and long lasting",
+      "Can be fitted in any position",
+      "Many shapes, sizes and power ratings",
+      "Made to your needs"
     ],
     "applications": [
-      "Liquid Heating (Water, Oil, Chemical)",
-      "Dies & Manifolds",
-      "Ovens & Dryers",
+      "Heating water, oil and chemicals",
+      "Moulds and metal blocks",
+      "Ovens and dryers",
       "Plastic Industries",
       "Kitchen Equipment",
       "Medical Equipment",
       "Packaging Industries",
-      "Domestic Applications",
+      "Home appliances",
       "Chemical Industries",
       "Food Processing Industries",
       "Air Conditioning Systems",
-      "Foundry"
+      "Metal casting"
     ],
     "keywords": [
       "straight rod heater",
@@ -209,7 +219,12 @@
       "tubuler heater",
       "tubular hetar",
       "SS heater",
-      "industrial heater"
+      "industrial heater",
+      "liquid heating (water, oil, chemical)",
+      "dies & manifolds",
+      "ovens & dryers",
+      "domestic applications",
+      "foundry"
     ],
     "relatedProducts": [
       "ring-tubular-heaters",
@@ -226,38 +241,38 @@
     "images": [
       "/images/originals/35-copy.jpg"
     ],
-    "shortDescription": "Flat spiral tubular elements for hot plates and cooking surfaces.",
-    "fullDescription": "Tubular elements formed into a flat spiral for hot plates, griddles and contact heating.",
+    "shortDescription": "Flat, round heaters for hot plates and cooking.",
+    "fullDescription": "A metal tube heater wound into a flat spiral. It heats whatever sits on it, like a hot plate or griddle.",
     "specs": [
       {
-        "label": "Sheath Material",
-        "value": "SS304 / SS321 / SS316 / SS310 / Copper / Inconel / Titanium"
+        "label": "Outer tube",
+        "value": "Stainless steel (SS304, SS321, SS316, SS310), copper, Inconel or titanium"
       },
       {
-        "label": "Element",
-        "value": "80/20 Nickel-Chrome wire"
+        "label": "Heating wire",
+        "value": "Nickel-chrome (80/20)"
       },
       {
-        "label": "Insulation",
-        "value": "High grade MgO (magnesium oxide)"
+        "label": "Inner insulation",
+        "value": "Magnesium oxide (MgO)"
       },
       {
         "label": "Shape",
-        "value": "Straight or bent to requirement"
+        "value": "Straight or bent, as you need"
       }
     ],
     "features": [
-      "80/20 Nickel-Chrome wire to deliver an even heat distribution",
-      "High grade MgO (magnesium oxide) used as internal insulation for best heat transfer",
-      "High thermal conductivity, dielectric strength and longer heater life",
-      "Can be mounted in any position",
-      "Available in a wide variety of shapes, diameters and ratings",
-      "Customizable based on the functional requirement"
+      "Heats evenly",
+      "Passes heat out quickly",
+      "Electrically safe and long lasting",
+      "Can be fitted in any position",
+      "Many shapes, sizes and power ratings",
+      "Made to your needs"
     ],
     "applications": [
       "Hot Plates",
       "Kitchen Equipment",
-      "Domestic Applications"
+      "Home appliances"
     ],
     "keywords": [
       "hot plate element",
@@ -274,7 +289,8 @@
       "tubuler heater",
       "tubular hetar",
       "SS heater",
-      "industrial heater"
+      "industrial heater",
+      "domestic applications"
     ],
     "relatedProducts": [
       "ring-tubular-heaters",
@@ -291,39 +307,39 @@
     "images": [
       "/images/originals/34-copy.jpg"
     ],
-    "shortDescription": "Flange-mounted immersion elements for kettles, boilers and water heaters.",
-    "fullDescription": "Tubular immersion elements mounted on a flange or threaded fitting for heating water and liquids in kettles, boilers and tanks.",
+    "shortDescription": "Heaters that sit inside water in kettles, boilers and water heaters.",
+    "fullDescription": "A heater that goes into the water or liquid. It has a round plate (flange) or a thread to fix it to the kettle, boiler or tank.",
     "specs": [
       {
-        "label": "Sheath Material",
-        "value": "SS304 / SS321 / SS316 / SS310 / Copper / Inconel / Titanium"
+        "label": "Outer tube",
+        "value": "Stainless steel (SS304, SS321, SS316, SS310), copper, Inconel or titanium"
       },
       {
-        "label": "Element",
-        "value": "80/20 Nickel-Chrome wire"
+        "label": "Heating wire",
+        "value": "Nickel-chrome (80/20)"
       },
       {
-        "label": "Insulation",
-        "value": "High grade MgO (magnesium oxide)"
+        "label": "Inner insulation",
+        "value": "Magnesium oxide (MgO)"
       },
       {
         "label": "Shape",
-        "value": "Straight or bent to requirement"
+        "value": "Straight or bent, as you need"
       }
     ],
     "features": [
-      "80/20 Nickel-Chrome wire to deliver an even heat distribution",
-      "High grade MgO (magnesium oxide) used as internal insulation for best heat transfer",
-      "High thermal conductivity, dielectric strength and longer heater life",
-      "Can be mounted in any position",
-      "Available in a wide variety of shapes, diameters and ratings",
-      "Customizable based on the functional requirement"
+      "Heats evenly",
+      "Passes heat out quickly",
+      "Electrically safe and long lasting",
+      "Can be fitted in any position",
+      "Many shapes, sizes and power ratings",
+      "Made to your needs"
     ],
     "applications": [
       "Water Heaters",
       "Kettles",
       "Boilers",
-      "Liquid Heating"
+      "Heating liquids"
     ],
     "keywords": [
       "immersion heater",
@@ -341,7 +357,8 @@
       "tubuler heater",
       "tubular hetar",
       "SS heater",
-      "industrial heater"
+      "industrial heater",
+      "liquid heating"
     ],
     "relatedProducts": [
       "ring-tubular-heaters",
@@ -358,36 +375,36 @@
     "images": [
       "/images/products/tubularheater7.jpg"
     ],
-    "shortDescription": "Multi-ring tubular elements for ovens and grills.",
-    "fullDescription": "Tubular heaters formed into concentric rings to spread heat evenly across ovens, grills and drying chambers.",
+    "shortDescription": "Heaters with rings inside rings, for ovens and grills.",
+    "fullDescription": "Several round tube heaters, one inside the other, so the heat spreads evenly in ovens, grills and drying rooms.",
     "specs": [
       {
-        "label": "Sheath Material",
-        "value": "SS304 / SS321 / SS316 / SS310 / Copper / Inconel / Titanium"
+        "label": "Outer tube",
+        "value": "Stainless steel (SS304, SS321, SS316, SS310), copper, Inconel or titanium"
       },
       {
-        "label": "Element",
-        "value": "80/20 Nickel-Chrome wire"
+        "label": "Heating wire",
+        "value": "Nickel-chrome (80/20)"
       },
       {
-        "label": "Insulation",
-        "value": "High grade MgO (magnesium oxide)"
+        "label": "Inner insulation",
+        "value": "Magnesium oxide (MgO)"
       },
       {
         "label": "Shape",
-        "value": "Straight or bent to requirement"
+        "value": "Straight or bent, as you need"
       }
     ],
     "features": [
-      "80/20 Nickel-Chrome wire to deliver an even heat distribution",
-      "High grade MgO (magnesium oxide) used as internal insulation for best heat transfer",
-      "High thermal conductivity, dielectric strength and longer heater life",
-      "Can be mounted in any position",
-      "Available in a wide variety of shapes, diameters and ratings",
-      "Customizable based on the functional requirement"
+      "Heats evenly",
+      "Passes heat out quickly",
+      "Electrically safe and long lasting",
+      "Can be fitted in any position",
+      "Many shapes, sizes and power ratings",
+      "Made to your needs"
     ],
     "applications": [
-      "Ovens & Dryers",
+      "Ovens and dryers",
       "Kitchen Equipment",
       "Food Processing Industries"
     ],
@@ -405,7 +422,8 @@
       "tubuler heater",
       "tubular hetar",
       "SS heater",
-      "industrial heater"
+      "industrial heater",
+      "ovens & dryers"
     ],
     "relatedProducts": [
       "ring-tubular-heaters",
@@ -424,39 +442,39 @@
       "/images/originals/16.jpg",
       "/images/originals/15.jpg"
     ],
-    "shortDescription": "Threaded screw-plug immersion heaters with terminal cover for tanks.",
-    "fullDescription": "Hairpin tubular elements fitted on a threaded screw plug with a protective terminal cover, screwed directly into tanks and vessels.",
+    "shortDescription": "Heaters that screw into the side of a tank.",
+    "fullDescription": "Bent tube heaters on a threaded plug, with a cover over the wires. You screw them straight into the tank.",
     "specs": [
       {
-        "label": "Sheath Material",
-        "value": "SS304 / SS321 / SS316 / SS310 / Copper / Inconel / Titanium"
+        "label": "Outer tube",
+        "value": "Stainless steel (SS304, SS321, SS316, SS310), copper, Inconel or titanium"
       },
       {
-        "label": "Element",
-        "value": "80/20 Nickel-Chrome wire"
+        "label": "Heating wire",
+        "value": "Nickel-chrome (80/20)"
       },
       {
-        "label": "Insulation",
-        "value": "High grade MgO (magnesium oxide)"
+        "label": "Inner insulation",
+        "value": "Magnesium oxide (MgO)"
       },
       {
         "label": "Shape",
-        "value": "Straight or bent to requirement"
+        "value": "Straight or bent, as you need"
       }
     ],
     "features": [
-      "80/20 Nickel-Chrome wire to deliver an even heat distribution",
-      "High grade MgO (magnesium oxide) used as internal insulation for best heat transfer",
-      "High thermal conductivity, dielectric strength and longer heater life",
-      "Can be mounted in any position",
-      "Available in a wide variety of shapes, diameters and ratings",
-      "Customizable based on the functional requirement"
+      "Heats evenly",
+      "Passes heat out quickly",
+      "Electrically safe and long lasting",
+      "Can be fitted in any position",
+      "Many shapes, sizes and power ratings",
+      "Made to your needs"
     ],
     "applications": [
       "Water Tanks",
       "Oil Tanks",
       "Chemical Tanks",
-      "Liquid Heating"
+      "Heating liquids"
     ],
     "keywords": [
       "immersion heater",
@@ -475,7 +493,8 @@
       "tubuler heater",
       "tubular hetar",
       "SS heater",
-      "industrial heater"
+      "industrial heater",
+      "liquid heating"
     ],
     "relatedProducts": [
       "ring-tubular-heaters",
@@ -494,36 +513,36 @@
       "/images/originals/21.jpg",
       "/images/originals/tubular-heaters-3.jpg"
     ],
-    "shortDescription": "Finned tubular elements for fast air and gas heating.",
-    "fullDescription": "Tubular elements with steel fins that increase surface area for efficient forced-air and duct heating.",
+    "shortDescription": "Heaters with metal fins, to heat air and gas quickly.",
+    "fullDescription": "Tube heaters with steel fins. The fins touch more air, so moving air heats up faster.",
     "specs": [
       {
-        "label": "Sheath Material",
-        "value": "SS304 / SS321 / SS316 / SS310 / Copper / Inconel / Titanium"
+        "label": "Outer tube",
+        "value": "Stainless steel (SS304, SS321, SS316, SS310), copper, Inconel or titanium"
       },
       {
-        "label": "Element",
-        "value": "80/20 Nickel-Chrome wire"
+        "label": "Heating wire",
+        "value": "Nickel-chrome (80/20)"
       },
       {
-        "label": "Insulation",
-        "value": "High grade MgO (magnesium oxide)"
+        "label": "Inner insulation",
+        "value": "Magnesium oxide (MgO)"
       },
       {
         "label": "Shape",
-        "value": "Straight or bent to requirement"
+        "value": "Straight or bent, as you need"
       }
     ],
     "features": [
-      "80/20 Nickel-Chrome wire to deliver an even heat distribution",
-      "High grade MgO (magnesium oxide) used as internal insulation for best heat transfer",
-      "High thermal conductivity, dielectric strength and longer heater life",
-      "Can be mounted in any position",
-      "Available in a wide variety of shapes, diameters and ratings",
-      "Customizable based on the functional requirement"
+      "Heats evenly",
+      "Passes heat out quickly",
+      "Electrically safe and long lasting",
+      "Can be fitted in any position",
+      "Many shapes, sizes and power ratings",
+      "Made to your needs"
     ],
     "applications": [
-      "Ovens & Dryers",
+      "Ovens and dryers",
       "Air Conditioning Systems",
       "Air Ducts",
       "Packaging Industries"
@@ -544,7 +563,8 @@
       "tubuler heater",
       "tubular hetar",
       "SS heater",
-      "industrial heater"
+      "industrial heater",
+      "ovens & dryers"
     ],
     "relatedProducts": [
       "ring-tubular-heaters",
@@ -561,47 +581,47 @@
     "images": [
       "/images/originals/tubular-heaters-1.jpg"
     ],
-    "shortDescription": "Tubular elements bent into a serpentine grid for wide, even heat.",
-    "fullDescription": "A tubular heater bent back and forth into a flat serpentine grid, covering a large area with even heat.",
+    "shortDescription": "Tube heaters bent into a grid, to heat a wide area evenly.",
+    "fullDescription": "One metal tube bent back and forth into a flat grid, so a large area gets the same heat.",
     "specs": [
       {
-        "label": "Sheath Material",
-        "value": "SS304 / SS321 / SS316 / SS310 / Copper / Inconel / Titanium"
+        "label": "Outer tube",
+        "value": "Stainless steel (SS304, SS321, SS316, SS310), copper, Inconel or titanium"
       },
       {
-        "label": "Element",
-        "value": "80/20 Nickel-Chrome wire"
+        "label": "Heating wire",
+        "value": "Nickel-chrome (80/20)"
       },
       {
-        "label": "Insulation",
-        "value": "High grade MgO (magnesium oxide)"
+        "label": "Inner insulation",
+        "value": "Magnesium oxide (MgO)"
       },
       {
         "label": "Shape",
-        "value": "Straight or bent to requirement"
+        "value": "Straight or bent, as you need"
       }
     ],
     "features": [
-      "80/20 Nickel-Chrome wire to deliver an even heat distribution",
-      "High grade MgO (magnesium oxide) used as internal insulation for best heat transfer",
-      "High thermal conductivity, dielectric strength and longer heater life",
-      "Can be mounted in any position",
-      "Available in a wide variety of shapes, diameters and ratings",
-      "Customizable based on the functional requirement"
+      "Heats evenly",
+      "Passes heat out quickly",
+      "Electrically safe and long lasting",
+      "Can be fitted in any position",
+      "Many shapes, sizes and power ratings",
+      "Made to your needs"
     ],
     "applications": [
-      "Liquid Heating (Water, Oil, Chemical)",
-      "Dies & Manifolds",
-      "Ovens & Dryers",
+      "Heating water, oil and chemicals",
+      "Moulds and metal blocks",
+      "Ovens and dryers",
       "Plastic Industries",
       "Kitchen Equipment",
       "Medical Equipment",
       "Packaging Industries",
-      "Domestic Applications",
+      "Home appliances",
       "Chemical Industries",
       "Food Processing Industries",
       "Air Conditioning Systems",
-      "Foundry"
+      "Metal casting"
     ],
     "keywords": [
       "grid heater",
@@ -617,7 +637,12 @@
       "tubuler heater",
       "tubular hetar",
       "SS heater",
-      "industrial heater"
+      "industrial heater",
+      "liquid heating (water, oil, chemical)",
+      "dies & manifolds",
+      "ovens & dryers",
+      "domestic applications",
+      "foundry"
     ],
     "relatedProducts": [
       "ring-tubular-heaters",
@@ -634,47 +659,47 @@
     "images": [
       "/images/originals/17.jpg"
     ],
-    "shortDescription": "Hairpin tubular elements bent to shape for tanks and equipment.",
-    "fullDescription": "U-shaped (hairpin) tubular heaters bent to the angle your equipment needs.",
+    "shortDescription": "U-shaped tube heaters, bent to fit tanks and machines.",
+    "fullDescription": "A metal tube heater in a U shape, bent to the angle your equipment needs.",
     "specs": [
       {
-        "label": "Sheath Material",
-        "value": "SS304 / SS321 / SS316 / SS310 / Copper / Inconel / Titanium"
+        "label": "Outer tube",
+        "value": "Stainless steel (SS304, SS321, SS316, SS310), copper, Inconel or titanium"
       },
       {
-        "label": "Element",
-        "value": "80/20 Nickel-Chrome wire"
+        "label": "Heating wire",
+        "value": "Nickel-chrome (80/20)"
       },
       {
-        "label": "Insulation",
-        "value": "High grade MgO (magnesium oxide)"
+        "label": "Inner insulation",
+        "value": "Magnesium oxide (MgO)"
       },
       {
         "label": "Shape",
-        "value": "Straight or bent to requirement"
+        "value": "Straight or bent, as you need"
       }
     ],
     "features": [
-      "80/20 Nickel-Chrome wire to deliver an even heat distribution",
-      "High grade MgO (magnesium oxide) used as internal insulation for best heat transfer",
-      "High thermal conductivity, dielectric strength and longer heater life",
-      "Can be mounted in any position",
-      "Available in a wide variety of shapes, diameters and ratings",
-      "Customizable based on the functional requirement"
+      "Heats evenly",
+      "Passes heat out quickly",
+      "Electrically safe and long lasting",
+      "Can be fitted in any position",
+      "Many shapes, sizes and power ratings",
+      "Made to your needs"
     ],
     "applications": [
-      "Liquid Heating (Water, Oil, Chemical)",
-      "Dies & Manifolds",
-      "Ovens & Dryers",
+      "Heating water, oil and chemicals",
+      "Moulds and metal blocks",
+      "Ovens and dryers",
       "Plastic Industries",
       "Kitchen Equipment",
       "Medical Equipment",
       "Packaging Industries",
-      "Domestic Applications",
+      "Home appliances",
       "Chemical Industries",
       "Food Processing Industries",
       "Air Conditioning Systems",
-      "Foundry"
+      "Metal casting"
     ],
     "keywords": [
       "U type heater",
@@ -689,7 +714,12 @@
       "tubuler heater",
       "tubular hetar",
       "SS heater",
-      "industrial heater"
+      "industrial heater",
+      "liquid heating (water, oil, chemical)",
+      "dies & manifolds",
+      "ovens & dryers",
+      "domestic applications",
+      "foundry"
     ],
     "relatedProducts": [
       "ring-tubular-heaters",
@@ -706,21 +736,21 @@
     "images": [
       "/images/originals/dsc-0087.jpg"
     ],
-    "shortDescription": "Tubular heating elements cast into an aluminium plate for even surface heat.",
-    "fullDescription": "Tubular heating elements cast inside an aluminium plate, giving uniform heat across the plate surface. Made to the size, wattage and voltage you need.",
+    "shortDescription": "A flat aluminium plate with the heater inside it.",
+    "fullDescription": "The heater is sealed inside an aluminium plate, so the whole plate gets evenly hot. Made in the size and power you need.",
     "specs": [
       {
-        "label": "Construction",
-        "value": "Tubular element cast in aluminium"
+        "label": "How it is made",
+        "value": "Tube heater sealed in aluminium"
       },
       {
-        "label": "Size / Wattage / Voltage",
-        "value": "As per customer specification"
+        "label": "Size and power",
+        "value": "Made to your needs"
       }
     ],
     "features": [],
     "applications": [
-      "Platens",
+      "Heated metal plates",
       "Sealing Machines",
       "Hot Plates"
     ],
@@ -739,7 +769,8 @@
       "tubuler heater",
       "tubular hetar",
       "SS heater",
-      "industrial heater"
+      "industrial heater",
+      "platens"
     ],
     "relatedProducts": [
       "ring-tubular-heaters",
@@ -756,22 +787,22 @@
     "images": [
       "/images/originals/img-9441.jpg"
     ],
-    "shortDescription": "Immersion heaters with PTFE / PVDF protected elements for corrosive liquids and plating tanks.",
-    "fullDescription": "Immersion heaters whose heating elements are protected by fluoropolymer (PTFE / PVDF) tubes, mounted on a plastic head, for acids and other corrosive solutions in plating and chemical tanks. Made to the length, wattage and voltage you need.",
+    "shortDescription": "Heaters for acids and strong chemicals, covered in special plastic.",
+    "fullDescription": "The heating parts sit inside plastic tubes (PTFE or PVDF) that acids do not damage. Used in plating and chemical tanks. Made in the length and power you need.",
     "specs": [
       {
-        "label": "Element Protection",
-        "value": "PTFE / PVDF (fluoropolymer)"
+        "label": "Protective cover",
+        "value": "Acid-resistant plastic (PTFE or PVDF)"
       },
       {
-        "label": "Length / Wattage / Voltage",
-        "value": "As per customer specification"
+        "label": "Length and power",
+        "value": "Made to your needs"
       }
     ],
     "features": [],
     "applications": [
       "Chemical Tanks",
-      "Electroplating",
+      "Metal plating",
       "Acid Baths"
     ],
     "keywords": [
@@ -794,7 +825,8 @@
       "tubuler heater",
       "tubular hetar",
       "SS heater",
-      "industrial heater"
+      "industrial heater",
+      "electroplating"
     ],
     "relatedProducts": [
       "ring-tubular-heaters",
@@ -812,37 +844,36 @@
       "/images/originals/low-high-density-cartridge-heaters.jpg",
       "/images/products/main-image3.jpg"
     ],
-    "shortDescription": "Economical cartridge heaters for localized heating in dies, moulds and platens.",
-    "fullDescription": "Low density cartridge heaters are used for localized heating in dies, moulds, platens, packing machinery and all other types of process machinery.",
+    "shortDescription": "Low-cost rod heaters that fit inside a hole to heat one spot.",
+    "fullDescription": "Rod-shaped heaters for heating one area of a mould, metal plate, packing machine or other machine.",
     "specs": [
       {
-        "label": "Sheath",
-        "value": "SS304 / Brass"
+        "label": "Outer tube",
+        "value": "Stainless steel (SS304) or brass"
       },
       {
-        "label": "Element",
-        "value": "Nickel-Chrome wire"
+        "label": "Heating wire",
+        "value": "Nickel-chrome"
       },
       {
-        "label": "Diameter / Wattage / Voltage",
-        "value": "Any, as required"
+        "label": "Size and power",
+        "value": "Made to your needs"
       }
     ],
     "features": [
-      "Available in SS304 and Brass sheath",
-      "Uniform heat distribution",
-      "Made with nickel-chrome wire",
-      "Most economical",
-      "Available in any diameter, wattage and voltage"
+      "Stainless steel or brass tube",
+      "Heats evenly",
+      "Lowest cost",
+      "Any size and power"
     ],
     "applications": [
       "Shoe Making Machinery",
-      "Injection and Blow Moulding",
+      "Plastic moulding",
       "Packaging Machinery",
       "Processing Machinery",
-      "Extruders",
-      "Hot Plates, Moulds and Dies",
-      "Heating of Manifolds",
+      "Plastic pipe and profile machines (extruders)",
+      "Hot plates and moulds",
+      "Mould feeding blocks (manifolds)",
       "Food Processing Units"
     ],
     "keywords": [
@@ -857,7 +888,11 @@
       "insertion heater",
       "mould heater",
       "die heater",
-      "finger heater"
+      "finger heater",
+      "injection and blow moulding",
+      "extruders",
+      "hot plates, moulds and dies",
+      "heating of manifolds"
     ],
     "relatedProducts": [
       "high-density-cartridge-heaters",
@@ -875,40 +910,40 @@
       "/images/originals/61.jpg",
       "/images/products/cartridgeheaters3.jpg"
     ],
-    "shortDescription": "Swaged, high watt density cartridges — among the most versatile heaters in manufacturing.",
-    "fullDescription": "High density cartridge heaters are among the most versatile and widely used cartridge heaters throughout the manufacturing industries.",
+    "shortDescription": "Strong rod heaters that give a lot of heat from a small size.",
+    "fullDescription": "One of the most widely used rod heaters in factories. The metal is pressed tight around the heater, so heat comes out fast.",
     "specs": [
       {
-        "label": "Sheath",
-        "value": "SS304 / SS316"
+        "label": "Outer tube",
+        "value": "Stainless steel (SS304 or SS316)"
       },
       {
-        "label": "Insulation",
-        "value": "High purity MgO"
+        "label": "Inner insulation",
+        "value": "Magnesium oxide (MgO)"
       },
       {
-        "label": "Construction",
-        "value": "Swaged"
+        "label": "How it is made",
+        "value": "Metal pressed tight around the heater (swaged)"
       },
       {
-        "label": "Diameter / Wattage / Voltage",
-        "value": "Any, as required"
+        "label": "Size and power",
+        "value": "Made to your needs"
       }
     ],
     "features": [
-      "Available in SS304 and SS316 outer sheath",
-      "Designed for high watt density",
-      "High purity MgO insulation assures high dielectric strength and fast heat transfer",
-      "Swaging increases thermal conductivity and uniform heat transfer",
-      "Shock and vibration resistant",
-      "Available in any diameter, wattage and voltage"
+      "Stainless steel tube",
+      "Gives a lot of heat from a small size",
+      "Electrically safe, and heats up fast",
+      "Pressed tight, so heat comes out fast and evenly",
+      "Not harmed by knocks and shaking",
+      "Any size and power"
     ],
     "applications": [
       "Packaging Machinery",
-      "Dies and Moulds",
+      "Moulds",
       "Food Processing Units",
-      "Plastic and Polymer Processing Units",
-      "Hot Runner Bushings",
+      "Plastic factories",
+      "Moulding nozzle parts",
       "Shoe Making Units"
     ],
     "keywords": [
@@ -923,7 +958,10 @@
       "insertion heater",
       "mould heater",
       "die heater",
-      "finger heater"
+      "finger heater",
+      "dies and moulds",
+      "plastic and polymer processing units",
+      "hot runner bushings"
     ],
     "relatedProducts": [
       "low-density-cartridge-heaters",
@@ -940,33 +978,33 @@
     "images": [
       "/images/originals/64.jpg"
     ],
-    "shortDescription": "Easy-to-fix split sheath cartridges that pack maximum watts into a small length.",
-    "fullDescription": "Split type cartridge heaters in SS304 and SS316 sheaths, designed as per customer specification for uniform heat transfer and easy fixing.",
+    "shortDescription": "Rod heaters with a split tube: easy to fit, with high power in a short length.",
+    "fullDescription": "Rod heaters with a split steel tube. They are easy to fit, heat evenly and are made to your size.",
     "specs": [
       {
-        "label": "Sheath",
-        "value": "SS304 / SS316"
+        "label": "Outer tube",
+        "value": "Stainless steel (SS304 or SS316)"
       },
       {
         "label": "Design",
-        "value": "As per customer specification"
+        "value": "Made to your needs"
       }
     ],
     "features": [
-      "Available in SS304 and SS316 sheath",
-      "Uniform heat transfer",
-      "Easy to fix",
-      "High dielectric strength",
-      "Maximum watts accommodated in small length",
-      "Designed as per customer specification",
-      "Longer life"
+      "Stainless steel tube",
+      "Heats evenly",
+      "Easy to fit",
+      "Electrically safe",
+      "High power in a short length",
+      "Made to your needs",
+      "Long lasting"
     ],
     "applications": [
-      "Die Core Machines",
+      "Mould core machines",
       "Packaging Machinery",
-      "Injection and Blow Moulding Machines",
-      "Extruders",
-      "Foundry",
+      "Plastic moulding machines",
+      "Plastic pipe and profile machines (extruders)",
+      "Metal casting",
       "Plastic Processing Machines"
     ],
     "keywords": [
@@ -981,7 +1019,11 @@
       "insertion heater",
       "mould heater",
       "die heater",
-      "finger heater"
+      "finger heater",
+      "die core machines",
+      "injection and blow moulding machines",
+      "extruders",
+      "foundry"
     ],
     "relatedProducts": [
       "low-density-cartridge-heaters",
@@ -998,12 +1040,12 @@
     "images": [
       "/images/originals/ceramic-heaters.jpg"
     ],
-    "shortDescription": "Ceramic-bodied heaters for dryers, ovens and printing machines.",
-    "fullDescription": "Ceramic cartridge heaters for dryers, ovens, printing and packaging machines, built to customer requirements.",
+    "shortDescription": "Rod heaters made with ceramic, for dryers, ovens and printing machines.",
+    "fullDescription": "Ceramic rod heaters for dryers, ovens, printing and packing machines, made to your size.",
     "specs": [
       {
         "label": "Design",
-        "value": "As per customer specification"
+        "value": "Made to your needs"
       }
     ],
     "features": [],
@@ -1045,29 +1087,29 @@
       "/images/originals/mica-band-heaters.jpg",
       "/images/products/bandheater1.jpg"
     ],
-    "shortDescription": "The most economical band heater, with excellent dielectric strength.",
-    "fullDescription": "Mica band heaters are widely used to heat moulds, dies and nozzles. They are the most economical compared with other heaters and provide excellent thermal conductivity, as heat transfers by conduction.",
+    "shortDescription": "The lowest-cost ring heater. It clamps around a pipe or barrel.",
+    "fullDescription": "A metal ring heater for moulds and nozzles. It touches the surface directly, so the heat passes across well. Mica, a natural mineral, keeps the electricity safely inside.",
     "specs": [
       {
-        "label": "Heat Transfer",
-        "value": "Conduction"
+        "label": "How it heats",
+        "value": "By direct contact"
       },
       {
-        "label": "Holes & Cutouts",
-        "value": "Customizable"
+        "label": "Holes and cut-outs",
+        "value": "Made to your needs"
       }
     ],
     "features": [
-      "Most economical",
-      "Holes and cutouts can be customized",
-      "Excellent dielectric strength"
+      "Lowest cost",
+      "Holes and cut-outs where you need them",
+      "Electrically safe"
     ],
     "applications": [
       "Plastic Industries",
-      "Moulding Machines (Injection and Blow Moulding)",
-      "Barrels and Dies",
+      "Plastic moulding machines",
+      "Machine barrels and moulds",
       "Rubber Industries",
-      "Extruders"
+      "Plastic pipe and profile machines (extruders)"
     ],
     "keywords": [
       "mica heater",
@@ -1079,7 +1121,10 @@
       "extruder heater",
       "injection moulding heater",
       "collar heater",
-      "bend heater"
+      "bend heater",
+      "moulding machines (injection and blow moulding)",
+      "barrels and dies",
+      "extruders"
     ],
     "relatedProducts": [
       "ceramic-band-heaters",
@@ -1096,47 +1141,47 @@
       "/images/originals/59.jpg",
       "/images/products/bandheater4.jpg"
     ],
-    "shortDescription": "Steatite ceramic band heaters with built-in insulation for power saving.",
-    "fullDescription": "Ceramic band heaters are fitted with nickel-chrome resistance wire for long-term performance and lower power consumption. They use steatite ceramic for high thermal conductivity, and the outer sheath is made of SS304.",
+    "shortDescription": "Ring heaters with ceramic inside, which keeps the heat in and saves power.",
+    "fullDescription": "A ring heater with a nickel-chrome heating wire set in ceramic, and a stainless steel (SS304) cover. The ceramic helps it last long and use less power.",
     "specs": [
       {
-        "label": "Operating Temperature",
+        "label": "Working temperature",
         "value": "Up to 300°C"
       },
       {
-        "label": "Element",
-        "value": "Nickel-Chrome resistance wire"
+        "label": "Heating wire",
+        "value": "Nickel-chrome"
       },
       {
-        "label": "Insulation",
-        "value": "Steatite ceramic"
+        "label": "Inner insulation",
+        "value": "Ceramic (steatite)"
       },
       {
-        "label": "Outer Sheath",
-        "value": "SS304"
+        "label": "Outer cover",
+        "value": "Stainless steel (SS304)"
       },
       {
-        "label": "Terminal Leads",
-        "value": "As per customer specification"
+        "label": "Wires",
+        "value": "Made to your needs"
       }
     ],
     "features": [
-      "Built-in thermal insulation for power saving",
-      "Longer life",
-      "Easy installation",
-      "Uniform temperature",
-      "Holes and cutout arrangements can be customized",
-      "Output terminal leads as per customer specification",
-      "Higher operating temperature up to 300°C",
+      "Keeps heat in, so it uses less power",
+      "Long lasting",
+      "Easy to fit",
+      "Heats evenly",
+      "Holes and cut-outs where you need them",
+      "Wires made to your needs",
+      "Works at up to 300°C",
       "Leak proof"
     ],
     "applications": [
       "Plastic Industries",
-      "Injection and Blow Moulding Machinery",
-      "Barrels and Dies",
-      "Blown Film",
+      "Plastic moulding machines",
+      "Machine barrels and moulds",
+      "Plastic film making",
       "Rubber Machinery",
-      "Extruders"
+      "Plastic pipe and profile machines (extruders)"
     ],
     "keywords": [
       "ceramic band",
@@ -1148,7 +1193,11 @@
       "extruder heater",
       "injection moulding heater",
       "collar heater",
-      "bend heater"
+      "bend heater",
+      "injection and blow moulding machinery",
+      "barrels and dies",
+      "blown film",
+      "extruders"
     ],
     "relatedProducts": [
       "mica-band-heaters",
@@ -1166,20 +1215,20 @@
       "/images/products/bandheater6.jpg",
       "/images/products/main-image9.jpg"
     ],
-    "shortDescription": "Mica band heaters sealed in a brass sheath for nozzles and small barrels.",
-    "fullDescription": "Mica band heaters sealed in a brass outer sheath, made to the size, wattage and voltage you need.",
+    "shortDescription": "Small brass ring heaters for nozzles and thin barrels.",
+    "fullDescription": "Ring heaters sealed inside a brass cover, made in the size and power you need.",
     "specs": [
       {
-        "label": "Outer Sheath",
+        "label": "Outer cover",
         "value": "Brass"
       },
       {
-        "label": "Insulation",
-        "value": "Mica"
+        "label": "Inner insulation",
+        "value": "Mica (a natural mineral)"
       },
       {
-        "label": "Size / Wattage / Voltage",
-        "value": "As per customer specification"
+        "label": "Size and power",
+        "value": "Made to your needs"
       }
     ],
     "features": [],
@@ -1214,40 +1263,39 @@
       "/images/products/main-image5.jpg",
       "/images/originals/41.jpg"
     ],
-    "shortDescription": "Open-pitch coil heaters that stretch over nozzles and round parts.",
-    "fullDescription": "Coil heaters have a small diameter but great heating power. They are particularly suitable for hot runner systems in the plastic industry and many other thermal processes where high electrical heating performance is required in the tightest of spaces. Coil heaters can be wound or bent to nearly any geometric form, so they adapt closely to the surfaces being heated.",
+    "shortDescription": "Heaters shaped like a spring, which stretch over nozzles and round parts.",
+    "fullDescription": "Thin but powerful heaters for tight spaces, mostly on machines that mould plastic. They bend to almost any shape, so they sit close to the part they heat.",
     "specs": [
       {
-        "label": "Operating Temperature",
+        "label": "Working temperature",
         "value": "450°C"
       },
       {
-        "label": "Standard Sizes",
+        "label": "Standard sizes",
         "value": "3 x 3 mm, 3.3 x 3.3 mm, 2.2 x 4.2 mm"
       },
       {
-        "label": "Thermocouple",
+        "label": "Temperature sensor",
         "value": "J or K type"
       },
       {
-        "label": "Sleeve Option",
-        "value": "Inner & outer SS cover"
+        "label": "Cover option",
+        "value": "Steel cover inside and outside"
       }
     ],
     "features": [
-      "Operating temperature 450°C",
-      "Readily conforms to surface",
-      "High thermal conductivity",
-      "Fast response and quick heat transfer",
-      "Longer heater life",
-      "Also available with inner & outer SS cover (sleeve type) for even heat distribution",
-      "Standard sizes: square 3 x 3 mm, 3.3 x 3.3 mm, 2.2 x 4.2 mm",
-      "Available with J or K type thermocouple for high resolution temperature"
+      "Works at 450°C",
+      "Bends to fit closely",
+      "Passes heat out quickly",
+      "Heats up fast",
+      "Long lasting",
+      "Also comes with a steel cover inside and outside",
+      "Can come with a temperature sensor"
     ],
     "applications": [
-      "Moulds and Dies",
-      "Hot Runner Nozzles",
-      "Injection Moulding Machines"
+      "Moulds",
+      "Moulding nozzles (hot runner)",
+      "Plastic moulding machines"
     ],
     "keywords": [
       "spring heater",
@@ -1258,7 +1306,10 @@
       "hot runner coil",
       "micro coil heater",
       "coil element",
-      "coil hetar"
+      "coil hetar",
+      "moulds and dies",
+      "hot runner nozzles",
+      "injection moulding machines"
     ],
     "relatedProducts": [
       "compact-coil-heaters"
@@ -1274,40 +1325,39 @@
       "/images/originals/57.jpg",
       "/images/products/coilheaters2.jpg"
     ],
-    "shortDescription": "Tightly wound coil heaters for maximum power in a short length.",
-    "fullDescription": "Coil heaters have a small diameter but great heating power. They are particularly suitable for hot runner systems in the plastic industry and many other thermal processes where high electrical heating performance is required in the tightest of spaces. Coil heaters can be wound or bent to nearly any geometric form, so they adapt closely to the surfaces being heated.",
+    "shortDescription": "Tightly wound coil heaters that give high power in a short length.",
+    "fullDescription": "Thin but powerful heaters for tight spaces, mostly on machines that mould plastic. They bend to almost any shape, so they sit close to the part they heat.",
     "specs": [
       {
-        "label": "Operating Temperature",
+        "label": "Working temperature",
         "value": "450°C"
       },
       {
-        "label": "Standard Sizes",
+        "label": "Standard sizes",
         "value": "3 x 3 mm, 3.3 x 3.3 mm, 2.2 x 4.2 mm"
       },
       {
-        "label": "Thermocouple",
+        "label": "Temperature sensor",
         "value": "J or K type"
       },
       {
-        "label": "Sleeve Option",
-        "value": "Inner & outer SS cover"
+        "label": "Cover option",
+        "value": "Steel cover inside and outside"
       }
     ],
     "features": [
-      "Operating temperature 450°C",
-      "Readily conforms to surface",
-      "High thermal conductivity",
-      "Fast response and quick heat transfer",
-      "Longer heater life",
-      "Also available with inner & outer SS cover (sleeve type) for even heat distribution",
-      "Standard sizes: square 3 x 3 mm, 3.3 x 3.3 mm, 2.2 x 4.2 mm",
-      "Available with J or K type thermocouple for high resolution temperature"
+      "Works at 450°C",
+      "Bends to fit closely",
+      "Passes heat out quickly",
+      "Heats up fast",
+      "Long lasting",
+      "Also comes with a steel cover inside and outside",
+      "Can come with a temperature sensor"
     ],
     "applications": [
-      "Moulds and Dies",
-      "Hot Runner Nozzles",
-      "Injection Moulding Machines"
+      "Moulds",
+      "Moulding nozzles (hot runner)",
+      "Plastic moulding machines"
     ],
     "keywords": [
       "tight coil heater",
@@ -1319,7 +1369,10 @@
       "hot runner coil",
       "micro coil heater",
       "coil element",
-      "coil hetar"
+      "coil hetar",
+      "moulds and dies",
+      "hot runner nozzles",
+      "injection moulding machines"
     ],
     "relatedProducts": [
       "spring-coil-heaters"
@@ -1336,22 +1389,22 @@
       "/images/originals/77.jpg",
       "/images/products/main-image1.jpg"
     ],
-    "shortDescription": "Coil heaters sealed in a stainless steel sleeve for hot runner nozzles.",
-    "fullDescription": "Sleeve type coil heaters for hot runner nozzles, with a stainless steel sleeve for even heat distribution around the nozzle.",
+    "shortDescription": "Coil heaters inside a steel cover, for plastic moulding nozzles.",
+    "fullDescription": "A coil heater with a stainless steel cover that spreads the heat evenly around the nozzle.",
     "specs": [
       {
         "label": "Type",
-        "value": "Sleeve type coil heater"
+        "value": "Coil heater in a steel cover"
       },
       {
         "label": "Size",
-        "value": "As per customer specification"
+        "value": "Made to your needs"
       }
     ],
     "features": [],
     "applications": [
-      "Hot Runner Nozzles",
-      "Injection Moulding Machines"
+      "Moulding nozzles (hot runner)",
+      "Plastic moulding machines"
     ],
     "keywords": [
       "sleeve heater",
@@ -1361,7 +1414,9 @@
       "hot runner heater",
       "nozzle heater",
       "hot runner nozzle",
-      "injection mould nozzle heater"
+      "injection mould nozzle heater",
+      "hot runner nozzles",
+      "injection moulding machines"
     ],
     "relatedProducts": [
       "hot-runner-nozzle-with-coil-heater"
@@ -1376,18 +1431,18 @@
     "images": [
       "/images/originals/55.jpg"
     ],
-    "shortDescription": "Hot runner nozzle supplied with a fitted coil heater and thermocouple.",
-    "fullDescription": "A complete hot runner nozzle with a coil heater and thermocouple fitted, ready to install in the mould.",
+    "shortDescription": "A moulding nozzle with its heater and temperature sensor already fitted.",
+    "fullDescription": "The nozzle that feeds hot plastic into a mould. It comes complete with a heater and a temperature sensor, ready to fit.",
     "specs": [
       {
-        "label": "Size / Wattage / Voltage",
-        "value": "As per customer specification"
+        "label": "Size and power",
+        "value": "Made to your needs"
       }
     ],
     "features": [],
     "applications": [
-      "Hot Runner Systems",
-      "Injection Moulding Machines"
+      "Hot runner moulds",
+      "Plastic moulding machines"
     ],
     "keywords": [
       "hot runner nozzle",
@@ -1397,7 +1452,9 @@
       "hot runner heater",
       "nozzle heater",
       "sleeve heater",
-      "injection mould nozzle heater"
+      "injection mould nozzle heater",
+      "hot runner systems",
+      "injection moulding machines"
     ],
     "relatedProducts": [
       "sleeve-type-coil-heaters"
@@ -1413,27 +1470,26 @@
       "/images/products/mainfoldheater1.jpg",
       "/images/products/main-image6.jpg"
     ],
-    "shortDescription": "Easy-to-bend heaters shaped to your manifold for balanced melt flow.",
-    "fullDescription": "In hot runner systems, temperature uniformity is critical to ensure balanced melt flow for part-to-part consistency and to prevent runner obstructions and material degradation. Processors also gain production efficiency from the precise thermal profile, along with shorter cycle times, less material scrap and lower overall system costs.",
+    "shortDescription": "Bendable heaters, shaped to keep plastic hot and flowing evenly in a mould.",
+    "fullDescription": "In plastic moulding, every part of the mould must stay at the same heat. This heater does that, so each piece comes out the same, with less waste and in less time.",
     "specs": [
       {
-        "label": "Sheath Diameter",
+        "label": "Tube thickness",
         "value": "6 mm, 6.5 mm, 7 mm, 8 mm, 8.5 mm"
       },
       {
         "label": "Shape",
-        "value": "As per customer requirement"
+        "value": "Made to your needs"
       }
     ],
     "features": [
-      "Outer sheath diameters of 6 mm, 6.5 mm, 7 mm, 8 mm and 8.5 mm",
-      "Shape as per customer requirement",
+      "Made to your shape",
       "Easy to bend",
-      "Efficient heat transfer"
+      "Passes heat out well"
     ],
     "applications": [
-      "Hot Runner Systems",
-      "Moulds and Dies"
+      "Hot runner moulds",
+      "Moulds"
     ],
     "keywords": [
       "manifold element",
@@ -1441,7 +1497,9 @@
       "manifold heater",
       "mainfold heater",
       "hot runner manifold",
-      "bent tubular heater"
+      "bent tubular heater",
+      "hot runner systems",
+      "moulds and dies"
     ],
     "relatedProducts": [
       "manifold-plate-heaters"
@@ -1456,27 +1514,26 @@
     "images": [
       "/images/originals/42.jpg"
     ],
-    "shortDescription": "Manifold heater pressed into the grooves of a hot runner manifold plate.",
-    "fullDescription": "A manifold heater bent to the groove profile and pressed into the hot runner manifold plate for uniform melt temperature.",
+    "shortDescription": "A steel plate with the heater pressed into its grooves.",
+    "fullDescription": "The heater is bent to match the grooves and pressed into the plate, so the melted plastic stays at one temperature.",
     "specs": [
       {
-        "label": "Sheath Diameter",
+        "label": "Tube thickness",
         "value": "6 mm, 6.5 mm, 7 mm, 8 mm, 8.5 mm"
       },
       {
         "label": "Shape",
-        "value": "As per customer requirement"
+        "value": "Made to your needs"
       }
     ],
     "features": [
-      "Outer sheath diameters of 6 mm, 6.5 mm, 7 mm, 8 mm and 8.5 mm",
-      "Shape as per customer requirement",
+      "Made to your shape",
       "Easy to bend",
-      "Efficient heat transfer"
+      "Passes heat out well"
     ],
     "applications": [
-      "Hot Runner Systems",
-      "Moulds and Dies"
+      "Hot runner moulds",
+      "Moulds"
     ],
     "keywords": [
       "manifold block heater",
@@ -1486,7 +1543,9 @@
       "mainfold heater",
       "hot runner manifold",
       "bent tubular heater",
-      "manifold element"
+      "manifold element",
+      "hot runner systems",
+      "moulds and dies"
     ],
     "relatedProducts": [
       "manifold-heaters"
@@ -1501,25 +1560,25 @@
     "images": [
       "/images/originals/67.jpg"
     ],
-    "shortDescription": "The fastest form of heat — short wave IR emitters for demanding applications.",
-    "fullDescription": "Infrared heat is transmitted directly as electromagnetic rays at approximately 300,000 km/sec — the speed of light. It is therefore not only the fastest form of heat but is also suitable for demanding applications such as vacuum technology and clean room conditions. Infrared heat is particularly economical on energy because it acts quickly and directly on products.",
+    "shortDescription": "The fastest kind of heat. It warms with rays, like sunlight.",
+    "fullDescription": "These lamps send out heat as infrared rays, so they warm the product directly and at once. This saves energy. They also suit clean rooms and vacuum equipment.",
     "specs": [
       {
-        "label": "Holder Options",
-        "value": "Small round ceramic cap / Big round ceramic cap / Tall rod type holder / Rectangular ceramic cap"
+        "label": "End holders",
+        "value": "Small round, big round, tall rod or rectangular, in ceramic"
       }
     ],
     "features": [],
     "applications": [
-      "PET Preform Heating in Stretch Blow Moulding",
+      "Making plastic bottles",
       "Paint Booths",
-      "Rubber Coating Drying",
-      "Soldering & Fusing in PCB Industries",
-      "Printing Ink Drying in Offset Machines",
-      "Powder Coating Curing",
-      "Paper Coating Drying",
-      "All Types of Lamination",
-      "Screen Printing Curing on T-Shirts and Textiles"
+      "Drying rubber coatings",
+      "Soldering circuit boards",
+      "Drying printing ink",
+      "Baking powder coating",
+      "Drying coated paper",
+      "Lamination",
+      "Drying prints on T-shirts and cloth"
     ],
     "keywords": [
       "short wave IR",
@@ -1535,7 +1594,15 @@
       "halogen heater",
       "infra red heater",
       "radiant heater",
-      "drying lamp"
+      "drying lamp",
+      "pet preform heating in stretch blow moulding",
+      "rubber coating drying",
+      "soldering & fusing in pcb industries",
+      "printing ink drying in offset machines",
+      "powder coating curing",
+      "paper coating drying",
+      "all types of lamination",
+      "screen printing curing on t-shirts and textiles"
     ],
     "relatedProducts": [
       "ceramic-infrared-heaters",
@@ -1553,24 +1620,24 @@
       "/images/originals/glass-heaters.jpg",
       "/images/products/glassheaters2.jpg"
     ],
-    "shortDescription": "Glazed ceramic emitters with a firmly burnt-in coil for high radiant efficiency.",
-    "fullDescription": "Ceramic infrared heaters are designed to produce maximum heat output. They are built with a firmly burnt-in heating coil of highly heat-proof resistance wire. Longer service life is achieved because the heater resistance stays constant over the whole temperature range, and the glaze has excellent radiation properties for very high radiant efficiency.",
+    "shortDescription": "Ceramic plates that give off strong, steady heat without touching.",
+    "fullDescription": "The heating wire is baked into a glazed ceramic plate. It sends out heat as rays, stays steady while hot, and lasts long.",
     "specs": [
       {
-        "label": "Full Length Model",
+        "label": "Full size",
         "value": "244 x 60 mm, 100 – 250 W"
       },
       {
-        "label": "Half Length Model",
+        "label": "Half size",
         "value": "122 x 60 mm, 50 – 125 W"
       }
     ],
     "features": [],
     "applications": [
-      "Thermoforming and Vacuum Forming Machines",
-      "PVC Pipe Belling / Socket Machines",
-      "Hot Stamping Machines",
-      "Shrink Packaging"
+      "Shaping plastic sheets",
+      "Widening PVC pipe ends",
+      "Hot stamping",
+      "Shrink wrapping"
     ],
     "keywords": [
       "ceramic IR heater",
@@ -1586,7 +1653,11 @@
       "halogen heater",
       "infra red heater",
       "radiant heater",
-      "drying lamp"
+      "drying lamp",
+      "thermoforming and vacuum forming machines",
+      "pvc pipe belling / socket machines",
+      "hot stamping machines",
+      "shrink packaging"
     ],
     "relatedProducts": [
       "short-wave-infrared-heaters",
@@ -1604,11 +1675,11 @@
       "/images/products/glassheaters5.jpg",
       "/images/products/main-image4.jpg"
     ],
-    "shortDescription": "Quartz infrared heaters in 8–19 mm diameters and 300–1500 mm lengths.",
-    "fullDescription": "Medium wave quartz infrared glass heaters, fitted with a specially designed heating coil to ensure longer life with low maintenance.",
+    "shortDescription": "Glass tube heaters, 8 to 19 mm thick and 300 to 1500 mm long.",
+    "fullDescription": "Heaters made from quartz glass tubes with a special heating wire. They last long and need little care.",
     "specs": [
       {
-        "label": "Diameter",
+        "label": "Tube thickness",
         "value": "8 mm, 10 mm, 12 mm, 15 mm, 19 mm"
       },
       {
@@ -1616,22 +1687,20 @@
         "value": "300 mm to 1500 mm"
       },
       {
-        "label": "Mounting",
-        "value": "Horizontal position only"
+        "label": "Position",
+        "value": "Flat (horizontal) only"
       }
     ],
     "features": [
-      "Available in diameters of 8, 10, 12, 15 and 19 mm",
-      "Available in lengths from 300 mm to 1500 mm",
-      "Can be used only in horizontal position",
-      "Specially designed heating coil for longer life",
-      "Low maintenance"
+      "Must be fitted flat (horizontal)",
+      "Long lasting",
+      "Needs little care"
     ],
     "applications": [
-      "Shrink Packaging Machines",
-      "Lamination Industries",
-      "Drying Textiles",
-      "Curing Rubber"
+      "Shrink wrapping machines",
+      "Lamination",
+      "Drying cloth",
+      "Hardening rubber"
     ],
     "keywords": [
       "quartz heater",
@@ -1645,7 +1714,11 @@
       "halogen heater",
       "infra red heater",
       "radiant heater",
-      "drying lamp"
+      "drying lamp",
+      "shrink packaging machines",
+      "lamination industries",
+      "drying textiles",
+      "curing rubber"
     ],
     "relatedProducts": [
       "short-wave-infrared-heaters",
@@ -1662,11 +1735,11 @@
     "images": [
       "/images/products/glassheaters3.jpg"
     ],
-    "shortDescription": "Quartz infrared tubes mounted in a ready-to-fit housing.",
-    "fullDescription": "Quartz infrared heating tubes assembled in a metal housing with reflector, ready to mount in drying and curing lines.",
+    "shortDescription": "Glass tube heaters in a ready-made metal frame.",
+    "fullDescription": "Quartz glass heaters in a metal box with a reflector, ready to fit on drying lines.",
     "specs": [
       {
-        "label": "Diameter",
+        "label": "Tube thickness",
         "value": "8 mm, 10 mm, 12 mm, 15 mm, 19 mm"
       },
       {
@@ -1674,22 +1747,20 @@
         "value": "300 mm to 1500 mm"
       },
       {
-        "label": "Mounting",
-        "value": "Horizontal position only"
+        "label": "Position",
+        "value": "Flat (horizontal) only"
       }
     ],
     "features": [
-      "Available in diameters of 8, 10, 12, 15 and 19 mm",
-      "Available in lengths from 300 mm to 1500 mm",
-      "Can be used only in horizontal position",
-      "Specially designed heating coil for longer life",
-      "Low maintenance"
+      "Must be fitted flat (horizontal)",
+      "Long lasting",
+      "Needs little care"
     ],
     "applications": [
-      "Shrink Packaging Machines",
-      "Lamination Industries",
-      "Drying Textiles",
-      "Curing Rubber"
+      "Shrink wrapping machines",
+      "Lamination",
+      "Drying cloth",
+      "Hardening rubber"
     ],
     "keywords": [
       "IR panel",
@@ -1705,7 +1776,11 @@
       "halogen heater",
       "infra red heater",
       "radiant heater",
-      "drying lamp"
+      "drying lamp",
+      "shrink packaging machines",
+      "lamination industries",
+      "drying textiles",
+      "curing rubber"
     ],
     "relatedProducts": [
       "short-wave-infrared-heaters",
@@ -1722,20 +1797,20 @@
     "images": [
       "/images/originals/slica-glass-heater.jpg"
     ],
-    "shortDescription": "Silica glass heaters made to your length, wattage and voltage.",
-    "fullDescription": "Silica glass heaters are made to your length, wattage and voltage. The outer diameter of the glass is standard from 25 mm to 50 mm, and the non-heating area is available as per customer requirement.",
+    "shortDescription": "Glass tube heaters made to your length and power.",
+    "fullDescription": "Heaters in a glass tube, 25 to 50 mm thick. You choose the length, the power and how much of the tube stays cool.",
     "specs": [
       {
-        "label": "Outer Diameter",
+        "label": "Tube thickness",
         "value": "25 mm to 50 mm"
       },
       {
-        "label": "Length / Wattage / Voltage",
-        "value": "As per customer specification"
+        "label": "Length and power",
+        "value": "Made to your needs"
       },
       {
-        "label": "Non-heating Area",
-        "value": "As per customer requirement"
+        "label": "Cool part",
+        "value": "Made to your needs"
       }
     ],
     "features": [],
@@ -1770,11 +1845,11 @@
     "images": [
       "/images/products/thermocouples1.jpg"
     ],
-    "shortDescription": "Thermocouples with a terminal head for industrial process measurement.",
-    "fullDescription": "Thermocouple probes fitted with a connection head, used for industrial furnaces, ovens and process lines.",
+    "shortDescription": "Temperature sensors with a connection box on top.",
+    "fullDescription": "Sensors that measure the heat inside furnaces, ovens and production lines. The wires join inside the box on top.",
     "specs": [
       {
-        "label": "Types",
+        "label": "Sensor types",
         "value": "J, K, R, S, N"
       }
     ],
@@ -1813,11 +1888,11 @@
       "/images/originals/66.jpg",
       "/images/products/thermocouples2.jpg"
     ],
-    "shortDescription": "Mineral insulated thermocouple probes with stainless steel braided lead.",
-    "fullDescription": "Mineral insulated (MI) thermocouple probes with a stainless steel braided cable for rugged machine use.",
+    "shortDescription": "Thin, tough temperature sensors with a steel-covered cable.",
+    "fullDescription": "Temperature sensors packed with mineral powder inside a metal tube, with a braided steel cable for rough use on machines.",
     "specs": [
       {
-        "label": "Types",
+        "label": "Sensor types",
         "value": "J, K, R, S, N"
       }
     ],
@@ -1856,11 +1931,11 @@
       "/images/products/thermocouples4.jpg",
       "/images/products/thermocouples5.jpg"
     ],
-    "shortDescription": "Spring-loaded bayonet and screw-in threaded thermocouples for barrels and moulds.",
-    "fullDescription": "Bayonet-cap thermocouples with a spring-loaded probe for quick, firm fitting, and threaded thermocouples that screw directly into the machine or mould.",
+    "shortDescription": "Temperature sensors that lock or screw into the machine.",
+    "fullDescription": "One type has a spring and a cap that locks with a quick turn. The other screws straight into the machine or mould.",
     "specs": [
       {
-        "label": "Types",
+        "label": "Sensor types",
         "value": "J, K, R, S, N"
       }
     ],
@@ -1900,11 +1975,11 @@
       "/images/originals/65.jpg",
       "/images/products/main-image2.jpg"
     ],
-    "shortDescription": "Ring-washer and nozzle-type thermocouples for surface temperature.",
-    "fullDescription": "Washer (ring) and nozzle type thermocouples that clamp under a bolt or onto a nozzle to measure surface temperature.",
+    "shortDescription": "Temperature sensors that fix under a bolt or onto a nozzle.",
+    "fullDescription": "Ring and nozzle sensors that measure how hot a surface is.",
     "specs": [
       {
-        "label": "Types",
+        "label": "Sensor types",
         "value": "J, K, R, S, N"
       }
     ],
@@ -1943,11 +2018,11 @@
       "/images/originals/img-9425-copy.jpg",
       "/images/products/temperaturecontroller1.jpg"
     ],
-    "shortDescription": "Four-zone temperature control cabinet for hot runner moulds.",
-    "fullDescription": "A four-zone temperature controller cabinet with digital display for each zone, used to control hot runner nozzles and manifolds.",
+    "shortDescription": "A control box that manages the heat of 4 areas of a mould.",
+    "fullDescription": "Each of the 4 areas has its own digital display, so you can see and set its temperature. Used for plastic moulding.",
     "specs": [
       {
-        "label": "Zones",
+        "label": "Areas controlled",
         "value": "4"
       },
       {
@@ -1984,11 +2059,11 @@
     "images": [
       "/images/originals/4.jpg"
     ],
-    "shortDescription": "Six-zone temperature control cabinet for hot runner moulds.",
-    "fullDescription": "A six-zone temperature controller cabinet with digital display for each zone, used to control hot runner nozzles and manifolds.",
+    "shortDescription": "A control box that manages the heat of 6 areas of a mould.",
+    "fullDescription": "Each of the 6 areas has its own digital display, so you can see and set its temperature. Used for plastic moulding.",
     "specs": [
       {
-        "label": "Zones",
+        "label": "Areas controlled",
         "value": "6"
       },
       {
@@ -2026,8 +2101,8 @@
       "/images/originals/47.jpg",
       "/images/products/temperaturecontroller2.jpg"
     ],
-    "shortDescription": "Panel-mount digital temperature controllers with heating and cooling control.",
-    "fullDescription": "Digital temperature controllers with heating and cooling control, for accurate measurement of temperature.",
+    "shortDescription": "Small digital units that show the temperature and control it.",
+    "fullDescription": "They measure the temperature accurately, and control both heating and cooling.",
     "specs": [
       {
         "label": "Display",
