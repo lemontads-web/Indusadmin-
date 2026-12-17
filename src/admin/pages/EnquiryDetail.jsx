@@ -5,6 +5,7 @@ import { useAdminAuth, isOwner } from '../authContext';
 import { getEnquiry, updateEnquiry, attachmentLink, deleteEnquiryForever, friendlyError } from '../lib/api';
 import { timeAgo, productSummary, toWhatsAppNumber } from '../lib/format';
 import CustomerForm from '../components/CustomerForm';
+import WhatsAppCopy from '../components/WhatsAppCopy';
 import WhatsAppIcon from '../../components/WhatsAppIcon';
 import { Button, Card, EnquiryBadge, ENQUIRY_STATUS, Field, MUTED, Notice, PageHeader, Spinner, Textarea, Toast } from '../components/ui';
 
@@ -154,7 +155,14 @@ export default function EnquiryDetail() {
                 const sizes = Object.entries(item.measurements || {}).filter(([, v]) => v);
                 const live = item.product && item.product.status === 'published';
                 return (
-                  <li key={item.id} className="py-3">
+                  <li key={item.id} className="py-4 flex gap-4 sm:gap-5">
+                    {/* Repeats the name beside it, so it has no text of its own */}
+                    <div className="w-24 h-24 sm:w-32 sm:h-32 shrink-0 bg-white border border-black/10 flex items-center justify-center text-center">
+                      {item.photo
+                        ? <img src={item.photo.small} alt="" width="128" height="128" loading="lazy" className="w-full h-full object-contain p-1" />
+                        : <span className={`text-[13px] px-1 ${MUTED}`}>No photo</span>}
+                    </div>
+                    <div className="flex-1 min-w-0">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <span className="text-[16px] font-heading">{item.product_name}</span>
                       <span className="text-[15px]">Quantity: <strong>{item.quantity}</strong></span>
@@ -174,6 +182,7 @@ export default function EnquiryDetail() {
                         </a>
                       )}
                     </div>
+                    </div>
                   </li>
                 );
               })}
@@ -185,6 +194,7 @@ export default function EnquiryDetail() {
               <p className="whitespace-pre-line text-[15px]">{enquiry.message}</p>
             </div>
           )}
+          <WhatsAppCopy enquiry={enquiry} />
         </Card>
 
         {/* Files */}

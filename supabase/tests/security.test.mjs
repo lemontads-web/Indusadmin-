@@ -121,7 +121,7 @@ await as(OWNER, 'authenticated', async () => {
   await db.exec(`delete from products where slug='draft-one'`);
   ok('owner can permanently delete', (await q(`select count(*)::int c from products where slug='draft-one'`))[0].c === 0);
   ok('owner reads audit log', (await q(`select count(*)::int c from audit_log where table_name='products'`))[0].c >= 4);
-  ok('owner reads all settings', (await q(`select count(*)::int c from site_settings`))[0].c === 4);
+  ok('owner reads all settings', (await q(`select count(*)::int c from site_settings`))[0].c === 6);
 });
 await as(OWNER, 'authenticated', () => expectError('cannot remove the last owner', `update admin_users set role='editor' where user_id='${OWNER}'`, 'at least one active owner'));
 await as(EDITOR, 'authenticated', () => q(`update admin_users set role='owner' where user_id='${EDITOR}'`).then(async () =>
@@ -212,6 +212,52 @@ await as(OWNER, 'authenticated', async () => {
   ok('owner can remove photo files', !(await mediaFiles()).includes('uploads/owners.jpg'));
 });
 await as(SALES, 'authenticated', async () => ok('sales cannot see photo-file records', (await q(`select count(*)::int c from storage.objects where bucket_id='media'`))[0].c === 0));
+
+// ── WhatsApp copy to the admin (stand-ins for pg_net and Vault) ──
+await db.exec(`
+  create schema net; create schema vault;
+  create table net.sent (id bigserial primary key, url text, headers jsonb, body jsonb);
+  create table net._http_response (id bigint, status_code int, content text, error_msg text);
+  create function net.http_post(url text, body jsonb default '{}', params jsonb default '{}', headers jsonb default '{}', timeout_milliseconds int default 5000)
+    returns bigint language sql as $$ insert into net.sent (url, headers, body) values ($1, $4, $2) returning id $$;
+  create table vault.decrypted_secrets (name text, decrypted_secret text);
+`);
+const saved = async (p) => one('select * from enquiries where id = $1', [await submit(p)]);
+const sent = () => q(`select * from net.sent order by id`);
+const status = (uid, id) => as(uid, 'authenticated', async () => (await q(`select whatsapp_copy_status('${id}') s`))[0].s);
+const two = (phone, more = {}) => ({ customer_name: 'Ravi', company_name: 'Ravi Plastics', phone, message: 'Line 1\nLine 2', items: [
+  { product_slug: 'spring', product_name: 'Spring', quantity: 3, measurements: { 'Length (mm)': '150', Empty: '' } }, { product_name: 'Old one', quantity: 1 }], ...more });
+const a0 = await saved(two('9000000001'));
+ok('WhatsApp copy not set up: enquiry saved, nothing sent', a0.customer_name === 'Ravi' && !(await sent()).length && await status(OWNER, a0.id) === 'not_set_up');
+await db.exec(`insert into vault.decrypted_secrets values ('whatsapp_token','TOKEN');
+  update site_settings set value='"111"' where key='whatsapp_sender_id'; update site_settings set value='"https://x.supabase.co/"' where key='project_url';`);
+const a1 = await saved(two('9000000002'));
+let out = await sent();
+const texts = (m) => m.body.template.components[1].parameters.map((p) => p.text);
+ok('one WhatsApp message per product', out.length === 2 && out.every((m) => m.body.to === '917338970698' && m.url.includes('/111/messages') && m.headers.Authorization === 'Bearer TOKEN'));
+ok('message has product, quantity, sizes, customer, phone, text', JSON.stringify(texts(out[0])) === JSON.stringify(['Spring', '3', 'Length (mm): 150', 'Ravi, Ravi Plastics', '9000000002', 'Line 1 Line 2', a1.ref]), JSON.stringify(texts(out[0])));
+ok('empty details become a dash', texts(out[1])[2] === '-');
+ok('copy status: waiting', await status(SALES, a1.id) === 'waiting');
+await db.exec(`insert into net._http_response values (${out[0].id}, 200, '{}', null)`);
+ok('copy status: still waiting for the second', await status(SALES, a1.id) === 'waiting');
+await db.exec(`insert into net._http_response values (${out[1].id}, 401, '{"error":{"message":"Bad token"}}', null)`);
+ok('copy status: says why it failed', await status(SALES, a1.id) === 'failed: Bad token', await status(SALES, a1.id));
+await db.exec(`update net._http_response set status_code=200`);
+ok('copy status: sent', await status(SALES, a1.id) === 'sent');
+await submit({ source: 'whatsapp_button', items: [{ product_name: 'x' }], phone: '9000000003' });
+ok('WhatsApp-button requests are not copied', (await sent()).length === 2);
+await submit({ customer_name: 'Note', phone: '9000000004', message: 'Hello' });
+ok('a message without products is copied once', (await sent()).length === 3 && texts((await sent())[2])[0] === 'No product chosen');
+await as(SALES, 'authenticated', () => q(`select send_whatsapp_copy('${a1.id}')`));
+ok('staff can send it again', (await sent()).length === 5);
+await db.exec(`drop table net.sent cascade`);
+ok('a WhatsApp fault never loses an enquiry', (await saved(two('9000000005'))).customer_name === 'Ravi');
+await as(null, 'anon', () => expectError('visitor cannot send or see copies', `select send_whatsapp_copy('${a1.id}')`, 'permission denied'));
+await as(RANDO, 'authenticated', () => expectError('non-staff cannot send copies', `select send_whatsapp_copy('${a1.id}')`, 'permission denied'));
+await as(EDITOR, 'authenticated', () => expectError('editor cannot see copies', `select whatsapp_copy_status('${a1.id}')`, 'permission denied'));
+await as(SALES, 'authenticated', () => expectError('nobody can read the token', `select * from vault.decrypted_secrets`, 'permission denied'));
+await db.exec(readFileSync(join(MIG, '20261217000200_whatsapp_copy.sql'), 'utf8'))
+  .then(() => ok('WhatsApp copy can be run twice', true)).catch((e) => ok('WhatsApp copy can be run twice', false, e.message));
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

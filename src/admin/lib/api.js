@@ -1,6 +1,7 @@
 // Everything the admin panel reads and writes. Uses the admin's own login,
 // so Supabase's security rules decide what is allowed.
 import { getAdminClient, mediaUrl } from '../../lib/supabase';
+import { closeupOf } from '../../utils/productPhotos';
 import { prepareImage } from './images';
 
 const db = () => getAdminClient();
@@ -254,14 +255,29 @@ export async function countNewEnquiries() {
   return count || 0;
 }
 
+// The same photo the website shows for this product: { src, small }
+function itemPhoto(product) {
+  const images = [...(product?.images || [])].sort((a, b) => a.sort_order - b.sort_order).map((i) => mediaUrl(i.media?.path)).filter(Boolean);
+  return images.length ? { src: images[0], small: closeupOf({ slug: product.slug, images })?.small || images[0] } : null;
+}
+
+// ── Copy of an enquiry to the admin's WhatsApp ──
+export const whatsAppCopyStatus = async (id) => must(await db().rpc('whatsapp_copy_status', { p_enquiry: id }));
+export const sendWhatsAppCopy = async (id) => must(await db().rpc('send_whatsapp_copy', { p_enquiry: id }));
+export async function getAlertNumber() {
+  const row = must(await db().from('site_settings').select('value').eq('key', 'whatsapp_alert_number').maybeSingle());
+  return String(row?.value || '').replace(/\D/g, '');
+}
+
 export async function getEnquiry(id) {
   const e = must(await db().from('enquiries')
     .select(`id, ref, customer_name, company_name, phone, has_whatsapp, email, city, delivery_address, message, status, source,
              internal_notes, created_at, updated_at,
-             items:enquiry_items(id, product_name, quantity, measurements, note, product:products(id, slug, status, category:categories(slug))),
+             items:enquiry_items(id, product_name, quantity, measurements, note, product:products(id, slug, status, category:categories(slug),
+               images:product_images(sort_order, media(path)))),
              attachments:enquiry_attachments(id, path, filename, mime_type, size_bytes)`)
     .eq('id', id).single());
-  return e;
+  return { ...e, items: e.items.map((item) => ({ ...item, photo: itemPhoto(item.product) })) };
 }
 
 export const updateEnquiry = async (id, fields) =>
