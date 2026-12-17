@@ -15,28 +15,27 @@ const INDUSTRIES = [
 const ALSO = 'Also rubber, corrugated boxes, PET blow moulding, moulds and dies, powder coating, water, oil and chemicals, air conditioning and cold rooms.';
 
 const SHOW_MS = 3800; //  one card: 1.4 s to arrive (site.css), then time to read
-const STACK_MS = 2600; // all cards gather on the right, then the first one leaves
+const STACK_MS = 2300; // all cards gather on the right, then the first one leaves
 
 // Deck of cards (.il-deck in site.css). All cards start in a stack on the
 // right. One after another floats to the middle, is shown, and moves on to a
 // stack on the left; after the last one they all float back to the right.
-// `shown` is the card in the middle, -1 while they are stacked. It waits under
-// the mouse and off screen. Under reduced motion the cards are a plain grid.
+// `shown` is the card in the middle, -1 while they are stacked. It loops
+// by itself for as long as it is on screen, also under the mouse. Under reduced motion the cards are a plain grid.
 export default function IndustryDeck() {
   const moves = document.documentElement.classList.contains('ih-motion');
   const ref = useRef(null);
   const [shown, setShown] = useState(-1);
-  const [held, setHeld] = useState(false);
   const [onScreen, setOnScreen] = useState(false);
 
   useEffect(() => {
     if (!moves) return undefined;
-    const io = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting), { threshold: 0.35 });
+    const io = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting), { threshold: 0.1 });
     io.observe(ref.current);
     return () => io.disconnect();
   }, [moves]);
 
-  const running = moves && onScreen && !held;
+  const running = moves && onScreen;
   useEffect(() => {
     if (!running) return undefined;
     const timer = setTimeout(
@@ -51,8 +50,6 @@ export default function IndustryDeck() {
       <ul
         ref={ref}
         className={`il-deck${moves ? '' : ' is-still'}${shown < 0 ? ' is-stacked' : ''}`}
-        onPointerEnter={(e) => e.pointerType === 'mouse' && shown >= 0 && setHeld(true)}
-        onPointerLeave={() => setHeld(false)}
       >
         {INDUSTRIES.map((c, i) => {
           // Cards still to come wait on the right (side 1), seen ones on the left (-1)
