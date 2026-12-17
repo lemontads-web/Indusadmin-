@@ -24,7 +24,7 @@ export default function AddToEnquiryButton({ product, size = 'md' }) {
       ) : (
         <Button
           label="Add to enquiry"
-          variant="primary"
+          variant="secondary"
           size={size}
           aria-label={`Add ${product.name} to enquiry`}
           onClick={() => {

@@ -1,0 +1,269 @@
+{
+ "ring-tubular-heaters": {
+  "from": "tubular-heaters-2.jpg",
+  "widths": [
+   640,
+   1200,
+   2000
+  ]
+ },
+ "single-ended-straight-tubular-heaters": {
+  "from": "tubularheater3.jpg",
+  "widths": [
+   640,
+   836
+  ]
+ },
+ "double-ended-straight-tubular-heaters": {
+  "from": "tubularheater4.jpg",
+  "widths": [
+   640
+  ]
+ },
+ "spiral-hot-plate-heaters": {
+  "from": "35-copy.jpg",
+  "widths": [
+   640,
+   1200
+  ]
+ },
+ "flange-immersion-heaters": {
+  "from": "34-copy.jpg",
+  "widths": [
+   640,
+   1200
+  ]
+ },
+ "concentric-ring-oven-heaters": {
+  "from": "tubularheater7.jpg",
+  "widths": [
+   640
+  ]
+ },
+ "screw-plug-immersion-heaters": {
+  "from": "16.jpg",
+  "widths": [
+   640,
+   1200
+  ]
+ },
+ "finned-air-heaters": {
+  "from": "21.jpg",
+  "widths": [
+   640,
+   1200
+  ]
+ },
+ "serpentine-tubular-heaters": {
+  "from": "tubular-heaters-1.jpg",
+  "widths": [
+   640,
+   1200,
+   2000
+  ]
+ },
+ "u-shaped-tubular-heaters": {
+  "from": "17.jpg",
+  "widths": [
+   640,
+   1200
+  ]
+ },
+ "cast-in-plate-heaters": {
+  "from": "dsc-0087.jpg",
+  "widths": [
+   640,
+   1200,
+   2000
+  ]
+ },
+ "ptfe-immersion-heaters": {
+  "from": "img-9441.jpg",
+  "widths": [
+   640,
+   1200,
+   2000
+  ]
+ },
+ "low-density-cartridge-heaters": {
+  "from": "main-image3.jpg",
+  "widths": [
+   640,
+   992
+  ]
+ },
+ "high-density-cartridge-heaters": {
+  "from": "61.jpg",
+  "widths": [
+   640,
+   1200,
+   2000
+  ]
+ },
+ "split-type-cartridge-heaters": {
+  "from": "64.jpg",
+  "widths": [
+   640,
+   1038
+  ]
+ },
+ "ceramic-cartridge-heaters": {
+  "from": "ceramic-heaters.jpg",
+  "widths": [
+   640,
+   1200,
+   2000
+  ]
+ },
+ "mica-band-heaters": {
+  "from": "mica-band-heaters.jpg",
+  "widths": [
+   640,
+   1200,
+   2000
+  ]
+ },
+ "ceramic-band-heaters": {
+  "from": "59.jpg",
+  "widths": [
+   640,
+   1200
+  ]
+ },
+ "brass-sealed-mica-band-heaters": {
+  "from": "bandheater6.jpg",
+  "widths": [
+   640,
+   884
+  ]
+ },
+ "spring-coil-heaters": {
+  "from": "coilheaters4.jpg",
+  "widths": [
+   640,
+   977
+  ]
+ },
+ "compact-coil-heaters": {
+  "from": "57.jpg",
+  "widths": [
+   640,
+   1086
+  ]
+ },
+ "sleeve-type-coil-heaters": {
+  "from": "56.jpg",
+  "widths": [
+   640,
+   1200
+  ]
+ },
+ "hot-runner-nozzle-with-coil-heater": {
+  "from": "55.jpg",
+  "widths": [
+   640,
+   1200,
+   2000
+  ]
+ },
+ "manifold-heaters": {
+  "from": "main-image6.jpg",
+  "widths": [
+   640,
+   822
+  ]
+ },
+ "manifold-plate-heaters": {
+  "from": "42.jpg",
+  "widths": [
+   640,
+   1200,
+   2000
+  ]
+ },
+ "short-wave-infrared-heaters": {
+  "from": "67.jpg",
+  "widths": [
+   640,
+   1200,
+   2000
+  ]
+ },
+ "ceramic-infrared-heaters": {
+  "from": "glass-heaters.jpg",
+  "widths": [
+   640,
+   1200
+  ]
+ },
+ "medium-wave-quartz-infrared-heaters": {
+  "from": "main-image4.jpg",
+  "widths": [
+   640,
+   1022
+  ]
+ },
+ "quartz-infrared-heater-modules": {
+  "from": "glassheaters3.jpg",
+  "widths": [
+   640,
+   1136
+  ]
+ },
+ "silica-glass-heaters": {
+  "from": "slica-glass-heater.jpg",
+  "widths": [
+   640,
+   1200
+  ]
+ },
+ "head-type-thermocouples": {
+  "from": "thermocouples1.jpg",
+  "widths": [
+   640,
+   942
+  ]
+ },
+ "mi-thermocouples": {
+  "from": "66.jpg",
+  "widths": [
+   640
+  ]
+ },
+ "bayonet-thermocouples": {
+  "from": "thermocouples4.jpg",
+  "widths": [
+   640,
+   998
+  ]
+ },
+ "washer-nozzle-thermocouples": {
+  "from": "65.jpg",
+  "widths": [
+   640,
+   1200
+  ]
+ },
+ "4-zone-hot-runner-controller": {
+  "from": "img-9425-copy.jpg",
+  "widths": [
+   640,
+   1200,
+   2000
+  ]
+ },
+ "6-zone-hot-runner-controller": {
+  "from": "4.jpg",
+  "widths": [
+   640,
+   1200
+  ]
+ },
+ "digital-temperature-controllers": {
+  "from": "47.jpg",
+  "widths": [
+   640,
+   910
+  ]
+ }
+}

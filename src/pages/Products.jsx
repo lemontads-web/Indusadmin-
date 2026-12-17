@@ -98,7 +98,6 @@ export default function Products() {
                 );
               })}
             </ul>
-            <p className="il-note"><strong>Not on the list?</strong> Any size, sheath and thermocouple type can be made to order. Send us a drawing or photo.</p>
           </nav>
 
           <VStack gap={5} width="100%">
@@ -134,10 +133,10 @@ export default function Products() {
                       <RouterLink href={familyHref(g.slug)} className="il-more" aria-label={`Only ${g.label}`}><span>Show only these</span></RouterLink>
                     </div>
                   )}
-                  <ul className="il-cards">
+                  <ul className={`il-cards${g.label ? ' is-row' : ''}`}>
                     {g.items.map((p, i) => (
                       <Reveal as="li" key={p.id} index={i % 3}>
-                        <ProductCard product={p} showCategory={Boolean(query)} headingLevel={g.label ? 3 : 2} />
+                        <ProductCard product={p} headingLevel={g.label ? 3 : 2} />
                       </Reveal>
                     ))}
                   </ul>
