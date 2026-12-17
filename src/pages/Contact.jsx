@@ -8,6 +8,7 @@ import { TextArea } from '@astryxdesign/core/TextArea';
 import { Banner } from '@astryxdesign/core/Banner';
 import PageHeader from '../site/PageHeader';
 import Title from '../site/Title';
+import BuyerQuestions from '../site/BuyerQuestions';
 import LocationsMap from '../components/LocationsMap';
 import Honeypot from '../site/Honeypot';
 import { isBot } from '../site/spamTrap';
@@ -152,6 +153,8 @@ export default function Contact() {
             </dl>
           </div>
       </section>
+
+      <BuyerQuestions />
 
       <section className="il-find" id="find-us" aria-label="Find us">
         <div className="il-head"><Title>Where <span className="il-inline il-blue-text">we are</span></Title></div>

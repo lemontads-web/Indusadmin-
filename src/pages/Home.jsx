@@ -5,8 +5,10 @@ import HeroTitle from '../site/HeroTitle';
 import HomeBanners from '../site/HomeBanners';
 import FactBand from '../site/FactBand';
 import IndustryDeck from '../site/IndustryDeck';
+import NeedPicker from '../site/NeedPicker';
 import Reveal from '../site/Reveal';
 import Title from '../site/Title';
+import { NEEDS, withProducts } from '../data/needs';
 import { useCatalogue } from '../data/catalogueContext';
 import { whatsappLink } from '../utils/whatsapp';
 import usePageTitle from '../hooks/usePageTitle';
@@ -67,6 +69,11 @@ export default function Home() {
         </ul>
       </section>
 
+      <section className="il-section" aria-label="What do you want to heat?">
+        <div className="il-head"><Title>What do you want <span className="il-inline il-blue-text">to heat?</span></Title></div>
+        <NeedPicker needs={withProducts(NEEDS, products)} products={products} />
+      </section>
+
       <FactBand />
 
       <section className="il-approach" aria-label="Our approach">
@@ -93,7 +100,7 @@ export default function Home() {
 
       <section className="il-section il-industries" aria-label="Industries we serve">
         <div className="il-head"><Title>Industries we <span className="il-inline il-blue-text">serve</span></Title></div>
-        <IndustryDeck />
+        <IndustryDeck products={products} />
       </section>
 
       <section className="il-section" aria-label="What to send us">

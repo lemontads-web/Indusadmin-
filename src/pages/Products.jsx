@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { VStack } from '@astryxdesign/core/Layout';
 import { Text } from '@astryxdesign/core/Text';
@@ -9,8 +9,11 @@ import PageHeader from '../site/PageHeader';
 import ProductCard from '../site/ProductCard';
 import Reveal from '../site/Reveal';
 import RouterLink from '../site/RouterLink';
+import NeedPicker from '../site/NeedPicker';
+import { NEEDS, INDUSTRIES, productsFor, withProducts } from '../data/needs';
 import { useCatalogue } from '../data/catalogueContext';
 import { searchProducts } from '../utils/productSearch';
+import { photosOf } from '../utils/productPhotos';
 import { whatsappLink } from '../utils/whatsapp';
 import usePageTitle from '../hooks/usePageTitle';
 
@@ -24,11 +27,17 @@ export default function Products() {
   );
   const slug = searchParams.get('category');
   const active = families.find((c) => c.slug === slug);
+  // Or the buyer came by need ("water in a tank") or by industry
+  const way = active ? null : ['need', 'industry'].find((k) => searchParams.has(k));
+  const choices = way ? withProducts(way === 'need' ? NEEDS : INDUSTRIES, products) : [];
+  const pick = choices.find((c) => c.slug === searchParams.get(way));
   const query = searchParams.get('q') || '';
 
   usePageTitle(
-    active ? active.label : 'Products',
-    active
+    (active || pick)?.label || 'Products',
+    pick
+      ? `${pick.label}: ${pick.lead} Made by Indus Heaters, Chennai.`
+      : active
       ? `${active.label} from Indus Heaters, Chennai. ${active.desc || ''}`.trim()
       : 'Browse Indus Heaters products: tubular, cartridge, band, coil, hot runner, manifold and glass heaters, thermocouples and temperature controllers.'
   );
@@ -39,22 +48,31 @@ export default function Products() {
     Object.entries(changes).forEach(([k, v]) => (v ? next.set(k, v) : next.delete(k)));
     setSearchParams(next, { replace });
   };
-  const familyHref = (s) => {
+  const hrefFor = (key, s) => {
     const next = new URLSearchParams(searchParams);
-    if (s) next.set('category', s); else next.delete('category');
+    ['category', 'need', 'industry'].forEach((k) => next.delete(k));
+    if (s) next.set(key, s);
     const qs = next.toString();
     return `/products${qs ? `?${qs}` : ''}`;
   };
 
-  const results = searchProducts(products.filter((p) => !active || p.category === active.slug), query);
+  const results = searchProducts(pick ? productsFor(pick, products) : products.filter((p) => !active || p.category === active.slug), query);
   // All products: one block per family. A chosen family or a search: one plain list
-  const groups = active || query
+  const groups = active || pick || query
     ? [{ items: results }]
     : families.map((c) => ({ slug: c.slug, label: c.label, desc: c.desc, items: results.filter((p) => p.category === c.slug) }));
   const links = [
     { slug: '', label: 'All products' },
-    ...families.map((c) => ({ slug: c.slug, label: c.label })),
+    ...(pick ? choices : families).map((c) => ({ slug: c.slug, label: c.label })),
   ];
+  const current = (active || pick)?.slug || '';
+
+  // Bring the chosen name into view when the row is longer than the screen
+  const row = useRef(null);
+  useEffect(() => {
+    const link = row.current?.querySelector('[aria-current]');
+    if (link) row.current.scrollLeft = link.offsetLeft - (row.current.clientWidth - link.offsetWidth) / 2;
+  }, [current, way]);
 
   const search = (
     <VStack width={480} maxWidth="100%" role="search">
@@ -74,23 +92,29 @@ export default function Products() {
   return (
     <>
       <PageHeader
-        title={active ? active.label : 'Our heaters'}
-        accent={active ? active.label.split(' ').pop() : 'heaters'}
-        photo={active?.image}
-        lead={active?.desc || 'We can make every heater in your size and power.'}
-        aside={active ? undefined : search}
+        title={(active || pick)?.label || 'Our heaters'}
+        accent={pick ? pick.label : active ? active.label.split(' ').pop() : 'heaters'}
+        photo={active?.image || (pick && (pick.picture ? `/images/industries/${pick.slug}-880.webp` : photosOf(productsFor(pick, products)[0])[0].src))}
+        lead={pick?.lead || active?.desc || 'We can make every heater in your size and power.'}
+        aside={active || pick ? undefined : search}
       >
-        {active && search}
+        {(active || pick) && search}
       </PageHeader>
 
+      {!active && !pick && !query && (
+        <section className="il-byneed" aria-label="What do you want to heat?">
+          <h2 className="il-h3">What do you want to heat?</h2>
+          <NeedPicker plain needs={withProducts(NEEDS, products)} products={products} />
+        </section>
+      )}
+
       <div className="il-catalogue">
-          <nav aria-label="Product families">
-            <ul className="il-fams">
+          <nav aria-label={pick ? (way === 'need' ? 'What you want to heat' : 'Industries') : 'Product families'}>
+            <ul className="il-fams" ref={row}>
               {links.map((l) => {
-                const current = (active?.slug || '') === l.slug;
                 return (
                   <li key={l.slug || 'all'}>
-                    <RouterLink href={familyHref(l.slug)} aria-current={current ? 'page' : undefined}>
+                    <RouterLink href={hrefFor(pick ? way : 'category', l.slug)} aria-current={current === l.slug ? 'page' : undefined}>
                       {l.label}
                     </RouterLink>
                   </li>
@@ -112,7 +136,7 @@ export default function Products() {
                 description="Try a shorter word, or look at all products. We can also make a heater from your drawing."
                 actions={
                   <>
-                    <Button label="Show all products" variant="primary" onClick={() => update({ q: '', category: '' })} />
+                    <Button label="Show all products" variant="primary" onClick={() => update({ q: '', category: '', need: '', industry: '' })} />
                     <Button
                       label="Ask us on WhatsApp"
                       variant="secondary"

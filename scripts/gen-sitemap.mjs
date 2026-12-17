@@ -2,6 +2,7 @@
 // Run by `npm run build` (prebuild). Admin and utility pages are left out.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { NEEDS, INDUSTRIES } from '../src/data/needs.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const SITE = 'https://indus-heaters.vercel.app';
@@ -12,6 +13,8 @@ const today = new Date().toISOString().slice(0, 10);
 const urls = [
   ['/', '1.0'], ['/products', '0.9'], ['/about', '0.6'], ['/contact', '0.7'], ['/enquiry', '0.6'], ['/privacy', '0.2'],
   ...categories.map((c) => [`/products?category=${c}`, '0.8']),
+  ...NEEDS.map((n) => [`/products?need=${n.slug}`, '0.7']),
+  ...INDUSTRIES.map((n) => [`/products?industry=${n.slug}`, '0.6']),
   ...products.map((p) => [`/products/${p.category}/${p.slug}`, '0.7']),
 ];
 const esc = (s) => s.replace(/&/g, '&amp;');

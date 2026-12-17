@@ -8,7 +8,7 @@ import { useCartStore } from '../store/useCartStore';
 // twice by accident; screen readers hear the change through a live region.
 export default function AddToEnquiryButton({ product, size = 'md' }) {
   const addItem = useCartStore((s) => s.addItem);
-  const inList = useCartStore((s) => s.items.some((i) => i.id === product.id));
+  const inList = useCartStore((s) => s.items.some((i) => i.id === product.id || i.slug === product.slug));
   const [announce, setAnnounce] = useState('');
 
   return (

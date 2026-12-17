@@ -20,7 +20,8 @@ import { useHistoryStore } from '../store/useHistoryStore';
 import { whatsappLink, listEnquiryMessage } from '../utils/whatsapp';
 import { saveEnquiryToInbox, newRef, ENQUIRY_FILE_ACCEPT } from '../utils/enquirySubmit';
 import { cleanPhone, isFullPhone, PHONE_HELP } from '../utils/phone';
-import { SIZE_FIELDS } from '../data/sizeFields';
+import { sizeFieldsFor } from '../data/sizeFields';
+import { useCatalogue } from '../data/catalogueContext';
 import useWhatsAppRequest from '../hooks/useWhatsAppRequest';
 import usePageTitle from '../hooks/usePageTitle';
 
@@ -48,7 +49,9 @@ const EMPTY_FORM = { buyerName: '', companyName: '', contactNumber: '', email: '
 // One product in the list: photo, name, quantity, optional sizes, remove.
 function ListLine({ item }) {
   const { removeItem, updateQuantity, updateMeasurement } = useCartStore();
-  const sizeKeys = SIZE_FIELDS.map((f) => f.key);
+  const { products } = useCatalogue();
+  const fields = sizeFieldsFor(products.find((p) => p.slug === item.slug) || item);
+  const sizeKeys = fields.map((f) => f.key);
   // Older list items may carry other details (e.g. "Sheath Material") or a note: show them read-only
   const other = Object.entries(item.measurements || {}).filter(([k, v]) => v && !sizeKeys.includes(k));
   return (
@@ -73,10 +76,10 @@ function ListLine({ item }) {
         width={180}
       />
       <Grid columns={{ minWidth: 132, repeat: 'fit' }} gap={2}>
-        {SIZE_FIELDS.map((f) => (
+        {fields.map((f) => (
           <TextInput
             key={f.key}
-            label={`${f.label} (${f.unit})`}
+            label={f.key}
             value={item.measurements?.[f.key] || ''}
             onChange={(v) => updateMeasurement(item.id, f.key, v)}
           />

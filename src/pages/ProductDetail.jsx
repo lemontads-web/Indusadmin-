@@ -22,7 +22,7 @@ import { useCatalogue } from '../data/catalogueContext';
 import { useCartStore } from '../store/useCartStore';
 import { productEnquiryMessage } from '../utils/whatsapp';
 import useWhatsAppRequest from '../hooks/useWhatsAppRequest';
-import { SIZE_FIELDS } from '../data/sizeFields';
+import { sizeFieldsFor } from '../data/sizeFields';
 
 // Title, description and keywords for search engines and browser tabs.
 function useProductMeta(product) {
@@ -162,11 +162,11 @@ export default function ProductDetail() {
           <VStack gap={5}>
             <form aria-label="Your requirements" onSubmit={(e) => { e.preventDefault(); handleAdd(); }}>
               <VStack gap={5}>
-                <Grid columns={{ minWidth: 120, repeat: 'fit' }} gap={3}>
-                  {SIZE_FIELDS.map((f) => (
+                <Grid columns={{ minWidth: 150, repeat: 'fit' }} gap={3}>
+                  {sizeFieldsFor(product).map((f) => (
                     <TextInput
                       key={f.key}
-                      label={`${f.label} (${f.unit})`}
+                      label={f.key}
                       placeholder={`${f.placeholder}…`}
                       autoComplete="off"
                       value={sizes[f.key] || ''}

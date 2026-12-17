@@ -12,11 +12,18 @@ export const useCartStore = create(
         const attachments = config.attachments || [];
         const note = config.note || '';
         set((state) => {
-          const existingItem = state.items.find(item => item.id === product.id);
+          // The same heater in another size is its own line, so the first size is kept
+          const sameOrNoSize = (item) => {
+            const old = Object.entries(item.measurements || {}).filter(([, v]) => v);
+            const given = Object.entries(measurements);
+            return !old.length || !given.length || (old.length === given.length && old.every(([k, v]) => measurements[k] === v));
+          };
+          const lines = state.items.filter(item => item.id === product.id || item.slug === product.slug);
+          const existingItem = lines.find(sameOrNoSize);
           if (existingItem) {
             return {
               items: state.items.map(item =>
-                item.id === product.id
+                item.id === existingItem.id
                   ? {
                       ...item,
                       quantity: item.quantity + quantity,
@@ -31,7 +38,7 @@ export const useCartStore = create(
           }
           return {
             items: [...state.items, { 
-              id: product.id, 
+              id: lines.length ? `${product.id}~${crypto.getRandomValues(new Uint32Array(1))[0]}` : product.id, 
               slug: product.slug, // lets the enquiry inbox link to the product
               name: product.name, 
               category: product.categoryLabel, 
