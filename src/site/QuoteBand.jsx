@@ -1,28 +1,22 @@
 import { useLocation } from 'react-router-dom';
 import { Button } from '@astryxdesign/core/Button';
-import RouterLink from './RouterLink';
-import Reveal from './Reveal';
 import Title from './Title';
 import { COMPANY, telHref } from '../data/company';
 
-// Closing section on every page except the enquiry pages: help by phone on
-// white, cut against one big blue wedge that links to the quote form.
+// Closing banner on every page except the quote pages
 export default function QuoteBand() {
   const { pathname } = useLocation();
   if (pathname.startsWith('/enquiry')) return null;
   return (
-    <section className="il-close" aria-label="Get a quote">
-      <div className="il-close-help">
-        <Title>Not sure what you need?</Title>
-        <Reveal as="p" index={4} className="il-lead">Tell us the machine and what it has to heat. Our engineers will suggest the right heater.</Reveal>
+    <section className="il-close il-on-blue" aria-label="Get a quote">
+      <div>
+        <Title><span>Can’t find what you need? </span><span>We build to your drawing.</span></Title>
+        <p className="il-lead">Tell us the machine and what it has to heat, or send a drawing or photo. You get a price within one working day.</p>
+      </div>
+      <div className="il-actions">
+        <Button label="Request a quote" variant="secondary" size="lg" href="/enquiry" />
         <Button label={`Call ${COMPANY.phone}`} variant="secondary" size="lg" href={telHref(COMPANY.phone)} />
       </div>
-      <RouterLink href="/enquiry" className="il-wedge">
-        <Title as="span">Send us your drawing</Title>
-        <span className="il-wedge-foot">
-          <span>Request a quote. You get a price within one working day.</span>
-        </span>
-      </RouterLink>
     </section>
   );
 }

@@ -1,12 +1,10 @@
 import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Grid } from '@astryxdesign/core/Grid';
-import { HStack, VStack } from '@astryxdesign/core/Layout';
+import { VStack } from '@astryxdesign/core/Layout';
 import { Text } from '@astryxdesign/core/Text';
 import { TextInput } from '@astryxdesign/core/TextInput';
 import { Button } from '@astryxdesign/core/Button';
 import { EmptyState } from '@astryxdesign/core/EmptyState';
-import Band from '../site/Band';
 import PageHeader from '../site/PageHeader';
 import ProductCard from '../site/ProductCard';
 import Reveal from '../site/Reveal';
@@ -54,33 +52,36 @@ export default function Products() {
     ...families.map((c) => ({ slug: c.slug, label: c.label })),
   ];
 
+  const search = (
+    <VStack width={480} maxWidth="100%" role="search">
+      <TextInput
+        type="search"
+        label="Search products"
+        size="lg"
+        placeholder="e.g. immersion, thermocouple…"
+        hasClear
+        value={query}
+        onChange={(v) => update({ q: v }, { replace: true })}
+        width="100%"
+      />
+    </VStack>
+  );
+
   return (
     <>
       <PageHeader
-        title={active ? active.label : 'Heaters built to your size'}
-        accent={active ? active.label.split(' ').pop() : 'your size'}
+        eyebrow="Product catalogue"
+        title={active ? active.label : 'Product range'}
+        accent={active ? active.label.split(' ').pop() : 'range'}
         photo={active?.image}
         lead={active?.desc || 'Choose a family or search by name. Every heater can be built to your size, wattage and voltage.'}
+        aside={active ? undefined : search}
       >
-        <VStack width={480} maxWidth="100%" role="search" paddingBlockStart={2}>
-          <TextInput
-            type="search"
-            label="Search products"
-            isLabelHidden
-            size="lg"
-            placeholder="Search heaters, e.g. immersion, thermocouple…"
-            hasClear
-            value={query}
-            onChange={(v) => update({ q: v }, { replace: true })}
-            width="100%"
-          />
-        </VStack>
+        {active && search}
       </PageHeader>
 
-      <Band padding={8} gap={6} label="Product list">
-        <div className="lg:grid lg:grid-cols-[260px_1fr] gap-x-10 grid gap-y-6 items-start">
-          {/* Families: a list beside the products from 1024 px, a scrolling row above them below */}
-          <nav aria-label="Product families" className="lg:sticky lg:top-24 min-w-0">
+      <div className="il-catalogue">
+          <nav aria-label="Product families">
             <ul className="il-fams">
               {links.map((l) => {
                 const current = (active?.slug || '') === l.slug;
@@ -93,6 +94,7 @@ export default function Products() {
                 );
               })}
             </ul>
+            <p className="il-note"><strong>Not on the list?</strong> Any size, sheath and thermocouple type can be made to order. Send us a drawing or photo.</p>
           </nav>
 
           <VStack gap={5} width="100%">
@@ -120,17 +122,16 @@ export default function Products() {
                 }
               />
             ) : (
-              <Grid columns={{ minWidth: 260, repeat: 'fill' }} gap={4} as="ul">
+              <ul className="il-cells is-3">
                 {results.map((p, i) => (
-                  <Reveal as="li" key={p.id} index={i % 4}>
+                  <Reveal as="li" key={p.id} index={i % 3}>
                     <ProductCard product={p} showCategory={!active} headingLevel={2} />
                   </Reveal>
                 ))}
-              </Grid>
+              </ul>
             )}
           </VStack>
-        </div>
-      </Band>
+      </div>
     </>
   );
 }

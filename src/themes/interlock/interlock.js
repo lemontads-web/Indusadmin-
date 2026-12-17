@@ -32,22 +32,22 @@ export const interlockTheme = {
     "--font-size-4xl": "3.1875rem",
     "--font-size-5xl": "4rem",
     "--text-heading-1-size": "var(--font-size-2xl)",
-    "--text-heading-1-weight": "700",
+    "--text-heading-1-weight": "300",
     "--text-heading-1-leading": "1.08",
     "--text-heading-2-size": "var(--font-size-xl)",
-    "--text-heading-2-weight": "700",
+    "--text-heading-2-weight": "300",
     "--text-heading-2-leading": "1.12",
     "--text-heading-3-size": "var(--font-size-lg)",
-    "--text-heading-3-weight": "700",
+    "--text-heading-3-weight": "300",
     "--text-heading-3-leading": "1.4",
     "--text-heading-4-size": "var(--font-size-base)",
-    "--text-heading-4-weight": "700",
+    "--text-heading-4-weight": "300",
     "--text-heading-4-leading": "1.5",
     "--text-heading-5-size": "var(--font-size-sm)",
-    "--text-heading-5-weight": "700",
+    "--text-heading-5-weight": "300",
     "--text-heading-5-leading": "1.5385",
     "--text-heading-6-size": "var(--font-size-xs)",
-    "--text-heading-6-weight": "700",
+    "--text-heading-6-weight": "300",
     "--text-heading-6-leading": "1.6",
     "--text-body-size": "var(--font-size-base)",
     "--text-body-weight": "var(--font-weight-normal)",
@@ -125,7 +125,7 @@ export const interlockTheme = {
     "--color-overlay": "light-dark(#00000080, #000000CC)",
     "--color-overlay-hover": "light-dark(#0000000d, #ffffff0d)",
     "--color-overlay-pressed": "light-dark(#0000001a, #ffffff1a)",
-    "--color-text-primary": "light-dark(#0D0E11, #0D0E11)",
+    "--color-text-primary": "light-dark(#2F3338, #2F3338)",
     "--color-text-secondary": "light-dark(#4C5057, #4C5057)",
     "--color-text-disabled": "light-dark(#8d9198, #4f545a)",
     "--color-text-accent": "light-dark(#0a5685, #a6cceb)",
@@ -394,6 +394,12 @@ export const interlockTheme = {
         "backgroundColor": "var(--color-error-muted)",
         "color": "var(--color-on-error-muted)"
       },
+      "base": {
+        "textTransform": "uppercase",
+        "letterSpacing": "0.08em",
+        "fontWeight": "500",
+        "fontSize": "0.9375rem"
+      },
       "variant:primary": {
         "backgroundColor": "var(--ih-blue)",
         "color": "#FFFFFF"
@@ -652,7 +658,7 @@ export const interlockTheme = {
       "heading": {
         "family": "Gilroy",
         "fallbacks": "Arial, sans-serif",
-        "weight": "700"
+        "weight": "300"
       },
       "code": {
         "family": "ui-monospace",

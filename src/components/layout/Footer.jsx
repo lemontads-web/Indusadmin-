@@ -27,11 +27,11 @@ const Column = ({ title, children }) => (
 export default function Footer() {
   const { categories } = useCatalogue();
   return (
-    <VStack as="footer" className="il-dark">
+    <VStack as="footer" className="il-footer">
       <Band padding={10} gap={8} label="Site footer">
         <Grid columns={{ minWidth: 220, repeat: 'fit' }} gap={8}>
           <VStack gap={3}>
-            <img src={logo} alt="Indus Heaters" width="1460" height="202" loading="lazy" className="h-8 w-auto self-start brightness-0 invert" />
+            <img src={logo} alt="Indus Heaters" width="1460" height="202" loading="lazy" className="h-8 w-auto self-start" />
             <Text color="secondary">
               Industrial heating elements made to your drawing in Chennai and Mutlur, Tamil Nadu, since {COMPANY.foundedYear}.
             </Text>

@@ -101,9 +101,9 @@ export default function Contact() {
   return (
     <>
       <PageHeader
-        title="Talk to the people who make your heaters"
-        accent="your heaters"
-        art="mica-bands"
+        eyebrow="Get in touch"
+        title="Contact us"
+        accent="us"
         lead="Ask about a product, a custom heater or anything else. Our team replies within one working day."
       />
 
@@ -111,13 +111,13 @@ export default function Contact() {
           <div className="il-panel">
             {sent ? (
               <VStack gap={3} role="status" aria-live="polite">
-                <h2 className="il-h3">Message sent</h2>
+                <h2 className="il-h3 il-panel-head">Message sent</h2>
                 <Text>Thank you. We'll reply within one working day.</Text>
                 <HStack><Button label="Send another message" variant="secondary" onClick={() => setSent(false)} /></HStack>
               </VStack>
             ) : (
               <VStack as="form" ref={formRef} gap={4} onSubmit={handleSubmit} noValidate aria-labelledby="send-message">
-                <h2 id="send-message" className="il-h3">Send a message</h2>
+                <h2 id="send-message" className="il-h3 il-panel-head">Send a message</h2>
                 <Honeypot />
                 <Grid columns={{ minWidth: 220, repeat: 'fit' }} gap={4}>
                   <TextInput label="Full name" autoComplete="name" {...field('name')} />
@@ -132,8 +132,8 @@ export default function Contact() {
             )}
           </div>
 
-          <div className="il-callpanel il-on-blue">
-            <h2 className="il-h3">Quicker by phone</h2>
+          <div className="il-callpanel">
+            <h2 className="il-h3 il-panel-head">Quicker by phone</h2>
             <div>
               <p>Sales</p>
               <a className="il-big-link" href={telHref(COMPANY.phone)}>{COMPANY.phone}</a>
@@ -155,7 +155,8 @@ export default function Contact() {
       </section>
 
       <section className="il-find" id="find-us" aria-label="Find us">
-        <Title><span>Two factories. </span><span className="il-blue-text">Two sales offices.</span></Title>
+        <p className="il-label">Locations</p>
+        <div className="il-head"><Title>Our <span className="il-inline il-blue-text">facilities</span></Title></div>
         <LocationsMap />
       </section>
     </>

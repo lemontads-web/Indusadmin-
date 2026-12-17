@@ -122,14 +122,15 @@ export default function ProductDetail() {
   return (
     <>
       <section className="il-product" aria-label={product.name}>
-        <Breadcrumbs variant="supporting">
+        <div className="il-crumbs"><Breadcrumbs variant="supporting">
           <BreadcrumbItem href="/products">Products</BreadcrumbItem>
           <BreadcrumbItem href={`/products?category=${product.category}`}>{product.categoryLabel}</BreadcrumbItem>
           <BreadcrumbItem isCurrent>{product.name}</BreadcrumbItem>
-        </Breadcrumbs>
+        </Breadcrumbs></div>
 
         <div className="il-product-main">
           <div className="il-product-name">
+            <p className="il-label">{product.categoryLabel}</p>
             <Title key={product.slug} as="h1" className="il-title">{product.name}</Title>
             {product.shortDescription && <Reveal as="p" index={4} className="il-lead">{product.shortDescription}</Reveal>}
           </div>
@@ -174,8 +175,8 @@ export default function ProductDetail() {
           <VStack gap={5}>
             <form className="il-panel" aria-labelledby="your-requirements" onSubmit={(e) => { e.preventDefault(); handleAdd(); }}>
               <VStack gap={5}>
-                <VStack gap={1}>
-                  <h2 id="your-requirements" className="il-h3">Your requirements</h2>
+                <VStack gap={0}>
+                  <h2 id="your-requirements" className="il-h3 il-panel-head">Your requirements</h2>
                   <Text color="secondary">Sizes are optional. If you're not sure, leave them blank and we'll ask.</Text>
                 </VStack>
                 <Grid columns={{ minWidth: 120, repeat: 'fit' }} gap={3}>
@@ -221,22 +222,24 @@ export default function ProductDetail() {
         </div>
       </section>
 
-      {/* Blue spec sheet cut against the description */}
+      {/* Specification table, then the description */}
       <section className="il-datasheet" aria-label="Product details">
-        {product.specs?.length > 0 && (
-          <div className="il-on-blue">
-            <Title>Specifications</Title>
-            <dl className="il-rows">
-              {product.specs.map((s) => <div key={s.label}><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
-            </dl>
-            {product.applications?.length > 0 && (
-              <>
-                <h2 className="il-h3">Used in</h2>
-                <ul className="il-chips">{product.applications.map((a) => <li key={a}>{a}</li>)}</ul>
-              </>
-            )}
-          </div>
-        )}
+        <div>
+          {product.specs?.length > 0 && (
+            <div className="il-table">
+              <h2 className="il-h3">Specifications</h2>
+              <dl className="il-rows">
+                {product.specs.map((s) => <div key={s.label}><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
+              </dl>
+            </div>
+          )}
+          {product.applications?.length > 0 && (
+            <div className="il-copy">
+              <h2 className="il-h3">Used in</h2>
+              <ul className="il-chips">{product.applications.map((a) => <li key={a}>{a}</li>)}</ul>
+            </div>
+          )}
+        </div>
         <div>
           {product.fullDescription && (
             <div className="il-copy"><h2 className="il-h3">About this product</h2><p>{product.fullDescription}</p></div>
@@ -244,20 +247,18 @@ export default function ProductDetail() {
           {product.features?.length > 0 && (
             <div className="il-copy"><h2 className="il-h3">Features</h2><ul className="il-list">{product.features.map((f) => <li key={f}>{f}</li>)}</ul></div>
           )}
-          {!product.specs?.length && product.applications?.length > 0 && (
-            <div className="il-copy"><h2 className="il-h3">Used in</h2><ul className="il-list">{product.applications.map((a) => <li key={a}>{a}</li>)}</ul></div>
-          )}
         </div>
       </section>
 
       {related.length > 0 && (
-        <section className="il-related" aria-label="Related products">
-          <Title>Related products</Title>
-          <Grid columns={{ minWidth: 240, repeat: 'fit' }} gap={4} as="ul">
+        <section className="il-section" aria-label="Related products">
+          <p className="il-label">See also</p>
+          <div className="il-head"><Title>Related <span className="il-inline il-blue-text">products</span></Title></div>
+          <ul className="il-cells is-3">
             {related.map((p, i) => (
               <Reveal as="li" key={p.id} index={i}><ProductCard product={p} /></Reveal>
             ))}
-          </Grid>
+          </ul>
         </section>
       )}
     </>

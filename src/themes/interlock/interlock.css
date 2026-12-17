@@ -110,22 +110,22 @@
     --_scaled-font-size-5xl: calc(4rem * var(--_dynamic-type-large-title, 1));
     --font-size-5xl: var(--_scaled-font-size-5xl);
     --text-heading-1-size: var(--font-size-2xl);
-    --text-heading-1-weight: 700;
+    --text-heading-1-weight: 300;
     --text-heading-1-leading: 1.08;
     --text-heading-2-size: var(--font-size-xl);
-    --text-heading-2-weight: 700;
+    --text-heading-2-weight: 300;
     --text-heading-2-leading: 1.12;
     --text-heading-3-size: var(--font-size-lg);
-    --text-heading-3-weight: 700;
+    --text-heading-3-weight: 300;
     --text-heading-3-leading: 1.4;
     --text-heading-4-size: var(--font-size-base);
-    --text-heading-4-weight: 700;
+    --text-heading-4-weight: 300;
     --text-heading-4-leading: 1.5;
     --text-heading-5-size: var(--font-size-sm);
-    --text-heading-5-weight: 700;
+    --text-heading-5-weight: 300;
     --text-heading-5-leading: 1.5385;
     --text-heading-6-size: var(--font-size-xs);
-    --text-heading-6-weight: 700;
+    --text-heading-6-weight: 300;
     --text-heading-6-leading: 1.6;
     --text-body-size: var(--font-size-base);
     --text-body-weight: var(--font-weight-normal);
@@ -203,7 +203,7 @@
     --color-overlay: light-dark(#00000080, #000000CC);
     --color-overlay-hover: light-dark(#0000000d, #ffffff0d);
     --color-overlay-pressed: light-dark(#0000001a, #ffffff1a);
-    --color-text-primary: light-dark(#0D0E11, #0D0E11);
+    --color-text-primary: light-dark(#2F3338, #2F3338);
     --color-text-secondary: light-dark(#4C5057, #4C5057);
     --color-text-disabled: light-dark(#8d9198, #4f545a);
     --color-text-accent: light-dark(#0a5685, #a6cceb);
@@ -720,6 +720,13 @@
   .astryx-button[data-variant="destructive"] {
     background-color: var(--color-error-muted);
     color: var(--color-on-error-muted);
+  }
+
+  .astryx-button {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+    font-size: 0.9375rem;
   }
 
   .astryx-button[data-variant="primary"] {
@@ -1626,22 +1633,22 @@
     --_scaled-font-size-5xl: calc(2.625rem * var(--_dynamic-type-large-title, 1));
     --font-size-5xl: var(--_scaled-font-size-5xl);
     --text-heading-1-size: var(--font-size-2xl);
-    --text-heading-1-weight: 700;
+    --text-heading-1-weight: 300;
     --text-heading-1-leading: 1.3846;
     --text-heading-2-size: var(--font-size-xl);
-    --text-heading-2-weight: 700;
+    --text-heading-2-weight: 300;
     --text-heading-2-leading: 1.4545;
     --text-heading-3-size: var(--font-size-lg);
-    --text-heading-3-weight: 700;
+    --text-heading-3-weight: 300;
     --text-heading-3-leading: 1.4737;
     --text-heading-4-size: var(--font-size-base);
-    --text-heading-4-weight: 700;
+    --text-heading-4-weight: 300;
     --text-heading-4-leading: 1.5;
     --text-heading-5-size: var(--font-size-sm);
-    --text-heading-5-weight: 700;
+    --text-heading-5-weight: 300;
     --text-heading-5-leading: 1.4286;
     --text-heading-6-size: var(--font-size-xs);
-    --text-heading-6-weight: 700;
+    --text-heading-6-weight: 300;
     --text-heading-6-leading: 1.6667;
     --text-body-size: var(--font-size-base);
     --text-body-weight: var(--font-weight-normal);

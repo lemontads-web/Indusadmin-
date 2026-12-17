@@ -32,7 +32,7 @@ export default function Saved() {
 
   return (
     <>
-      <PageHeader title="Saved products" accent="products" art="serpentine" lead="Products you chose to save. They stay in this browser until you remove them.">
+      <PageHeader title="Saved products" accent="products" lead="Products you chose to save. They stay in this browser until you remove them.">
         {notInList.length > 0 && (
           <HStack paddingBlockStart={2}>
             <Button label={`Add all ${notInList.length} to enquiry`} variant="primary" size="lg" onClick={addAll} />

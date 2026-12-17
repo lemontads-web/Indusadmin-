@@ -23,8 +23,8 @@ const Logo = () => (
   </RouterLink>
 );
 
-// Top bar, words only: logo on the left page margin, the pages, then the sales
-// number, saved products and the quote block, which ends at the right margin.
+// Top bar, words only: logo left, the pages in the centre, then the sales
+// number, saved products (once there are any) and the quote button.
 export default function Navbar({ strip = null }) {
   const { pathname } = useLocation();
   // The phone menu remembers the page it was opened on, so it closes by
@@ -70,9 +70,9 @@ export default function Navbar({ strip = null }) {
         </nav>
         <div className="il-bar-end">
           <a className="il-bar-phone" href={telHref(COMPANY.phone)}><span>{COMPANY.phone}</span></a>
-          <RouterLink className="il-bar-saved" href="/saved" aria-current={current('/saved')}>
-            <span>Saved{savedCount > 0 && ` (${savedCount})`}</span>
-          </RouterLink>
+          {savedCount > 0 && (
+            <RouterLink className="il-bar-saved" href="/saved" aria-current={current('/saved')}><span>Saved ({savedCount})</span></RouterLink>
+          )}
           <RouterLink className="il-quote" href="/enquiry" aria-label={`Get a quote${inList}`}>
             <span ref={bumpRef}><span className="il-quote-long">Get a </span>quote{enquiryCount > 0 && ` (${enquiryCount})`}</span>
           </RouterLink>
