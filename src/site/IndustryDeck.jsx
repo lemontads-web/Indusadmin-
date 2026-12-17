@@ -12,7 +12,8 @@ const INDUSTRIES = [
   { key: 'power-plant', name: 'Power plants', text: 'Immersion and tubular heaters for oil, water and air.' },
   { key: 'kitchen-equipment', name: 'Kitchen equipment', text: 'Hot plate, oven and kettle elements.' },
 ];
-const ALSO = 'Also rubber, corrugated boxes, PET blow moulding, moulds and dies, powder coating, water, oil and chemicals, air conditioning and cold rooms.';
+// Industries without a card; the list under the deck names all of them
+const MORE = ['Rubber', 'Corrugated boxes', 'PET blow moulding', 'Moulds and dies', 'Powder coating', 'Water, oil and chemicals', 'Air conditioning', 'Cold rooms'];
 
 const SHOW_MS = 3800; //  one card: 1.4 s to arrive (site.css), then time to read
 const STACK_MS = 2300; // all cards gather on the right, then the first one leaves
@@ -81,7 +82,11 @@ export default function IndustryDeck() {
           );
         })}
       </ul>
-      <p className="il-deck-also">{ALSO}</p>
+      {/* The name of the card being shown turns blue */}
+      <ul className="il-deck-list" aria-label="All industries">
+        {INDUSTRIES.map((c, i) => <li key={c.key} className={i === shown ? 'is-now' : undefined}>{c.name}</li>)}
+        {MORE.map((name) => <li key={name}>{name}</li>)}
+      </ul>
     </>
   );
 }
