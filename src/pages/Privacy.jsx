@@ -33,7 +33,7 @@ const sections = [
   {
     title: 'Where it is stored',
     body: [
-      'Enquiries and attached files are stored in our private enquiries inbox (hosted by Supabase), which only our staff can open. A copy of each enquiry is also emailed to our team.',
+      'Enquiries and attached files are stored in our private enquiries inbox (hosted by Supabase), which only our staff can open. A copy of each enquiry is also sent to our team by email and on WhatsApp (run by Meta).',
       'If you choose to contact us on WhatsApp, that conversation is handled by WhatsApp under its own privacy policy.',
     ],
   },
