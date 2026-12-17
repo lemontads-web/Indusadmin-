@@ -27,7 +27,7 @@ No icons, symbols, arrows or line drawings, in the top bar or anywhere else. But
 One 45-degree cut, sized by `--cut`. Inner pages open with a title, a product photo and a stepped blue line; every page closes with the blue wedge, except the enquiry pages.
 
 ## Text motion
-Titles rise into place word by word (`Title.jsx`), leads fade up after them (`Reveal.jsx`), one About paragraph brightens as it is scrolled past (`ScrollText.jsx`), and link underlines draw left to right. On Home the photo moves as four separate heaters: they arrive one by one, follow the mouse slightly and spread apart on scrolling (`HeroPhoto.jsx`). Forms, prices and phone numbers never move. Nothing moves for visitors who ask for reduced motion.
+Titles rise into place word by word (`Title.jsx`), leads fade up after them (`Reveal.jsx`), one About paragraph brightens as it is scrolled past (`ScrollText.jsx`), and link underlines draw left to right. On Home seven products take turns: each glides in from the left, holds, and leaves to the right (`HeroShowcase.jsx`, photos in `public/images/showcase/`). It waits under the mouse and with keyboard focus. No buttons or progress bar. Forms, prices and phone numbers never move. Nothing moves for visitors who ask for reduced motion.
 
 ## Files
 Theme: `src/themes/interlock/interlockTheme.ts` (rebuild with `npx astryx theme build` after edits). Page shapes and layout: `src/site/site.css`.

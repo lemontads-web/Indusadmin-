@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Button } from '@astryxdesign/core/Button';
 import { TextInput } from '@astryxdesign/core/TextInput';
 import RouterLink from '../site/RouterLink';
-import HeroPhoto from '../site/HeroPhoto';
+import HeroShowcase from '../site/HeroShowcase';
 import HeroTitle from '../site/HeroTitle';
 import HomeBanners from '../site/HomeBanners';
 import Reveal from '../site/Reveal';
@@ -50,7 +50,6 @@ export default function Home() {
   return (
     <>
       <section className="il-hero" aria-label="Introduction">
-        <HeroPhoto />
         <div className="il-hero-text">
           <HeroTitle />
           <Reveal as="p" index={4} className="il-lead">
@@ -61,6 +60,7 @@ export default function Home() {
             <Button label="Browse the range" variant="secondary" size="lg" href="/products" />
           </div>
         </div>
+        <HeroShowcase />
       </section>
 
       {/* Factories: black panel stepped up into the hero, the photo on white, blue locations panel */}

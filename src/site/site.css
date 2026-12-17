@@ -102,20 +102,26 @@ html:has(.ih-page) { -webkit-tap-highlight-color: rgb(19 111 168 / 0.18); }
 /* ── Home: hero ── */
 .il-hero { position: relative; isolation: isolate; overflow: hidden; background: #fff; display: grid; align-content: center;
   min-height: clamp(620px, calc(100svh - 77px + var(--cut)), 960px); padding: clamp(32px, 4vw, 56px) var(--gutter) calc(var(--cut) * 3 + 32px); }
-.il-hero-photo { position: absolute; z-index: -1; right: -7vw; top: 0; width: 74vw; margin: 0; }
-.il-hero-photo img { display: block; width: 100%; height: auto; }
-.il-hero-text { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(22px, 3.4svh, 34px); }
+.il-hero-text { justify-self: start; position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(22px, 3.4svh, 34px); }
 .il-hero .il-lead { max-width: 34ch; }
 .il-hero-title { font-size: clamp(2.5rem, min(5.9vw, 12.5svh), 6.25rem); line-height: 0.98; white-space: nowrap; }
 
-/* The photo, cut along the white gaps between the four heaters (see HeroPhoto.jsx) */
-.il-hero-photo { isolation: isolate; }
-.il-ring { display: block; mix-blend-mode: multiply; }
-.il-ring:not(.is-1) { position: absolute; inset: 0; }
-.il-ring.is-1 img { clip-path: polygon(0 0, 52% 0, 52% 4.8%, 49.5% 9.7%, 49.5% 41.2%, 30% 41.2%, 20.9% 32.3%, 0 30.7%); transform-origin: 34% 21%; }
-.il-ring.is-2 img { clip-path: polygon(52% 0, 100% 0, 100% 46.8%, 81.8% 42.8%, 76.4% 37.5%, 70.9% 34.6%, 49.5% 34.6%, 49.5% 9.7%, 52% 4.8%); transform-origin: 64% 14%; }
-.il-ring.is-3 img { clip-path: polygon(0 30.7%, 20.9% 32.3%, 30% 41.2%, 52.5% 41.2%, 52.5% 67.8%, 49.5% 84%, 47.3% 90.5%, 45.5% 100%, 0 100%); transform-origin: 37.5% 64%; }
-.il-ring.is-4 img { clip-path: polygon(49.5% 34.6%, 70.9% 34.6%, 76.4% 37.5%, 81.8% 42.8%, 100% 46.8%, 100% 100%, 45.5% 100%, 47.3% 90.5%, 49.5% 84%, 52.5% 67.8%, 52.5% 41.2%, 49.5% 41.2%); transform-origin: 67.5% 55%; }
+/* Product showcase (HeroShowcase.jsx): right side of the hero, above the panel's steps */
+.il-show { position: absolute; right: 0; top: 0; bottom: calc(var(--cut) * 2 + 12px); width: 56vw; display: flex; flex-direction: column; justify-content: center; padding-right: var(--gutter); }
+.il-show-stage { position: relative; aspect-ratio: 3 / 2; margin: 0 calc(var(--gutter) * -1) 0 -6vw;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 16%, #000 90%, transparent); }
+.il-show-stage img { position: absolute; left: 50%; top: 50%; width: 76%; height: auto; translate: -50% -50%; mix-blend-mode: multiply; user-select: none; }
+.il-show-stage { overflow: hidden; overflow: clip; overflow-clip-margin: 40px; }
+/* From left to right: waiting, next, now, past, gone */
+.il-show-stage .is-waiting { transform: translateX(-135%) rotate(-10deg) scale(0.5); opacity: 0; }
+.il-show-stage .is-next { transform: translateX(-82%) rotate(-7deg) scale(0.58); opacity: 0.3; }
+.il-show-stage .is-now { transform: none; opacity: 1; }
+.il-show-stage .is-past { transform: translateX(82%) rotate(7deg) scale(0.58); opacity: 0.3; }
+.il-show-stage .is-gone { transform: translateX(135%) rotate(10deg) scale(0.5); opacity: 0; }
+.il-show-name { align-self: flex-start; display: grid; gap: 2px; margin-left: 4vw; padding: 10px 0; color: inherit; text-decoration: none; line-height: 1.3; overflow: clip; }
+.il-show-name strong { font-weight: 700; font-size: 1.125rem; text-transform: uppercase; }
+.il-show-name span { color: var(--ih-blue); font-weight: 500; }
+.il-show-name:hover span { text-decoration: underline; text-underline-offset: 4px; }
 
 /* ── Home: factories ──
    The black panel steps up into the hero on the left, then the hero points down
@@ -277,7 +283,8 @@ html:has(.ih-page) { -webkit-tap-highlight-color: rgb(19 111 168 / 0.18); }
 /* ── Tablet ── */
 @media (max-width: 1099px) {
   .il-hero { min-height: min(84vw, calc(100svh - 77px + var(--cut))); }
-  .il-hero-photo { width: 84vw; right: -16vw; top: 2vw; }
+  .il-show { width: 54vw; }
+  .il-show-name { min-height: 94px; align-content: start; } /* room for a two-line name, so the page never jumps */
   .il-works { grid-template-columns: 1fr 1fr; }
   .il-places { grid-column: 1 / -1; margin: 0; padding: 20px var(--gutter); clip-path: none; grid-template-columns: 1fr 1fr; gap: 0 32px; }
   .il-places li:nth-last-child(2) { border: 0; }
@@ -293,11 +300,11 @@ html:has(.ih-page) { -webkit-tap-highlight-color: rgb(19 111 168 / 0.18); }
   .il-hero-title { font-size: clamp(2.4rem, 13.4vw, 6.25rem); }
   .il-h2 { font-size: clamp(1.6rem, 7.8vw, 3rem); }
   .il-title { font-size: clamp(1.75rem, 8.8vw, 3.75rem); }
-  /* Only the two heaters that are whole in the photo */
-  .il-hero { min-height: 0; align-content: start; padding-bottom: calc(var(--cut) * 3 + 50vw); }
-  .il-hero-photo { width: 132vw; right: auto; left: -15vw; top: auto; bottom: calc(var(--cut) * 2 - 1vw); }
-  .il-ring.is-2 { display: none; }
-  .il-ring.is-1 { visibility: hidden; }
+  .il-hero { min-height: 0; align-content: start; padding-bottom: calc(var(--cut) * 3 + 12px); }
+  .il-show { position: static; width: auto; margin-top: 28px; padding: 0; }
+  .il-show-stage { margin: 0 calc(var(--gutter) * -1); }
+  .il-show-stage img { width: 86%; }
+  .il-show-name { margin: 0; }
   .il-works { grid-template-columns: 1fr; }
   .il-works-text { margin: 0; padding: calc(var(--cut) * 2 + 40px) var(--gutter) 48px; clip-path: none; }
   .il-works-photo { margin: 0; border: 0; }
@@ -336,22 +343,14 @@ html:has(.ih-page) { -webkit-tap-highlight-color: rgb(19 111 168 / 0.18); }
     transition: opacity 600ms ease-out, transform 800ms var(--ease-entrance, ease-out); transition-delay: calc(var(--i, 0) * 80ms); }
   html.ih-motion .ih-reveal.is-in { opacity: 1; transform: none; }
 
-  /* Hero: the four heaters arrive from different sides while the panel rises to meet them */
-  html.ih-motion .il-ring img { animation: il-ring-in 1300ms calc(var(--n) * 130ms + 100ms) cubic-bezier(0.16, 1, 0.3, 1) both; }
-  .il-ring.is-1 { --n: 0; --fx: -10%; --fy: -60%; --fr: -14deg; --dx: -4%; --dy: -12%; --dr: -5deg; --k: 14px; }
-  .il-ring.is-2 { --n: 1; --fx: 45%; --fy: -35%; --fr: 12deg; --dx: 9%; --dy: -9%; --dr: 6deg; --k: -20px; }
-  .il-ring.is-3 { --n: 2; --fx: -30%; --fy: 45%; --fr: -50deg; --dx: -6%; --dy: 7%; --dr: -14deg; --k: 26px; }
-  .il-ring.is-4 { --n: 3; --fx: 45%; --fy: 45%; --fr: 60deg; --dx: 8%; --dy: 5%; --dr: 16deg; --k: -12px; }
-  @keyframes il-ring-in { from { opacity: 0; transform: translate(var(--fx), var(--fy)) rotate(var(--fr)); } 40% { opacity: 1; } to { transform: none; } }
-  /* Each heater follows the mouse a little, by its own amount */
-  html.ih-motion .il-ring { translate: calc(var(--mx, 0) * var(--k)) calc(var(--my, 0) * var(--k)); transition: translate 900ms cubic-bezier(0.16, 1, 0.3, 1); }
-  /* Scrolling down spreads them apart */
-  @supports (animation-timeline: scroll()) {
-    html.ih-motion .il-ring { animation: il-ring-drift linear both; animation-timeline: scroll(root); animation-range: 0 90vh; transform-origin: 50% 50%; }
-    @keyframes il-ring-drift { to { transform: translate(var(--dx), var(--dy)) rotate(var(--dr)); } }
-  }
+  /* Hero: the first product glides in while the panel rises */
   html.ih-motion .il-works { animation: il-rise 1000ms 100ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
   @keyframes il-rise { from { transform: translateY(64px); } to { transform: none; } }
+  /* Showcase: one long, soft move. Going in is slower than fading out */
+  html.ih-motion .il-show-stage img { transition: transform 2100ms cubic-bezier(0.65, 0, 0.12, 1), opacity 1540ms cubic-bezier(0.4, 0, 0.2, 1); will-change: transform; }
+  html.ih-motion .il-show-name > * { animation: il-name 1260ms 770ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  html.ih-motion .il-show-name > span { animation-delay: 910ms; }
+  @keyframes il-name { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
 
   a:hover .ih-photo img, .il-tile:hover > img { transform: scale(1.05); }
 
