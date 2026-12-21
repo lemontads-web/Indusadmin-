@@ -1,16 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import RouterLink from './RouterLink';
-import { INDUSTRIES as ALL, withProducts } from '../data/needs';
+import { INDUSTRIES, withProducts } from '../data/needs';
 
 // From the company's own list of customers' industries. Pictures:
 // public/images/industries/<slug>-440|880.webp (illustrations, not customers' sites).
-const INDUSTRIES = ALL.filter((c) => c.picture);
-// Industries without a card; the list under the deck names all of them
-const MORE = ALL.filter((c) => !c.picture);
 const hrefOf = (c) => `/products?industry=${c.slug}`;
 
-const SHOW_MS = 3800; //  one card: 1.4 s to arrive (site.css), then time to read
-const STACK_MS = 2300; // all cards gather on the right, then the first one leaves
+const SHOW_MS = 4200; //  one card: 1.8 s to arrive (site.css), then time to read
+const STACK_MS = 3300; // all cards gather on the right, then the first one leaves
 
 // Deck of cards (.il-deck in site.css). All cards start in a stack on the
 // right. One after another floats to the middle, is shown, and moves on to a
@@ -31,7 +28,7 @@ export default function IndustryDeck({ products }) {
     return () => io.disconnect();
   }, [moves]);
 
-  const linked = new Set(withProducts(ALL, products).map((c) => c.slug));
+  const linked = new Set(withProducts(INDUSTRIES, products).map((c) => c.slug));
   const item = (c) => (linked.has(c.slug) ? <RouterLink href={hrefOf(c)}>{c.label}</RouterLink> : c.label);
 
   const running = moves && onScreen;
@@ -57,7 +54,7 @@ export default function IndustryDeck({ products }) {
           return (
             <li
               key={c.slug}
-              className={side === 0 ? 'is-shown' : undefined}
+              className={side === 0 ? 'is-shown' : depth > 2 ? 'is-deep' : undefined}
               style={{ '--i': i, '--side': side, '--depth': side === 0 ? 0 : Math.min(depth, 4), '--lean': i % 2 ? 1 : -1, zIndex: side === 0 ? 50 : 40 - depth }}
               onClick={moves ? () => setShown(i) : undefined}
             >
@@ -74,8 +71,8 @@ export default function IndustryDeck({ products }) {
                   draggable="false"
                 />
                 <h3>{c.label}</h3>
-                {/* Repeats the link in the list below, so it is hidden from keyboard and screen readers */}
-                {linked.has(c.slug) && (side === 0 || !moves) && <RouterLink href={hrefOf(c)} tabIndex={-1} aria-hidden="true">See the heaters</RouterLink>}
+                {/* The whole card is the link. It repeats the one in the list below, so it is hidden from keyboard and screen readers */}
+                {linked.has(c.slug) && (side === 0 || !moves) && <RouterLink href={hrefOf(c)} tabIndex={-1} aria-hidden="true" className="il-deck-link" />}
               </div>
             </li>
           );
@@ -84,7 +81,6 @@ export default function IndustryDeck({ products }) {
       {/* The name of the card being shown turns blue */}
       <ul className="il-deck-list" aria-label="All industries">
         {INDUSTRIES.map((c, i) => <li key={c.slug} className={i === shown ? 'is-now' : undefined}>{item(c)}</li>)}
-        {MORE.map((c) => <li key={c.slug}>{item(c)}</li>)}
       </ul>
     </>
   );

@@ -23,17 +23,17 @@ export const NEEDS = [
   { slug: 'control', label: 'Measure and control heat', lead: 'Sensors that read the temperature, and units that keep it steady.', slugs: ['head-type-thermocouples'], families: ['thermocouples', 'temperature-controllers'] },
 ];
 
-// `picture`: the industry has a card in the deck on Home (public/images/industries).
+// Each has a card in the deck on Home, with its picture in public/images/industries.
 // `slugs` without `uses`: no product names this industry yet, so the link is our own suggestion.
 export const INDUSTRIES = [
-  { slug: 'plastic', label: 'Plastic', picture: true, lead: 'Heat for melting plastic, and keeping it hot until it fills the mould.', slugs: ['ceramic-band-heaters'], uses: /plastic (?!bottle)|hot runner/i },
-  { slug: 'packaging', label: 'Packaging', picture: true, lead: 'Heat for sealing bags and shrinking film.', slugs: ['high-density-cartridge-heaters', 'cast-in-plate-heaters', 'medium-wave-quartz-infrared-heaters'], uses: /packag|sealing|shrink/i },
-  { slug: 'food-processing', label: 'Food processing', picture: true, lead: 'Heat for cooking, baking, drying and packing food.', slugs: ['concentric-ring-oven-heaters'], uses: /food/i },
-  { slug: 'medical', label: 'Medical', picture: true, lead: 'Heat for medical machines.', slugs: ['u-shaped-tubular-heaters'], uses: /medical/i },
-  { slug: 'automotive', label: 'Automotive', picture: true, lead: 'Heat for moulding plastic parts and drying paint.', slugs: ['short-wave-infrared-heaters', 'ceramic-band-heaters', 'high-density-cartridge-heaters', 'hot-runner-nozzle-with-coil-heater', 'manifold-heaters'] },
-  { slug: 'foundry', label: 'Metal casting', picture: true, lead: 'Heat for moulds and metal blocks.', slugs: ['split-type-cartridge-heaters'], uses: /metal casting/i },
-  { slug: 'power-plant', label: 'Power plants', picture: true, lead: 'Heat for water, oil and air.', slugs: ['screw-plug-immersion-heaters', 'flange-immersion-heaters', 'finned-air-heaters'] },
-  { slug: 'kitchen-equipment', label: 'Kitchens', picture: true, lead: 'Heat for ovens, hot plates and kettles.', slugs: ['spiral-hot-plate-heaters'], uses: /kitchen|kettle/i },
+  { slug: 'plastic', label: 'Plastic', lead: 'Heat for melting plastic, and keeping it hot until it fills the mould.', slugs: ['ceramic-band-heaters'], uses: /plastic (?!bottle)|hot runner/i },
+  { slug: 'packaging', label: 'Packaging', lead: 'Heat for sealing bags and shrinking film.', slugs: ['high-density-cartridge-heaters', 'cast-in-plate-heaters', 'medium-wave-quartz-infrared-heaters'], uses: /packag|sealing|shrink/i },
+  { slug: 'food-processing', label: 'Food processing', lead: 'Heat for cooking, baking, drying and packing food.', slugs: ['concentric-ring-oven-heaters'], uses: /food/i },
+  { slug: 'medical', label: 'Medical', lead: 'Heat for medical machines.', slugs: ['u-shaped-tubular-heaters'], uses: /medical/i },
+  { slug: 'automotive', label: 'Automotive', lead: 'Heat for moulding plastic parts and drying paint.', slugs: ['short-wave-infrared-heaters', 'ceramic-band-heaters', 'high-density-cartridge-heaters', 'hot-runner-nozzle-with-coil-heater', 'manifold-heaters'] },
+  { slug: 'foundry', label: 'Metal casting', lead: 'Heat for moulds and metal blocks.', slugs: ['split-type-cartridge-heaters'], uses: /metal casting/i },
+  { slug: 'power-plant', label: 'Power plants', lead: 'Heat for water, oil and air.', slugs: ['screw-plug-immersion-heaters', 'flange-immersion-heaters', 'finned-air-heaters'] },
+  { slug: 'kitchen-equipment', label: 'Kitchens', lead: 'Heat for ovens, hot plates and kettles.', slugs: ['spiral-hot-plate-heaters'], uses: /kitchen|kettle/i },
   { slug: 'rubber', label: 'Rubber', lead: 'Heat for shaping and hardening rubber.', slugs: ['mica-band-heaters'], uses: /rubber/i },
   { slug: 'cardboard-boxes', label: 'Cardboard boxes', lead: 'Heat for drying coated paper and for box making machines.', slugs: ['short-wave-infrared-heaters', 'high-density-cartridge-heaters', 'u-shaped-tubular-heaters'] },
   { slug: 'plastic-bottles', label: 'Plastic bottles', lead: 'Heat that softens the plastic before it is blown into a bottle.', slugs: ['short-wave-infrared-heaters'], uses: /bottle/i },

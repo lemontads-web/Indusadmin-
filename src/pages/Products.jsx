@@ -94,7 +94,7 @@ export default function Products() {
       <PageHeader
         title={(active || pick)?.label || 'Our heaters'}
         accent={pick ? pick.label : active ? active.label.split(' ').pop() : 'heaters'}
-        photo={active?.image || (pick && (pick.picture ? `/images/industries/${pick.slug}-880.webp` : photosOf(productsFor(pick, products)[0])[0].src))}
+        photo={active?.image || (pick && (way === 'industry' ? `/images/industries/${pick.slug}-880.webp` : photosOf(productsFor(pick, products)[0])[0].src))}
         lead={pick?.lead || active?.desc || 'We can make every heater in your size and power.'}
         aside={active || pick ? undefined : search}
       >

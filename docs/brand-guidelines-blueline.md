@@ -18,7 +18,7 @@ Content 1344 px wide. A 3 px blue line on top of the page and over the footer. S
 No icons, arrows or drawings, except the rising line over the company milestones (`MilestoneGraph.jsx`). Write so that someone who has never bought a heater understands it: "tube", not "sheath"; "power", not "wattage"; codes such as SS304 only in the details table. Say a thing once, in the place it belongs: no labels that repeat a title, no hints that state the obvious, no sales phrases. No counts or statistics; the blue band carries three facts in words.
 
 ## Industry pictures
-The eight pictures in `public/images/industries/` are AI-made illustrations of each industry (Z-Image Turbo, run on the owner's PC, December 2026). They are not customers' sites and must not be described as such. Replace them with real photos when available; keep the names and a square shape.
+The sixteen pictures in `public/images/industries/` are AI-made illustrations of each industry (Z-Image Turbo, run on the owner's PC, December 2026). They are not customers' sites and must not be described as such. Replace them with real photos when available; keep the names and a square shape.
 
 ## Motion
 Title words rise, products glide left to right in the hero, industry cards leave a stack one by one and gather again (`IndustryDeck.jsx`), cells fade up, underlines draw. Nothing moves under reduced motion.
