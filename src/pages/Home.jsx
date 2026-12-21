@@ -55,7 +55,7 @@ export default function Home() {
           </div>
           <RouterLink href="/products" className="il-more"><span>View all products</span></RouterLink>
         </div>
-        <ul className="il-cells is-3">
+        <ul className="il-cells is-3 is-boxes">
           {families.map((c, i) => (
             <Reveal as="li" key={c.slug} index={i % 3}>
               <RouterLink href={`/products?category=${c.slug}`} className="il-cat">

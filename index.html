@@ -24,9 +24,26 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Ceramic band heaters made by Indus Heaters" />
     <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- First screen while the page loads: same top bar size as the website (site.css .il-top) -->
+    <style>
+      .boot { min-height: 100vh; background: #fff; border-top: 3px solid #136fa8; font-family: 'Gilroy', Arial, sans-serif; }
+      .boot-bar { position: relative; display: flex; align-items: center; height: 77px; padding: 0 max(clamp(20px, 4vw, 48px), calc((100vw - 1344px) / 2)); border-bottom: 1px solid #dcdfe3; overflow: hidden; }
+      .boot-bar img { display: block; height: 30px; width: auto; }
+      .boot-bar::after { content: ""; position: absolute; left: 0; bottom: 0; width: 30%; height: 2px; background: #136fa8; animation: boot 1.2s ease-in-out infinite; }
+      .boot p { margin: 0; padding: 40px max(clamp(20px, 4vw, 48px), calc((100vw - 1344px) / 2)); color: #40444b; font-size: 1.0625rem; line-height: 1.55; }
+      @keyframes boot { from { transform: translateX(-100%); } to { transform: translateX(334%); } }
+      @media (max-width: 479px) { .boot-bar img { height: auto; width: clamp(112px, 37vw, 176px); } }
+      @media (prefers-reduced-motion: reduce) { .boot-bar::after { animation: none; width: 100%; } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="boot">
+        <div class="boot-bar"><img src="/src/assets/logo-blue.png" alt="Indus Heaters" width="1460" height="202" /></div>
+        <noscript><p>Please turn on JavaScript to see our products, or call <a href="tel:+919382733045">+91 93827 33045</a>.</p></noscript>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

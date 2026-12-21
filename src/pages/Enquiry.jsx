@@ -25,7 +25,7 @@ import { useCatalogue } from '../data/catalogueContext';
 import useWhatsAppRequest from '../hooks/useWhatsAppRequest';
 import usePageTitle from '../hooks/usePageTitle';
 
-const RECIPIENT_EMAIL = 'shashank1341@gmail.com';
+// Who receives the email copy is set in the Basin account, not here.
 const BASIN_ENDPOINT = 'https://usebasin.com/f/7ada9d583ec3';
 const MAX_FILES = 5;
 const MAX_BYTES = 10 * 1024 * 1024;
@@ -151,7 +151,6 @@ export default function Enquiry() {
     Object.keys(EMPTY_FORM).forEach((k) => data.set(k, get(k)));
     data.set('reference', ref);
     data.set('form_name', 'Indus Heaters Enquiry');
-    data.set('recipient_email', RECIPIENT_EMAIL);
     data.set('order_details', formatOrderDetails(items) || 'No product chosen, see the message');
     data.set('product_count', String(items.length));
     data.set('subject', `Indus Heaters Enquiry - ${get('companyName') || get('buyerName')}`);

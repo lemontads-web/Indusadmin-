@@ -74,25 +74,32 @@ export default function HeroShowcase() {
           // Photos load one turn ahead, so the page opens with two, not seven
           if (i > turn + 1) return null;
           return (
-            <img
+            // Clicking a product opens it. The name below is the same link for
+            // keyboards and screen readers, so this one is left out for them.
+            <RouterLink
               key={p.slug}
+              href={`/products/${p.category}/${p.slug}`}
               className={started ? place(away, count) : 'is-next'}
+              tabIndex={-1}
+              aria-hidden="true"
+              draggable="false"
+            >
+            <img
               src={`/images/showcase/${p.slug}-1300.webp`}
               srcSet={`/images/showcase/${p.slug}-700.webp 700w, /images/showcase/${p.slug}-1300.webp 1300w`}
               sizes="(max-width: 767px) 88vw, 46vw"
-              alt={away === 0 ? p.name : ''}
-              aria-hidden={away === 0 ? undefined : true}
+              alt=""
               width="1300"
               height="867"
               fetchPriority={i === 0 ? 'high' : 'low'}
               draggable="false"
             />
+            </RouterLink>
           );
         })}
       </div>
       <RouterLink key={now.slug} href={`/products/${now.category}/${now.slug}`} className="il-show-name">
         <strong>{now.name}</strong>
-        <span>View product</span>
       </RouterLink>
     </section>
   );

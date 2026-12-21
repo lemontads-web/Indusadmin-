@@ -1,23 +1,11 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { Suspense, lazy } from 'react';
+import { Suspense } from 'react';
 import { Spinner } from '@astryxdesign/core/Spinner';
 import { HStack } from '@astryxdesign/core/Layout';
 import MainLayout from './components/layout/MainLayout';
 import ScrollToTop from './components/ScrollToTop';
 import CatalogueProvider from './data/CatalogueProvider';
-
-const Home = lazy(() => import('./pages/Home'));
-const Products = lazy(() => import('./pages/Products'));
-const ProductDetail = lazy(() => import('./pages/ProductDetail'));
-const Enquiry = lazy(() => import('./pages/Enquiry'));
-const EnquirySuccess = lazy(() => import('./pages/EnquirySuccess'));
-const About = lazy(() => import('./pages/About'));
-const Saved = lazy(() => import('./pages/Saved'));
-const Contact = lazy(() => import('./pages/Contact'));
-const Privacy = lazy(() => import('./pages/Privacy'));
-const NotFound = lazy(() => import('./pages/NotFound'));
-// Admin panel: separate download, only fetched when someone opens /admin
-const AdminApp = lazy(() => import('./admin/AdminApp'));
+import { Home, Products, ProductDetail, Enquiry, EnquirySuccess, About, Saved, Contact, Privacy, NotFound, AdminApp } from './routes';
 
 // Public pages load inside the site frame, so the header and footer stay put.
 // Full height: the closing section stays below the fold and animates only when reached.
