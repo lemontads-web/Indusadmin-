@@ -84,7 +84,7 @@ export default function Navbar({ strip = null }) {
           <PhoneMenu
             isOpen={menuOpen}
             onOpenChange={setMenuOpen}
-            header={<Logo />}
+            logo={<Logo />}
             pathname={pathname}
             pages={PAGES}
             categories={categories}

@@ -106,6 +106,32 @@ html:has(.ih-page) { -webkit-tap-highlight-color: rgb(19 111 168 / 0.18); }
   .il-bar-end { gap: 14px; }
 }
 
+/* ── Phone menu (PhoneMenu.jsx): page names large, heater types small, buttons always in reach ── */
+.il-menu { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--color-text-primary); overflow: hidden; }
+.il-menu::backdrop { background: rgb(16 32 48 / 0.45); }
+html:has(.il-menu[open]) { overflow: hidden; }
+.il-menu a { color: inherit; text-decoration: none; }
+.il-menu-body { display: flex; flex-direction: column; height: 100%; margin-left: auto; background: #fff; border-top: 3px solid var(--ih-blue); }
+.il-menu-bar { flex: none; display: flex; align-items: center; justify-content: space-between; height: 66px; padding-inline: var(--gutter); border-bottom: 1px solid var(--ih-line); }
+.il-menu-bar > a { display: flex; align-items: center; min-height: 48px; }
+.il-menu-close { min-height: 46px; padding: 0; border: 0; background: none; color: var(--ih-blue); font-size: 0.9375rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
+.il-menu-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 8px var(--gutter) 24px; }
+.il-menu ul { list-style: none; margin: 0; padding: 0; }
+.il-menu-pages li { border-bottom: 1px solid var(--ih-line); }
+.il-menu-pages a { display: flex; align-items: center; min-height: 64px; font-size: 1.625rem; line-height: 1.2; text-transform: uppercase; }
+.il-menu-pages a[aria-current] { color: var(--ih-blue); font-weight: 700; }
+.il-menu h2 { margin: 28px 0 6px; font-size: 1rem; font-weight: 700; line-height: 1.4; }
+.il-menu-types { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+.il-menu-types a { display: flex; align-items: center; min-height: 44px; font-size: 1rem; line-height: 1.3; color: var(--color-text-secondary); }
+.il-menu-types li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.il-menu a:not(.is-main):active { color: var(--ih-blue); }
+.il-menu-end { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px var(--gutter) calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--ih-line); }
+.il-menu-end a { display: flex; align-items: center; justify-content: center; min-height: 50px; border: 1px solid var(--color-text-primary); font-size: 0.9375rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.il-menu-end .is-main { grid-column: 1 / -1; background: var(--ih-blue); border-color: var(--ih-blue); color: #fff; }
+@media (max-height: 700px) { .il-menu-pages a { min-height: 52px; font-size: 1.375rem; } .il-menu h2 { margin-top: 20px; } }
+@media (min-width: 600px) { .il-menu-body { width: 420px; --gutter: 32px; } }
+@media (max-width: 479px) { .il-menu-close { font-size: 0.875rem; letter-spacing: 0.06em; } }
+
 /* ── Product photos on white ── */
 .ih-photo { overflow: hidden; background: #fff; }
 .ih-photo img { transition: transform 600ms var(--ease-move, ease-out); }
@@ -400,6 +426,17 @@ html:has(.ih-page) { -webkit-tap-highlight-color: rgb(19 111 168 / 0.18); }
   html.ih-motion .ih-reveal { opacity: 0; transform: translateY(20px);
     transition: opacity 600ms ease-out, transform 800ms var(--ease-entrance, ease-out), box-shadow 250ms ease; transition-delay: calc(var(--i, 0) * 80ms), calc(var(--i, 0) * 80ms), 0ms; }
   html.ih-motion .ih-reveal.is-in { opacity: 1; transform: none; }
+
+  /* Phone menu: fades in, the page names follow one by one */
+  html.ih-motion .il-menu, html.ih-motion .il-menu::backdrop { opacity: 0; transition: opacity 260ms ease, display 260ms allow-discrete, overlay 260ms allow-discrete; }
+  html.ih-motion .il-menu[open], html.ih-motion .il-menu[open]::backdrop { opacity: 1; }
+  @starting-style { html.ih-motion .il-menu[open], html.ih-motion .il-menu[open]::backdrop { opacity: 0; } }
+  html.ih-motion .il-menu[open] .il-menu-pages li { animation: il-menu-in 520ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--n, 0) * 45ms + 60ms); }
+  html.ih-motion .il-menu-pages li:nth-child(2) { --n: 1; }
+  html.ih-motion .il-menu-pages li:nth-child(3) { --n: 2; }
+  html.ih-motion .il-menu-pages li:nth-child(4) { --n: 3; }
+  html.ih-motion .il-menu-pages li:nth-child(5) { --n: 4; }
+  @keyframes il-menu-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
   /* Showcase: one long, soft move. Going in is slower than fading out */
   html.ih-motion .il-show-stage a { transition: transform 2100ms cubic-bezier(0.65, 0, 0.12, 1), opacity 1540ms cubic-bezier(0.4, 0, 0.2, 1); will-change: transform; }
