@@ -1,3 +1,4 @@
+import { Suspense, lazy } from 'react';
 import { Button } from '@astryxdesign/core/Button';
 import RouterLink from '../site/RouterLink';
 import HeroShowcase from '../site/HeroShowcase';
@@ -8,10 +9,14 @@ import IndustryDeck from '../site/IndustryDeck';
 import NeedPicker from '../site/NeedPicker';
 import Reveal from '../site/Reveal';
 import Title from '../site/Title';
+import SampleTestimonials from '../site/SampleTestimonials';
 import { NEEDS, withProducts } from '../data/needs';
 import { useCatalogue } from '../data/catalogueContext';
 import { whatsappLink } from '../utils/whatsapp';
 import usePageTitle from '../hooks/usePageTitle';
+
+// The steps of making a heater: development server only, left out of the published site
+const SampleSections = import.meta.env.DEV ? lazy(() => import('../site/SampleSections')) : null;
 
 // The four details that decide a heater
 const DETAILS = [
@@ -117,6 +122,10 @@ export default function Home() {
           ))}
         </ul>
       </section>
+
+      {SampleSections && <Suspense fallback={null}><SampleSections /></Suspense>}
+
+      <SampleTestimonials />
     </>
   );
 }
