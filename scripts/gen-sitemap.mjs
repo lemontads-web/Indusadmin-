@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { NEEDS, INDUSTRIES } from '../src/data/needs.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const SITE = 'https://indus-heaters.vercel.app';
+const SITE = 'https://indusadmin.vercel.app';
 const products = JSON.parse(readFileSync(`${root}src/data/products.json`, 'utf8'));
 const categories = [...new Set(products.map((p) => p.category))];
 const today = new Date().toISOString().slice(0, 10);

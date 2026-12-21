@@ -9,7 +9,7 @@ export const COMPANY = {
   // Main sales number (shown on Contact and in the footer)
   phone: '+91 93827 33045',
   // Public site address (used for Google's business data)
-  siteUrl: 'https://indus-heaters.vercel.app',
+  siteUrl: 'https://indusadmin.vercel.app',
   // Opening hours: shown on Contact and sent to Google. 24-hour "HH:MM"; empty = closed.
   hours: [
     { label: 'Monday – Friday', days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' },

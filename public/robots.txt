@@ -3,4 +3,4 @@ User-agent: *
 Disallow: /admin
 Allow: /
 
-Sitemap: https://indus-heaters.vercel.app/sitemap.xml
+Sitemap: https://indusadmin.vercel.app/sitemap.xml

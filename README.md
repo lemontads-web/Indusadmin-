@@ -2,7 +2,7 @@
 
 Public website for Indus Heaters Private Limited (industrial heater manufacturer, Chennai) plus a staff admin panel at `/admin` for products, categories, photos and enquiries.
 
-Live: https://indus-heaters.vercel.app
+Live: https://indusadmin.vercel.app
 
 ## Stack
 
