@@ -1,9 +1,9 @@
 import { COMPANY } from '../data/company';
 
-// Blue band across the page: three plain facts, all of them checkable
+// Blue band across the page: three plain facts, given by the company
 const FACTS = [
   { title: `Since ${COMPANY.foundedYear}`, text: 'Making heaters in Chennai' },
-  { title: 'Two factories', text: 'Our own, in Chennai and Mutlur' },
+  { title: '500+', text: 'Happy customers' },
   { title: 'Made to order', text: 'To the size and power you need' },
 ];
 
