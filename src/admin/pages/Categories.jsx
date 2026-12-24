@@ -109,7 +109,7 @@ export default function Categories() {
     <>
       <PageHeader
         title="Categories"
-        subtitle="The order here is the order on the Home page, in the menu and in the footer."
+        subtitle="The order here is the order on the Home page and in the menu."
         actions={editing !== 'new' && <Button onClick={() => { setRemoving(null); setEditing('new'); }}><Plus className="w-5 h-5" aria-hidden="true" /> Add a category</Button>}
       />
       <div className="mb-4"><Notice type="error" title="Something went wrong" onClose={() => setError('')}>{error}</Notice></div>

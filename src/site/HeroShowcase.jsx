@@ -23,7 +23,7 @@ const place = (away, count) => {
 // leaves to the right (.il-show in site.css). It waits while the mouse or
 // keyboard focus is on it and when it is off screen. Under reduced motion it is
 // one still product.
-const TURN_MS = 5200; // 2.1 s moving (site.css), then about 3 s still
+const TURN_MS = 2850; // 1.35 s moving (site.css), then 1.5 s still
 
 export default function HeroShowcase() {
   const { products } = useCatalogue();

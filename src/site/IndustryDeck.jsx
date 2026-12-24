@@ -6,19 +6,29 @@ import { INDUSTRIES, withProducts } from '../data/needs';
 // public/images/industries/<slug>-440|880.webp (illustrations, not customers' sites).
 const hrefOf = (c) => `/products?industry=${c.slug}`;
 
-const SHOW_MS = 4200; //  one card: 1.8 s to arrive (site.css), then time to read
-const STACK_MS = 3300; // all cards gather on the right, then the first one leaves
+// Same pace as the showcase at the top of Home (HeroShowcase.jsx)
+const TURN_MS = 2850; // 1.35 s moving (site.css), then 1.5 s still
+const COUNT = INDUSTRIES.length;
+const HALF = Math.floor(COUNT / 2);
+// Cards this far to either side of the middle are seen. The rest are invisible,
+// which is where a card crosses from the left end of the ring to the right end
+const SEEN = 3;
+// Steps from the middle card, the short way round the ring
+const offsetOf = (i, shown) => ((i - shown + COUNT + HALF) % COUNT) - HALF;
 
-// Deck of cards (.il-deck in site.css). All cards start in a stack on the
-// right. One after another floats to the middle, is shown, and moves on to a
-// stack on the left; after the last one they all float back to the right.
-// `shown` is the card in the middle, -1 while they are stacked. It loops
-// by itself for as long as it is on screen, also under the mouse. The card in the
-// middle opens that industry's heaters; a click on another card brings it there. Under reduced motion the cards are a plain grid.
+// Deck of cards (.il-deck in site.css), an endless ring: the next cards wait in a
+// stack on the right, one at a time glides to the middle, is shown, and moves on
+// to a stack on the left. The last industry is followed by the first like any
+// other step. `shown` is the card in the middle. It loops by itself for as long as
+// it is on screen, also under the mouse. The card in the middle opens that
+// industry's heaters; a click on another card brings it there. Under reduced
+// motion the cards are a plain grid.
 export default function IndustryDeck({ products }) {
   const moves = document.documentElement.classList.contains('ih-motion');
   const ref = useRef(null);
-  const [shown, setShown] = useState(-1);
+  // `from` is the card that was in the middle before this one
+  const [{ shown, from }, setDeck] = useState({ shown: 0, from: 0 });
+  const show = (i) => setDeck((d) => (i === d.shown ? d : { shown: i, from: d.shown }));
   const [onScreen, setOnScreen] = useState(false);
 
   useEffect(() => {
@@ -34,29 +44,27 @@ export default function IndustryDeck({ products }) {
   const running = moves && onScreen;
   useEffect(() => {
     if (!running) return undefined;
-    const timer = setTimeout(
-      () => setShown((i) => (i + 1 < INDUSTRIES.length ? i + 1 : -1)),
-      shown < 0 ? STACK_MS : SHOW_MS,
-    );
+    const timer = setTimeout(() => setDeck((d) => ({ shown: (d.shown + 1) % COUNT, from: d.shown })), TURN_MS);
     return () => clearTimeout(timer);
   }, [running, shown]);
 
   return (
     <>
-      <ul
-        ref={ref}
-        className={`il-deck${moves ? '' : ' is-still'}${shown < 0 ? ' is-stacked' : ''}`}
-      >
+      <ul ref={ref} className={`il-deck${moves ? '' : ' is-still'}`}>
         {INDUSTRIES.map((c, i) => {
-          // Cards still to come wait on the right (side 1), seen ones on the left (-1)
-          const side = shown < 0 || i > shown ? 1 : i < shown ? -1 : 0;
-          const depth = shown < 0 ? i : Math.abs(i - shown) - 1;
+          // Cards to come are on the right (side 1), seen ones on the left (-1)
+          const off = offsetOf(i, shown);
+          const side = Math.sign(off);
+          const depth = Math.min(Math.max(Math.abs(off) - 1, 0), SEEN); // place in the stack
+          // A card coming back into sight takes its place at once, then fades in
+          const back = Math.abs(offsetOf(i, from)) > SEEN;
+          const place = off === 0 ? 'is-shown' : Math.abs(off) > SEEN ? 'is-far' : back ? 'is-back' : undefined;
           return (
             <li
               key={c.slug}
-              className={side === 0 ? 'is-shown' : depth > 2 ? 'is-deep' : undefined}
-              style={{ '--i': i, '--side': side, '--depth': side === 0 ? 0 : Math.min(depth, 4), '--lean': i % 2 ? 1 : -1, zIndex: side === 0 ? 50 : 40 - depth }}
-              onClick={moves ? () => setShown(i) : undefined}
+              className={moves ? place : undefined}
+              style={{ '--side': side, '--depth': depth, '--lean': i % 2 ? 1 : -1, zIndex: off === 0 ? 50 : 40 - Math.abs(off) }}
+              onClick={moves ? () => show(i) : undefined}
             >
               <div className="il-deck-card">
                 <img
@@ -80,7 +88,7 @@ export default function IndustryDeck({ products }) {
       </ul>
       {/* The name of the card being shown turns blue */}
       <ul className="il-deck-list" aria-label="All industries">
-        {INDUSTRIES.map((c, i) => <li key={c.slug} className={i === shown ? 'is-now' : undefined}>{item(c)}</li>)}
+        {INDUSTRIES.map((c, i) => <li key={c.slug} className={moves && i === shown ? 'is-now' : undefined}>{item(c)}</li>)}
       </ul>
     </>
   );

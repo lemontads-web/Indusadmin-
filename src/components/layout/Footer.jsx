@@ -1,79 +1,67 @@
-import { Grid } from '@astryxdesign/core/Grid';
-import { HStack, VStack } from '@astryxdesign/core/Layout';
-import { Text } from '@astryxdesign/core/Text';
+import { VStack } from '@astryxdesign/core/Layout';
 import { Link } from '@astryxdesign/core/Link';
-import { Divider } from '@astryxdesign/core/Divider';
 import Band from '../../site/Band';
 import { COMPANY, directionsUrl, telHref } from '../../data/company';
 import { whatsappLink } from '../../utils/whatsapp';
-import { useCatalogue } from '../../data/catalogueContext';
 import logo from '../../assets/logo-blue.png';
 
-const QUICK_LINKS = [
-  ['/products', 'All products'],
-  ['/enquiry', 'Get a quote'],
+const PAGES = [
+  ['/products', 'Products'],
   ['/about', 'About us'],
   ['/contact', 'Contact'],
-  ['/saved', 'Saved products'],
 ];
 
-const Column = ({ title, children }) => (
-  <VStack gap={3} as="nav" aria-label={title}>
-    <Text as="h2" weight="semibold">{title}</Text>
-    <VStack gap={2}>{children}</VStack>
-  </VStack>
-);
+// The heading already says "Factories" or "Sales offices", so each place name is kept short.
+const PLACES = [
+  { title: 'Factories', type: 'Factory', name: (loc) => loc.shortTitle.replace(' — ', ' ') },
+  { title: 'Sales offices', type: 'Sales office', name: (loc) => loc.shortTitle.replace('Sales — ', '') },
+];
 
 export default function Footer() {
-  const { categories } = useCatalogue();
   return (
     <VStack as="footer" className="il-footer">
       <Band padding={10} gap={8} label="Site footer">
-        <Grid columns={{ minWidth: 220, repeat: 'fit' }} gap={8}>
-          <VStack gap={3}>
-            <img src={logo} alt="Indus Heaters" width="1460" height="202" loading="lazy" className="h-8 w-auto self-start" />
-          </VStack>
+        <div className="il-footer-top">
+          <img src={logo} alt="Indus Heaters" width="1460" height="202" loading="lazy" className="il-footer-logo" />
 
-          <Column title="Pages">
-            {QUICK_LINKS.map(([href, label]) => (
+          <div className="il-footer-call">
+            <p className="il-footer-label">Call us</p>
+            <a className="il-footer-phone" href={telHref(COMPANY.phone)}>{COMPANY.phone}</a>
+            <div className="il-footer-other">
+              <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+              <a href={whatsappLink('Hi Indus Heaters, I have an enquiry.')} target="_blank" rel="noopener noreferrer">
+                WhatsApp {COMPANY.whatsappDisplay}
+              </a>
+            </div>
+          </div>
+
+          <nav className="il-footer-pages" aria-label="Pages">
+            {PAGES.map(([href, label]) => (
               <Link key={href} href={href} color="primary">{label}</Link>
             ))}
-          </Column>
+          </nav>
+        </div>
 
-          <Column title="Products">
-            {categories.map((c) => (
-              <Link key={c.slug} href={`/products?category=${c.slug}`} color="primary">{c.label}</Link>
-            ))}
-          </Column>
+        <div className="il-footer-places">
+          {PLACES.map((group) => (
+            <section key={group.type}>
+              <h2>{group.title}</h2>
+              <ul>
+                {COMPANY.locations.filter((loc) => loc.type === group.type).map((loc) => (
+                  <li key={loc.key}>
+                    <strong>{group.name(loc)}</strong>
+                    <a href={directionsUrl(loc)} target="_blank" rel="noopener noreferrer" aria-label={`${loc.area}: directions to ${loc.title}`}>{loc.area}</a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
 
-          <VStack gap={3}>
-            <Text as="h2" weight="semibold">Contact</Text>
-            <VStack gap={2}>
-              <Link href={telHref(COMPANY.phone)} color="primary">{COMPANY.phone}</Link>
-              <Link href={`mailto:${COMPANY.email}`} color="primary">{COMPANY.email}</Link>
-              <Link href={whatsappLink('Hi Indus Heaters, I have an enquiry.')} target="_blank" rel="noopener noreferrer">
-                WhatsApp {COMPANY.whatsappDisplay}
-              </Link>
-            </VStack>
-            <VStack gap={2}>
-              {COMPANY.locations.map((loc) => (
-                <VStack key={loc.key} gap={0.5}>
-                  <Text weight="semibold" className="il-caps">{loc.shortTitle}</Text>
-                  <Link href={directionsUrl(loc)} target="_blank" rel="noopener noreferrer" label={`Directions to ${loc.title}`}>{loc.area}</Link>
-                </VStack>
-              ))}
-            </VStack>
-          </VStack>
-        </Grid>
-
-        <Divider />
-        {/* paddingInlineEnd keeps this line clear of the floating WhatsApp button */}
-        <HStack gap={4} justify="between" wrap="wrap" paddingInlineEnd={10} paddingBlockEnd={8}>
-          <Text type="supporting" color="secondary">
-            © {new Date().getFullYear()} {COMPANY.legalName}
-          </Text>
+        <div className="il-footer-end">
+          <span>© {new Date().getFullYear()} {COMPANY.legalName}</span>
           <Link href="/privacy" type="supporting" color="secondary">Privacy policy</Link>
-        </HStack>
+        </div>
       </Band>
     </VStack>
   );
